@@ -58,6 +58,13 @@ class ShapeledgerTests(unittest.TestCase):
         self.assertIn('$/k:a/k:b', nodes)
         self.assertEqual(nodes['$/k:']['types'], {'boolean': 1})
 
+    def test_04_arrays(self):
+        nodes = s.profile_values([{'items': []}, {'items': [{'[]': 1}, 2]}])['nodes']
+        self.assertEqual(nodes['$/k:items']['empty_arrays'], 1)
+        self.assertEqual(nodes['$/k:items/i:*']['observations'], 2)
+        self.assertIn('$/k:items/i:*/k:[]', nodes)
+        self.assertNotIn('$/i:*', s.profile_values([[]])['nodes'])
+
     def test_review_closed_stdout(self):
         code = "import os,sys,shapeledger as s; os.close(sys.stdout.fileno()); sys.exit(s.main(sys.argv[1:]))"
         path = self.write('{}')

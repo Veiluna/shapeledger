@@ -1,25 +1,25 @@
-# Validation 0.3.0
+# Validation 0.4.0
 
-New test added before implementation: `test_03_nested_and_collision_safe_paths`.
+New test added before implementation: `test_04_arrays`.
 
 Previous-source run failed as expected:
 
 ```text
-test_03_nested_and_collision_safe_paths (test_shapeledger.ShapeledgerTests.test_03_nested_and_collision_safe_paths) ... FAIL
+test_04_arrays (test_shapeledger.ShapeledgerTests.test_04_arrays) ... ERROR
 
 ======================================================================
-FAIL: test_03_nested_and_collision_safe_paths (test_shapeledger.ShapeledgerTests.test_03_nested_and_collision_safe_paths)
+ERROR: test_04_arrays (test_shapeledger.ShapeledgerTests.test_04_arrays)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "test_shapeledger.py", line 57, in test_03_nested_and_collision_safe_paths
-    self.assertIn('$/k:a~1b/k:~0', nodes)
-    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: '$/k:a~1b/k:~0' not found in {'$': {'observations': 1, 'types': {'object': 1}}}
+  File "test_shapeledger.py", line 63, in test_04_arrays
+    self.assertEqual(nodes['$/k:items']['empty_arrays'], 1)
+                     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'empty_arrays'
 
 ----------------------------------------------------------------------
 Ran 1 test in 0.003s
 
-FAILED (failures=1)
+FAILED (errors=1)
 
 ```
 
@@ -29,12 +29,13 @@ Full cumulative suite after implementation:
 test_01_root_and_privacy (test_shapeledger.ShapeledgerTests.test_01_root_and_privacy) ... ok
 test_02_jsonl_lines (test_shapeledger.ShapeledgerTests.test_02_jsonl_lines) ... ok
 test_03_nested_and_collision_safe_paths (test_shapeledger.ShapeledgerTests.test_03_nested_and_collision_safe_paths) ... ok
+test_04_arrays (test_shapeledger.ShapeledgerTests.test_04_arrays) ... ok
 test_bom_before_blank_jsonl_line (test_shapeledger.ShapeledgerTests.test_bom_before_blank_jsonl_line) ... ok
 test_review_closed_stdout (test_shapeledger.ShapeledgerTests.test_review_closed_stdout) ... ok
 test_review_invalid_utf8_physical_line (test_shapeledger.ShapeledgerTests.test_review_invalid_utf8_physical_line) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 1.702s
+Ran 7 tests in 1.713s
 
 OK
 

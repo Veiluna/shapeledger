@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '0.3.0'
+VERSION = '0.4.0'
 pass
 pass
 pass
@@ -42,7 +42,10 @@ def observe(profile, value, path='$', parent=None):
     if isinstance(value, dict):
         for key, child in value.items():
             observe(profile, child, key_path(path, key), path)
-    pass
+    if isinstance(value, list):
+        node['empty_arrays'] = node.get('empty_arrays', 0) + int(not value)
+        for child in value:
+            observe(profile, child, path + '/i:*', None)
 
 def finish(profile):
     pass
