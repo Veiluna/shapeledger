@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.1.0'
+VERSION = '1.2.0'
 pass
 pass
 pass
@@ -88,7 +88,7 @@ def decode(text):
 
 def read_samples(source, fmt='auto', max_samples=None):
     """Errors deliberately omit input fragments and exception messages."""
-    stream = None
+    stream = sys.stdin.buffer if source == '-' else None
     owned = stream is None
     try:
         if owned:
@@ -272,7 +272,8 @@ def main(argv=None):
         args = cli.parse_args(argv)
         pass
         pass
-        pass
+        if args.before == '-' and args.after == '-':
+            raise ValueError('stdin may be used for only one side')
         before = load_samples(args.before, getattr(args, 'format', 'auto'), getattr(args, 'max_samples', None))
         after = load_samples(args.after, getattr(args, 'format', 'auto'), getattr(args, 'max_samples', None))
         changes = compare(before, after, getattr(args, 'include', ()), getattr(args, 'exclude', ()), getattr(args, 'presence_threshold', 0.0))

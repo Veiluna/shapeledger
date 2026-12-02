@@ -1,6 +1,6 @@
-# shapeledger 1.1.0
+# shapeledger 1.2.0
 
-[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v1.1.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
+[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v1.2.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
 
 See API shape drift before your agent does. A single local Python file compares JSON samples without printing payload values.
 
@@ -32,6 +32,7 @@ A JSON document is **one sample**, including a root array. Booleans and numbers 
 - Type additions and removals
 - Stable sorted JSON reports
 - Escaped Markdown difference tables
+- One-sided stdin input
 
 `.jsonl` / `.ndjson` selects JSONL automatically; other names select JSON. `--format jsonl` overrides detection.
 Blank JSONL lines are skipped; invalid records, including invalid UTF-8 bytes, report their physical one-based line number. Empty JSONL has zero samples.
@@ -60,6 +61,8 @@ JSON output uses sorted keys and paths; repeated comparisons produce identical b
 profiles plus `changes`. Numeric type counts aggregate integers and finite floats as `number`.
 
 Use `--output markdown` for an escaped Markdown difference table. Control characters, lone surrogates and characters unavailable in the output encoding use visible Unicode escapes.
+
+Use `-` for exactly one compare input, e.g. `cat examples/after.json | python shapeledger.py compare examples/before.json -`. File and stdin bytes use the same strict UTF-8 decoder and accept an initial UTF-8 BOM, independently of process encoding. stdin auto-detects as JSON; pass `--format jsonl` for JSONL stdin.
 
 ## 中文简明使用
 

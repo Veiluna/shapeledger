@@ -106,6 +106,12 @@ class ShapeledgerTests(unittest.TestCase):
         self.assertIn('&#124;', result.stdout)
         self.assertNotIn('[link]', result.stdout)
 
+    def test_12_stdin_one_side(self):
+        path = self.write('{}')
+        result = self.cli('compare', '-', path, input='{}')
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(self.cli('compare', '-', '-', input='{}').returncode, 2)
+
     def test_review_closed_stdout(self):
         code = "import os,sys,shapeledger as s; os.close(sys.stdout.fileno()); sys.exit(s.main(sys.argv[1:]))"
         path = self.write('{}')
@@ -152,6 +158,22 @@ class ShapeledgerTests(unittest.TestCase):
         self.assertIn('u0001', rendered)
         self.assertIn('ud800', rendered)
         self.assertIn('U0001f680', rendered)
+
+
+    def test_stdin_bom_before_blank_jsonl_line(self):
+        target = self.write('{}')
+        result = subprocess.run([sys.executable, '-B', s.__file__, 'compare', '-', str(target),
+                                 '--format', 'jsonl'], input=b'\xef\xbb\xbf\n{}\n', capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_review_stdin_utf8_bom_and_bad_bytes(self):
+        target = self.write('{}')
+        for data, expected in ((b'\xef\xbb\xbf{}', 0), (b'\xff', 2)):
+            result = subprocess.run([sys.executable, '-B', str(Path(s.__file__).resolve()), 'compare', '-', str(target)], input=data, capture_output=True, env={**os.environ, 'PYTHONIOENCODING': 'cp1252'})
+            self.assertEqual(result.returncode, expected, result.stderr)
+        result = subprocess.run([sys.executable, '-B', str(Path(s.__file__).resolve()), 'compare', '-', str(target), '--format', 'jsonl'], input=b'{}\n\xff\n', capture_output=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn(b'line 2', result.stderr)
 
 if __name__ == '__main__':
     unittest.main()
