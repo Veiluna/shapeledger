@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '0.4.0'
+VERSION = '0.5.0'
 pass
 pass
 pass
@@ -37,7 +37,7 @@ def observe(profile, value, path='$', parent=None):
     node['observations'] += 1
     observed_type = kind(value)
     node['types'][observed_type] = node['types'].get(observed_type, 0) + 1
-    pass
+    node['parent'] = parent
     pass
     if isinstance(value, dict):
         for key, child in value.items():
@@ -49,7 +49,13 @@ def observe(profile, value, path='$', parent=None):
 
 def finish(profile):
     pass
-    pass
+    for node in profile['nodes'].values():
+        parent = node.get('parent')
+        if parent is not None:
+            denominator = profile['nodes'][parent]['types'].get('object', 0)
+            node['parent_objects'] = denominator
+            node['missing'] = denominator - node['observations']
+            node['presence'] = node['observations'] / denominator
     return profile
 
 def profile_values(values):

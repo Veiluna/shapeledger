@@ -1,6 +1,6 @@
-# shapeledger 0.4.0
+# shapeledger 0.5.0
 
-[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v0.4.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
+[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v0.5.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
 
 See API shape drift before your agent does. A single local Python file compares JSON samples without printing payload values.
 
@@ -25,6 +25,7 @@ A JSON document is **one sample**, including a root array. Booleans and numbers 
 - JSONL streaming samples and safe line errors
 - Nested object paths with collision-safe escaping
 - Array element profiles and empty-array observations
+- Parent-object field presence and missing counts
 
 `.jsonl` / `.ndjson` selects JSONL automatically; other names select JSON. `--format jsonl` overrides detection.
 Blank JSONL lines are skipped; invalid records, including invalid UTF-8 bytes, report their physical one-based line number. Empty JSONL has zero samples.
@@ -35,6 +36,10 @@ An empty key is `/k:`. Reports retain field names; they never retain field value
 
 Array elements share `/i:*`; a literal object key `i:*` becomes `/k:i:*`, so object and array paths cannot collide.
 Empty arrays increment `empty_arrays` without inventing an observed element type.
+
+Field presence is `observations / parent_objects`: only observed **object** instances at the immediate parent count.
+Absent parent objects, null parents and scalar parents add no denominator to their children. Array-element paths have
+no field presence denominator. A path absent from all samples is unobserved, not a fabricated zero-rate field.
 
 ## 中文简明使用
 

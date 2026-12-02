@@ -65,6 +65,13 @@ class ShapeledgerTests(unittest.TestCase):
         self.assertIn('$/k:items/i:*/k:[]', nodes)
         self.assertNotIn('$/i:*', s.profile_values([[]])['nodes'])
 
+    def test_05_parent_denominators(self):
+        p = s.profile_values([{'outer': {'x': 1}}, {'outer': {}}, {}, {'outer': None}])
+        node = p['nodes']['$/k:outer/k:x']
+        self.assertEqual((node['parent_objects'], node['missing'], node['presence']), (2, 1, .5))
+        p = s.profile_values([[{'x': 1}, {}]])
+        self.assertEqual(p['nodes']['$/i:*/k:x']['parent_objects'], 2)
+
     def test_review_closed_stdout(self):
         code = "import os,sys,shapeledger as s; os.close(sys.stdout.fileno()); sys.exit(s.main(sys.argv[1:]))"
         path = self.write('{}')

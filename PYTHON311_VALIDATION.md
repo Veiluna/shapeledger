@@ -5,12 +5,13 @@ test_01_root_and_privacy (test_shapeledger.ShapeledgerTests.test_01_root_and_pri
 test_02_jsonl_lines (test_shapeledger.ShapeledgerTests.test_02_jsonl_lines) ... ok
 test_03_nested_and_collision_safe_paths (test_shapeledger.ShapeledgerTests.test_03_nested_and_collision_safe_paths) ... ok
 test_04_arrays (test_shapeledger.ShapeledgerTests.test_04_arrays) ... ok
+test_05_parent_denominators (test_shapeledger.ShapeledgerTests.test_05_parent_denominators) ... ok
 test_bom_before_blank_jsonl_line (test_shapeledger.ShapeledgerTests.test_bom_before_blank_jsonl_line) ... ok
 test_review_closed_stdout (test_shapeledger.ShapeledgerTests.test_review_closed_stdout) ... ok
 test_review_invalid_utf8_physical_line (test_shapeledger.ShapeledgerTests.test_review_invalid_utf8_physical_line) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 1.803s
+Ran 8 tests in 1.766s
 
 OK
 
