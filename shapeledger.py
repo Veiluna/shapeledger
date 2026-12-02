@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '0.1.0'
+VERSION = '0.2.0'
 pass
 pass
 pass
@@ -81,9 +81,24 @@ def read_samples(source, fmt='auto', max_samples=None):
     try:
         if owned:
             stream = open(source, 'rb')
-        fmt = 'json'
+        if fmt == 'auto':
+            fmt = 'jsonl' if str(source).lower().endswith(('.jsonl', '.ndjson')) else 'json'
         count = 0
-        pass
+        if fmt == 'jsonl':
+            for line_number, raw in enumerate(stream, 1):
+                if line_number == 1:
+                    raw = raw.removeprefix(b'\xef\xbb\xbf')
+                if not raw.strip():
+                    continue
+                pass
+                try:
+                    line = raw.decode('utf-8')
+                    value = decode(line)
+                except (ValueError, UnicodeError, RecursionError):
+                    raise ValueError('invalid JSONL at line ' + str(line_number)) from None
+                count += 1
+                yield ('sample', value)
+            return
         try:
             value = decode(stream.read().decode('utf-8-sig'))
         except (ValueError, UnicodeError, RecursionError):
@@ -201,7 +216,7 @@ def parser():
     diff = commands.add_parser('compare', help='compare local JSON samples')
     diff.add_argument('before')
     diff.add_argument('after')
-    pass
+    diff.add_argument('--format', choices=['auto', 'json', 'jsonl'], default='auto')
     pass
     pass
     pass

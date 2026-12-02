@@ -43,6 +43,15 @@ class ShapeledgerTests(unittest.TestCase):
         self.assertNotIn('PRIVATE_SENTINEL', result.stdout + result.stderr)
         self.assertEqual(self.cli('--version').stdout.strip(), 'shapeledger ' + s.VERSION)
 
+    def test_02_jsonl_lines(self):
+        result = self.run_input('{}\n\nPRIVATE_SENTINEL\n', suffix='.jsonl')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('line 3', result.stderr)
+        self.assertNotIn('PRIVATE_SENTINEL', result.stderr)
+        path = self.write('{}\n\n[]\n', '.jsonl')
+        self.assertEqual(s.load_samples(str(path))['samples'], 2)
+        self.assertEqual(s.load_samples(str(self.write('', '.jsonl')))['samples'], 0)
+
     def test_review_closed_stdout(self):
         code = "import os,sys,shapeledger as s; os.close(sys.stdout.fileno()); sys.exit(s.main(sys.argv[1:]))"
         path = self.write('{}')
@@ -53,6 +62,21 @@ class ShapeledgerTests(unittest.TestCase):
             result = subprocess.run([sys.executable, '-B', '-c', code, flag], capture_output=True, cwd=Path(s.__file__).parent)
             self.assertEqual(result.returncode, 2, result.stderr)
             self.assertNotIn(b'Exception ignored', result.stderr)
+
+
+    def test_bom_before_blank_jsonl_line(self):
+        path = self.root / 'bom.jsonl'
+        path.write_bytes(b'\xef\xbb\xbf \t\r\n{}\n')
+        self.assertEqual(s.load_samples(path)['samples'], 1)
+        path.write_bytes(b'\n\xef\xbb\xbf{}\n')
+        self.assertIn('line 2', self.cli('compare', path, path).stderr)
+
+    def test_review_invalid_utf8_physical_line(self):
+        path = self.root / 'invalid.jsonl'
+        path.write_bytes(b'{}\n\n\xff\n')
+        result = self.cli('compare', path, path)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('line 3', result.stderr)
 
 if __name__ == '__main__':
     unittest.main()

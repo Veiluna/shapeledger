@@ -3,5 +3,6 @@
 New regression tests were added before these fixes. On the old final implementation, all original 20 tests passed and all 9 new review regression groups failed.
 
 - All versions: flush report/help/version output before success; closed stdout returns 2 without a shutdown traceback.
+- v0.2+: remove the UTF-8 BOM only at the start of the first physical line, skip blank records, and preserve line numbers on decoding errors.
 
 The hardlink preservation regression skips only if the OS sandbox denies hardlink creation; ordinary files and lexical aliases remain exercised. No production data is used.

@@ -1,25 +1,25 @@
-# Validation 0.1.0
+# Validation 0.2.0
 
-New test added before implementation: `test_01_root_and_privacy`.
+New test added before implementation: `test_02_jsonl_lines`.
 
 Previous-source run failed as expected:
 
 ```text
-test_01_root_and_privacy (test_shapeledger.ShapeledgerTests.test_01_root_and_privacy) ... ERROR
+test_02_jsonl_lines (test_shapeledger.ShapeledgerTests.test_02_jsonl_lines) ... FAIL
 
 ======================================================================
-ERROR: test_01_root_and_privacy (test_shapeledger.ShapeledgerTests.test_01_root_and_privacy)
+FAIL: test_02_jsonl_lines (test_shapeledger.ShapeledgerTests.test_02_jsonl_lines)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "test_shapeledger.py", line 34, in test_01_root_and_privacy
-    p = s.profile_values([{"token": "PRIVATE_SENTINEL"}])
-        ^^^^^^^^^^^^^^^^
-AttributeError: module 'shapeledger' has no attribute 'profile_values'
+  File "test_shapeledger.py", line 49, in test_02_jsonl_lines
+    self.assertIn('line 3', result.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'line 3' not found in 'shapeledger: input/report error: invalid JSON document\n'
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.003s
+Ran 1 test in 0.149s
 
-FAILED (errors=1)
+FAILED (failures=1)
 
 ```
 
@@ -27,10 +27,13 @@ Full cumulative suite after implementation:
 
 ```text
 test_01_root_and_privacy (test_shapeledger.ShapeledgerTests.test_01_root_and_privacy) ... ok
+test_02_jsonl_lines (test_shapeledger.ShapeledgerTests.test_02_jsonl_lines) ... ok
+test_bom_before_blank_jsonl_line (test_shapeledger.ShapeledgerTests.test_bom_before_blank_jsonl_line) ... ok
 test_review_closed_stdout (test_shapeledger.ShapeledgerTests.test_review_closed_stdout) ... ok
+test_review_invalid_utf8_physical_line (test_shapeledger.ShapeledgerTests.test_review_invalid_utf8_physical_line) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 1.293s
+Ran 5 tests in 1.695s
 
 OK
 
