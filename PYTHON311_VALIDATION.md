@@ -1,4 +1,4 @@
-# Actual Python 3.11.17 validation
+# Actual Python 3.11.17 validation for 1.11.0
 
 ```text
 test_01_root_and_privacy (test_shapeledger.ShapeledgerTests.test_01_root_and_privacy) ... ok
@@ -23,23 +23,26 @@ test_19_merge_recounts_and_rejects_overlap (test_shapeledger.ShapeledgerTests.te
 test_20_sample_caps_and_disclosure (test_shapeledger.ShapeledgerTests.test_20_sample_caps_and_disclosure) ... ok
 test_bom_before_blank_jsonl_line (test_shapeledger.ShapeledgerTests.test_bom_before_blank_jsonl_line) ... ok
 test_extreme_decimal_exponent (test_shapeledger.ShapeledgerTests.test_extreme_decimal_exponent) ... ok
+test_legacy_baseline_json_is_identical_for_independent_equivalent_exports (test_shapeledger.ShapeledgerTests.test_legacy_baseline_json_is_identical_for_independent_equivalent_exports) ... ok
 test_markdown_bidi_controls_and_line_separators (test_shapeledger.ShapeledgerTests.test_markdown_bidi_controls_and_line_separators) ... ok
 test_multishard_baseline_cannot_retain_per_shard_cap (test_shapeledger.ShapeledgerTests.test_multishard_baseline_cannot_retain_per_shard_cap) ... ok
 test_review_atomic_save_never_clobbers (test_shapeledger.ShapeledgerTests.test_review_atomic_save_never_clobbers) ... ok
 test_review_cap_invalid_bytes_and_metadata (test_shapeledger.ShapeledgerTests.test_review_cap_invalid_bytes_and_metadata) ... ok
 test_review_closed_stdout (test_shapeledger.ShapeledgerTests.test_review_closed_stdout) ... ok
 test_review_exact_presence_threshold (test_shapeledger.ShapeledgerTests.test_review_exact_presence_threshold) ... ok
-test_review_existing_hardlink_is_not_overwritten (test_shapeledger.ShapeledgerTests.test_review_existing_hardlink_is_not_overwritten) ... ok
+test_review_existing_hardlink_is_not_overwritten (test_shapeledger.ShapeledgerTests.test_review_existing_hardlink_is_not_overwritten) ... skipped 'OS sandbox does not permit creating hardlinks'
 test_review_invalid_utf8_physical_line (test_shapeledger.ShapeledgerTests.test_review_invalid_utf8_physical_line) ... ok
 test_review_markdown_visible_and_encodable (test_shapeledger.ShapeledgerTests.test_review_markdown_visible_and_encodable) ... ok
 test_review_merge_save_preserves_inputs (test_shapeledger.ShapeledgerTests.test_review_merge_save_preserves_inputs) ... ok
 test_review_stdin_utf8_bom_and_bad_bytes (test_shapeledger.ShapeledgerTests.test_review_stdin_utf8_bom_and_bad_bytes) ... ok
 test_review_tilde_paths_and_baseline_stdin (test_shapeledger.ShapeledgerTests.test_review_tilde_paths_and_baseline_stdin) ... ok
+test_saved_baseline_provenance_truncation_and_unknowns_stay_on_their_side (test_shapeledger.ShapeledgerTests.test_saved_baseline_provenance_truncation_and_unknowns_stay_on_their_side) ... ok
+test_saved_baselines_compare_using_original_algorithm_and_gates (test_shapeledger.ShapeledgerTests.test_saved_baselines_compare_using_original_algorithm_and_gates) ... ok
+test_saved_baselines_validate_each_side_and_shared_label (test_shapeledger.ShapeledgerTests.test_saved_baselines_validate_each_side_and_shared_label) ... ok
 test_stdin_bom_before_blank_jsonl_line (test_shapeledger.ShapeledgerTests.test_stdin_bom_before_blank_jsonl_line) ... ok
 
 ----------------------------------------------------------------------
-Ran 35 tests in 9.011s
+Ran 39 tests in 12.425s
 
-OK
-
+OK (skipped=1)
 ```

@@ -1,6 +1,6 @@
-# shapeledger 1.10.0
+# shapeledger 1.11.0
 
-[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v1.10.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
+[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v1.11.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
 
 See API shape drift before your agent does. A single local Python file compares JSON samples without printing payload values.
 
@@ -144,6 +144,21 @@ CI example above exits 1 because `type_added` is selected. Removing the gates ex
 下载 `shapeledger.py`，使用 Python 3.11+ 执行 `python shapeledger.py compare 旧样本.json 新样本.json`。
 输入仅在本机读取，报告保留字段名和结构统计，不输出字段原值。差异只是样本证据，不能直接认定生产故障。
 运行 `python -B -m unittest -v` 可验证随附的合成测试；每个版本只开放本版及此前的功能。
+
+## Saved baseline against saved baseline (1.11.0)
+
+```sh
+python shapeledger.py profile examples/before.json --label api --save before-baseline.json
+python shapeledger.py profile examples/after.json --label api --save after-baseline.json
+python shapeledger.py compare before-baseline.json after-baseline.json --against-baseline --expect-label api --output json
+python shapeledger.py compare before-baseline.json after-baseline.json --against-baseline --expect-label api --fail-on type_removed
+```
+
+`--against-baseline` reads **both positional inputs as saved baselines**. It validates each complete object, schema, counters and shard metadata using the existing baseline validator. Both must match the single required `--expect-label`; the label identifies the same dataset on both sides, rather than separate before/after versions. `--baseline` is redundant but accepted alongside it. The earlier `--baseline` mode alone still compares a saved before baseline to after samples.
+
+Only JSON reports from `--against-baseline` identify each input under `sources`, retaining each baseline's original schema, label and shard IDs. Existing sample and single `--baseline` comparisons omit `sources`; equivalent independently exported baselines keep byte-identical single-baseline JSON output despite different shard IDs. The corresponding `before` and `after` profiles retain their own counts, truncation and cap metadata. Old profile/1 baselines without truncation metadata stay unknown (the JSON profile omits it, text and Markdown say `unknown`). Nothing is resampled, merged or relabelled. Comparing overlapping shard IDs is allowed because comparison does not merge counts.
+
+Include/exclude paths, exact presence-rate thresholds and `--fail-on` reuse the same comparison algorithm as sample input. An unobserved field remains unknown; saved-baseline wrapper fields are never interpreted as sample fields. Exit codes remain **0** for a valid report without a selected gate, **1** for selected drift, **2** for invalid input/options or report failure. Both inputs must be named files. `--max-samples` and non-auto `--format` are rejected because the baselines already contain fixed observations. Baseline reports contain schema field names and aggregate counts, never original payload values.
 
 ## Development
 

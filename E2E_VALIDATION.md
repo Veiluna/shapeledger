@@ -1,12 +1,22 @@
-# Final CLI end-to-end evidence
+# CLI end-to-end evidence for 1.11.0
 
-Python 3.14.7
+Actual Python 3.11.17; synthetic JSONL inputs only. After the review fix, the saved-baseline comparison was rerun and its JSON bytes still matched the saved fixture. The added old-mode stability regression also passed.
 
-100 seeded random synthetic shard combinations matched direct full-data aggregation exactly.
+```json
+{
+  "python": "Python 3.11.17",
+  "version": "shapeledger 1.11.0",
+  "ast_and_added_line_whitespace": "passed",
+  "valid_report_exit": 0,
+  "selected_drift_exit": 1,
+  "wrong_label_exit": 2,
+  "saved_source_identity": "passed",
+  "truncation_direction": "passed",
+  "value_free_report": "passed",
+  "text_markdown_json": "passed",
+  "cli_sha256": "fea74dc9e92e848b8269f5e310d02d251cd5ad848f3880396aaf73cf9eb83b8f",
+  "legacy_equivalent_export_stability": "passed: dedicated Python 3.11 cumulative CLI regression"
+}
+```
 
-- Profile export: exit 0, label and counts saved without sample values.
-- Baseline/sample comparison: exit 1 when selected `type_added` gate fires. Before=2, after=3; types and presence changes reported.
-- CLI shard merge: exit 0, combined samples=5, field denominator=5, missing=3, presence=0.4.
-- Duplicate shard and mismatched-label merge requests: exit 2.
-- Capped compare/profile CLI: exit 0, each side samples=1 and truncated=true.
-- Unselected drift gate and one-sided stdin: exit 0; two-sided stdin and malformed line 2: exit 2 without payload echo.
+Before and after saved profiles each contain two samples. Before is not truncated; after is capped at two and truncated. Each source retains its own shard IDs.

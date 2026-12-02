@@ -359,5 +359,109 @@ class ShapeledgerTests(unittest.TestCase):
         s.validate_baseline(old, 'api')
         self.assertEqual(s.SCHEMA, 'shapeledger.profile/2')
 
+
+    def saved(self, values, label='api'):
+        payload = s.export_profile(s.profile_values(values), label)
+        return self.write(json.dumps(payload)), payload
+
+    def test_saved_baselines_compare_using_original_algorithm_and_gates(self):
+        before_values = [{'outer': {'x': None}, 'keep': 1}, {'outer': {}}, {}]
+        after_values = [{'outer': {'x': 'PRIVATE_SENTINEL'}, 'keep': 1}, {'outer': {'x': 2}}, {'outer': None}]
+        before, left = self.saved(before_values)
+        after, right = self.saved(after_values)
+        result = self.cli('compare', before, after, '--against-baseline', '--expect-label', 'api', '--output', 'json')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report['changes'], s.compare(left['profile'], right['profile']))
+        self.assertEqual(report['before'], left['profile'])
+        self.assertEqual(report['after'], right['profile'])
+        for side, payload in [('before', left), ('after', right)]:
+            self.assertEqual(report['sources'][side], {'kind': 'baseline', 'schema': payload['schema'], 'label': 'api', 'shards': payload['shards']})
+        self.assertNotIn('PRIVATE_SENTINEL', result.stdout + result.stderr)
+        gated = self.cli('compare', before, after, '--against-baseline', '--expect-label', 'api', '--fail-on', 'type_removed', '--output', 'json')
+        self.assertEqual(gated.returncode, 1, gated.stderr)
+        filtered = self.cli('compare', before, after, '--against-baseline', '--expect-label', 'api', '--include', '$/k:outer/k:x', '--presence-threshold', '0.5', '--output', 'json')
+        self.assertEqual(filtered.returncode, 0, filtered.stderr)
+        self.assertEqual(json.loads(filtered.stdout)['changes'], s.compare(left['profile'], right['profile'], ['$/k:outer/k:x'], [], '0.5'))
+        excluded = self.cli('compare', before, after, '--against-baseline', '--expect-label', 'api', '--exclude', '$', '--fail-on', 'type_removed', '--output', 'json')
+        self.assertEqual(excluded.returncode, 0)
+        self.assertEqual(json.loads(excluded.stdout)['changes'], [])
+
+    def test_saved_baselines_validate_each_side_and_shared_label(self):
+        before, _ = self.saved([{'x': 1}])
+        after, right = self.saved([{'x': 'a'}])
+        for side in ('before', 'after'):
+            for mutation in ('label', 'counter', 'schema', 'extra'):
+                bad = json.loads(json.dumps(right))
+                if mutation == 'label': bad['label'] = 'other'
+                if mutation == 'counter': bad['profile']['nodes']['$']['observations'] += 1
+                if mutation == 'schema': bad['schema'] = 'unknown'
+                if mutation == 'extra': bad['PRIVATE_SENTINEL'] = True
+                path = self.write(json.dumps(bad))
+                result = self.cli('compare', path if side == 'before' else before, path if side == 'after' else after, '--against-baseline', '--expect-label', 'api')
+                self.assertEqual(result.returncode, 2, (side, mutation, result.stdout))
+                self.assertEqual(result.stdout, '')
+                self.assertNotIn('PRIVATE_SENTINEL', result.stderr)
+        raw = self.write('{"x":1}')
+        for left, right_path in ((raw, after), (before, raw)):
+            self.assertEqual(self.cli('compare', left, right_path, '--against-baseline', '--expect-label', 'api').returncode, 2)
+        for flags in ((), ('--expect-label', ''), ('--expect-label', 'other')):
+            self.assertEqual(self.cli('compare', before, after, '--against-baseline', *flags).returncode, 2)
+        self.assertEqual(self.cli('compare', before, after, '--against-baseline', '--baseline', '--expect-label', 'api').returncode, 0)
+        for flags in (('--max-samples', '1'), ('--format', 'jsonl'), ('--format', 'json')):
+            self.assertEqual(self.cli('compare', before, after, '--against-baseline', '--expect-label', 'api', *flags).returncode, 2)
+        for left, right_path in (('-', after), (before, '-')):
+            result = self.cli('compare', left, right_path, '--against-baseline', '--expect-label', 'api', input='{}')
+            self.assertEqual(result.returncode, 2)
+            self.assertIn('baseline stdin is not supported', result.stderr)
+
+    def test_saved_baseline_provenance_truncation_and_unknowns_stay_on_their_side(self):
+        legacy = s.export_profile(s.profile_values([{}]), 'api')
+        legacy['schema'] = 'shapeledger.profile/1'
+        legacy['profile'].pop('truncated', None)
+        legacy['profile'].pop('max_samples', None)
+        shard = s.export_profile(s.profile_values([{'x': None}]), 'api')
+        shard['profile'].update(truncated=True, max_samples=1)
+        extra = s.export_profile(s.profile_values([{}]), 'api')
+        merged = s.merge_baselines([shard, extra], 'api')
+        before, after = self.write(json.dumps(legacy)), self.write(json.dumps(merged))
+        result = self.cli('compare', before, after, '--against-baseline', '--expect-label', 'api', '--output', 'json')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertNotIn('truncated', report['before'])
+        self.assertTrue(report['after']['truncated'])
+        self.assertIsNone(report['after']['max_samples'])
+        self.assertEqual(report['sources']['before']['shards'], legacy['shards'])
+        self.assertEqual(report['sources']['after']['shards'], merged['shards'])
+        self.assertNotIn('$/k:x', report['before']['nodes'])
+        self.assertEqual(report['after']['nodes']['$/k:x']['presence'], 0.5)
+        for output in ('text', 'markdown'):
+            text = self.cli('compare', before, after, '--against-baseline', '--expect-label', 'api', '--output', output)
+            self.assertEqual(text.returncode, 0)
+            self.assertIn('Truncated: before=unknown, after=true', text.stdout)
+        # Comparison of overlapping sources is valid; it must not merge or recount them.
+        same = self.cli('compare', after, after, '--against-baseline', '--expect-label', 'api', '--output', 'json')
+        self.assertEqual(same.returncode, 0)
+        self.assertEqual(json.loads(same.stdout)['changes'], [])
+        raw = self.write('{"x":1}')
+        sample = self.cli('compare', before, raw, '--baseline', '--expect-label', 'api', '--output', 'json')
+        self.assertEqual(sample.returncode, 0)
+        self.assertNotIn('sources', json.loads(sample.stdout))
+
+
+    def test_legacy_baseline_json_is_identical_for_independent_equivalent_exports(self):
+        source = self.write('{"x":1,"keep":null}')
+        targets = [self.root / 'first-baseline.json', self.root / 'second-baseline.json']
+        for target in targets:
+            exported = self.cli('profile', source, '--label', 'api', '--save', target)
+            self.assertEqual(exported.returncode, 0, exported.stderr)
+        first, second = [json.loads(target.read_text(encoding='utf-8')) for target in targets]
+        self.assertNotEqual(first['shards'], second['shards'])
+        reports = [self.cli('compare', target, source, '--baseline', '--expect-label', 'api', '--output', 'json') for target in targets]
+        for report in reports:
+            self.assertEqual(report.returncode, 0, report.stderr)
+            self.assertNotIn('sources', json.loads(report.stdout))
+        self.assertEqual(reports[0].stdout.encode('utf-8'), reports[1].stdout.encode('utf-8'))
+
 if __name__ == '__main__':
     unittest.main()

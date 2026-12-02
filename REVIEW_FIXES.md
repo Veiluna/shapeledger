@@ -1,3 +1,7 @@
+# Inherited review fixes
+
+The following fixes were inherited from 1.10.0 and covered by the current cumulative suite. The new 1.11.0 diff still requires independent review.
+
 # Adopted independent-review fixes
 
 New regression tests were added before these fixes. On the old final implementation, all original 20 tests passed and all 9 new review regression groups failed.

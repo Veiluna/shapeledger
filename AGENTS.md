@@ -8,3 +8,6 @@ re-run tests and request another independent review; user approval is not requir
 releases. This exception is scoped only to this repository. External publication still needs authorization.
 Do not infer a production incident from sample differences. Keep missing, explicit null, and no observation distinct.
 Maintain CLI versions, README examples, release notes, and validation evidence together.
+Saved-baseline comparisons validate each input before using its profile. Preserve
+each source label, schema, shard IDs and truncation metadata on its own side;
+missing legacy metadata stays unknown. Never profile baseline wrapper objects as samples.

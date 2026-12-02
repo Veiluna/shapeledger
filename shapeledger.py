@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.10.0'
+VERSION = '1.11.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -356,7 +356,7 @@ def render(report, output):
             details = {k: v for k, v in change.items() if k not in ('kind', 'path')}
             lines.append('| ' + ' | '.join((markdown_cell(v) for v in (change['kind'], change['path'], json.dumps(details, sort_keys=True)))) + ' |')
         lines.extend(['', 'Samples: before=' + str(report['before']['samples']) + ', after=' + str(report['after']['samples']), '', 'Observed differences are evidence from these samples, not proof of production errors.'])
-        lines.append('Truncated: before=' + str(report['before'].get('truncated', False)).lower() + ', after=' + str(report['after'].get('truncated', False)).lower())
+        lines.append('Truncated: before=' + str(report['before'].get('truncated', 'unknown')).lower() + ', after=' + str(report['after'].get('truncated', 'unknown')).lower())
         return '\n'.join(lines) + '\n'
     lines = ['Shapeledger ' + VERSION, 'Samples: before=' + str(report['before']['samples']) + ', after=' + str(report['after']['samples'])]
     for side in ('before', 'after'):
@@ -365,7 +365,7 @@ def render(report, output):
     for change in report['changes']:
         lines.append(json.dumps(change, sort_keys=True, ensure_ascii=True))
     lines.append('Observed differences are sample evidence, not proof of production errors.')
-    lines.append('Truncated: before=' + str(report['before'].get('truncated', False)).lower() + ', after=' + str(report['after'].get('truncated', False)).lower())
+    lines.append('Truncated: before=' + str(report['before'].get('truncated', 'unknown')).lower() + ', after=' + str(report['after'].get('truncated', 'unknown')).lower())
     return '\n'.join(lines) + '\n'
 
 def positive_int(value):
@@ -433,7 +433,8 @@ def parser():
     snapshot.add_argument('--save', required=True)
     snapshot.add_argument('--format', choices=['auto', 'json', 'jsonl'], default='auto')
     diff.add_argument('--baseline', action='store_true', help='read before as a named exported baseline file; stdin unsupported')
-    diff.add_argument('--expect-label', help='required dataset label when using --baseline')
+    diff.add_argument('--against-baseline', action='store_true', help='read both before and after as saved baselines of the same expected dataset label')
+    diff.add_argument('--expect-label', help='required shared dataset label when using --baseline or --against-baseline')
     merge = commands.add_parser('merge', help='merge compatible disjoint baseline shards')
     merge.add_argument('inputs', nargs='+')
     merge.add_argument('--label', required=True)
@@ -458,17 +459,29 @@ def main(argv=None):
             return 0
         if args.before == '-' and args.after == '-':
             raise ValueError('stdin may be used for only one side')
-        if args.baseline:
-            if args.before == '-':
+        sources = {'before': {'kind': 'samples'}, 'after': {'kind': 'samples'}}
+        if args.against_baseline and (args.max_samples is not None or args.format != 'auto'):
+            raise ValueError('--against-baseline cannot use sample parsing or limit options')
+        if args.baseline or args.against_baseline:
+            if args.before == '-' or (args.against_baseline and args.after == '-'):
                 raise ValueError('baseline stdin is not supported; use a baseline file')
             if not args.expect_label:
-                raise ValueError('--baseline requires --expect-label')
-            before = load_baseline(args.before, args.expect_label)['profile']
+                raise ValueError('--baseline or --against-baseline requires --expect-label')
+            payload = load_baseline(args.before, args.expect_label)
+            before = payload['profile']
+            sources['before'] = {'kind': 'baseline', **{key: payload[key] for key in ('schema', 'label', 'shards')}}
         else:
             before = load_samples(args.before, getattr(args, 'format', 'auto'), getattr(args, 'max_samples', None))
-        after = load_samples(args.after, getattr(args, 'format', 'auto'), getattr(args, 'max_samples', None))
+        if args.against_baseline:
+            payload = load_baseline(args.after, args.expect_label)
+            after = payload['profile']
+            sources['after'] = {'kind': 'baseline', **{key: payload[key] for key in ('schema', 'label', 'shards')}}
+        else:
+            after = load_samples(args.after, getattr(args, 'format', 'auto'), getattr(args, 'max_samples', None))
         changes = compare(before, after, getattr(args, 'include', ()), getattr(args, 'exclude', ()), getattr(args, 'presence_threshold', 0.0))
         report = {'tool': 'shapeledger', 'version': VERSION, 'before': before, 'after': after, 'changes': changes}
+        if args.against_baseline:
+            report['sources'] = sources
         write_output(render(report, getattr(args, 'output', 'text')))
         if any((change['kind'] in args.fail_on for change in changes)):
             return 1
@@ -476,7 +489,7 @@ def main(argv=None):
     except (ValueError, OSError, RecursionError, OverflowError):
         sys.stderr.write('shapeledger: input/report error')
         error = sys.exception()
-        if isinstance(error, ValueError) and str(error) in ('invalid JSON document', 'cannot read UTF-8 input', 'stdin may be used for only one side', '--baseline requires --expect-label', 'invalid or incompatible baseline, label, or counters', 'duplicate or overlapping baseline shards', 'label must not be empty', 'refusing to overwrite existing output', 'baseline stdin is not supported; use a baseline file', 'cannot write report'):
+        if isinstance(error, ValueError) and str(error) in ('invalid JSON document', 'cannot read UTF-8 input', 'stdin may be used for only one side', '--baseline or --against-baseline requires --expect-label', '--against-baseline cannot use sample parsing or limit options', 'invalid or incompatible baseline, label, or counters', 'duplicate or overlapping baseline shards', 'label must not be empty', 'refusing to overwrite existing output', 'baseline stdin is not supported; use a baseline file', 'cannot write report'):
             sys.stderr.write(': ' + str(error))
         elif isinstance(error, ValueError) and str(error).startswith('invalid JSONL at line ') and str(error)[22:].isdigit():
             sys.stderr.write(': ' + str(error))
