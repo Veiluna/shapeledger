@@ -72,6 +72,12 @@ class ShapeledgerTests(unittest.TestCase):
         p = s.profile_values([[{'x': 1}, {}]])
         self.assertEqual(p['nodes']['$/i:*/k:x']['parent_objects'], 2)
 
+    def test_06_null_is_present(self):
+        node = s.profile_values([{'x': None}, {}])['nodes']['$/k:x']
+        self.assertEqual(node['nulls'], 1)
+        self.assertEqual(node['missing'], 1)
+        self.assertEqual(node['presence'], .5)
+
     def test_review_closed_stdout(self):
         code = "import os,sys,shapeledger as s; os.close(sys.stdout.fileno()); sys.exit(s.main(sys.argv[1:]))"
         path = self.write('{}')
