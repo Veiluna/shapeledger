@@ -13,6 +13,7 @@ test_09_type_additions_and_removals (test_shapeledger.ShapeledgerTests.test_09_t
 test_10_stable_json (test_shapeledger.ShapeledgerTests.test_10_stable_json) ... ok
 test_11_markdown_escaping (test_shapeledger.ShapeledgerTests.test_11_markdown_escaping) ... ok
 test_12_stdin_one_side (test_shapeledger.ShapeledgerTests.test_12_stdin_one_side) ... ok
+test_13_include_prefix_boundary (test_shapeledger.ShapeledgerTests.test_13_include_prefix_boundary) ... ok
 test_bom_before_blank_jsonl_line (test_shapeledger.ShapeledgerTests.test_bom_before_blank_jsonl_line) ... ok
 test_markdown_bidi_controls_and_line_separators (test_shapeledger.ShapeledgerTests.test_markdown_bidi_controls_and_line_separators) ... ok
 test_review_closed_stdout (test_shapeledger.ShapeledgerTests.test_review_closed_stdout) ... ok
@@ -22,7 +23,7 @@ test_review_stdin_utf8_bom_and_bad_bytes (test_shapeledger.ShapeledgerTests.test
 test_stdin_bom_before_blank_jsonl_line (test_shapeledger.ShapeledgerTests.test_stdin_bom_before_blank_jsonl_line) ... ok
 
 ----------------------------------------------------------------------
-Ran 19 tests in 3.360s
+Ran 20 tests in 3.512s
 
 OK
 

@@ -1,23 +1,30 @@
-# Validation 1.2.0
+# Validation 1.3.0
 
-New test added before implementation: `test_12_stdin_one_side`.
+New test added before implementation: `test_13_include_prefix_boundary`.
 
 Previous-source run failed as expected:
 
 ```text
-test_12_stdin_one_side (test_shapeledger.ShapeledgerTests.test_12_stdin_one_side) ... FAIL
+test_13_include_prefix_boundary (test_shapeledger.ShapeledgerTests.test_13_include_prefix_boundary) ... FAIL
 
 ======================================================================
-FAIL: test_12_stdin_one_side (test_shapeledger.ShapeledgerTests.test_12_stdin_one_side)
+FAIL: test_13_include_prefix_boundary (test_shapeledger.ShapeledgerTests.test_13_include_prefix_boundary)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "test_shapeledger.py", line 112, in test_12_stdin_one_side
-    self.assertEqual(result.returncode, 0)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 2 != 0
+  File "test_shapeledger.py", line 117, in test_13_include_prefix_boundary
+    self.assertEqual([c['path'] for c in s.compare(a, b, includes=['$/k:x'])], ['$/k:x'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['$/k:x', '$/k:xy'] != ['$/k:x']
+
+First list contains 1 additional elements.
+First extra element 1:
+'$/k:xy'
+
+- ['$/k:x', '$/k:xy']
++ ['$/k:x']
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.182s
+Ran 1 test in 0.004s
 
 FAILED (failures=1)
 
@@ -38,6 +45,7 @@ test_09_type_additions_and_removals (test_shapeledger.ShapeledgerTests.test_09_t
 test_10_stable_json (test_shapeledger.ShapeledgerTests.test_10_stable_json) ... ok
 test_11_markdown_escaping (test_shapeledger.ShapeledgerTests.test_11_markdown_escaping) ... ok
 test_12_stdin_one_side (test_shapeledger.ShapeledgerTests.test_12_stdin_one_side) ... ok
+test_13_include_prefix_boundary (test_shapeledger.ShapeledgerTests.test_13_include_prefix_boundary) ... ok
 test_bom_before_blank_jsonl_line (test_shapeledger.ShapeledgerTests.test_bom_before_blank_jsonl_line) ... ok
 test_markdown_bidi_controls_and_line_separators (test_shapeledger.ShapeledgerTests.test_markdown_bidi_controls_and_line_separators) ... ok
 test_review_closed_stdout (test_shapeledger.ShapeledgerTests.test_review_closed_stdout) ... ok
@@ -47,7 +55,7 @@ test_review_stdin_utf8_bom_and_bad_bytes (test_shapeledger.ShapeledgerTests.test
 test_stdin_bom_before_blank_jsonl_line (test_shapeledger.ShapeledgerTests.test_stdin_bom_before_blank_jsonl_line) ... ok
 
 ----------------------------------------------------------------------
-Ran 19 tests in 4.392s
+Ran 20 tests in 4.905s
 
 OK
 
