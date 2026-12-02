@@ -1,27 +1,33 @@
-# Validation 0.9.0
+# Validation 1.0.0
 
-New test added before implementation: `test_09_type_additions_and_removals`.
+New test added before implementation: `test_10_stable_json`.
 
 Previous-source run failed as expected:
 
 ```text
-test_09_type_additions_and_removals (test_shapeledger.ShapeledgerTests.test_09_type_additions_and_removals) ... FAIL
+test_10_stable_json (test_shapeledger.ShapeledgerTests.test_10_stable_json) ... ERROR
 
 ======================================================================
-FAIL: test_09_type_additions_and_removals (test_shapeledger.ShapeledgerTests.test_09_type_additions_and_removals)
+ERROR: test_10_stable_json (test_shapeledger.ShapeledgerTests.test_10_stable_json)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "test_shapeledger.py", line 94, in test_09_type_additions_and_removals
-    self.assertEqual({(c['kind'], c.get('type')) for c in result}, {('type_removed', 'boolean'), ('type_added', 'number')})
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: Items in the second set but not the first:
-('type_removed', 'boolean')
-('type_added', 'number')
+  File "test_shapeledger.py", line 101, in test_10_stable_json
+    self.assertEqual(json.loads(one.stdout)['changes'], [])
+                     ~~~~~~~~~~^^^^^^^^^^^^
+  File "stdlib/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "stdlib/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "stdlib/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.004s
+Ran 1 test in 0.366s
 
-FAILED (failures=1)
+FAILED (errors=1)
 
 ```
 
@@ -37,12 +43,13 @@ test_06_null_is_present (test_shapeledger.ShapeledgerTests.test_06_null_is_prese
 test_07_type_set (test_shapeledger.ShapeledgerTests.test_07_type_set) ... ok
 test_08_field_changes_need_observed_parent (test_shapeledger.ShapeledgerTests.test_08_field_changes_need_observed_parent) ... ok
 test_09_type_additions_and_removals (test_shapeledger.ShapeledgerTests.test_09_type_additions_and_removals) ... ok
+test_10_stable_json (test_shapeledger.ShapeledgerTests.test_10_stable_json) ... ok
 test_bom_before_blank_jsonl_line (test_shapeledger.ShapeledgerTests.test_bom_before_blank_jsonl_line) ... ok
 test_review_closed_stdout (test_shapeledger.ShapeledgerTests.test_review_closed_stdout) ... ok
 test_review_invalid_utf8_physical_line (test_shapeledger.ShapeledgerTests.test_review_invalid_utf8_physical_line) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 2.261s
+Ran 13 tests in 2.659s
 
 OK
 

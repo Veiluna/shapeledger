@@ -93,6 +93,13 @@ class ShapeledgerTests(unittest.TestCase):
         result = s.compare(s.profile_values([{'x': True}]), s.profile_values([{'x': 1}]))
         self.assertEqual({(c['kind'], c.get('type')) for c in result}, {('type_removed', 'boolean'), ('type_added', 'number')})
 
+    def test_10_stable_json(self):
+        a, b = self.write('{"b":2,"a":1}'), self.write('{"a":1,"b":2}')
+        one = self.cli('compare', a, b, '--output', 'json')
+        two = self.cli('compare', a, b, '--output', 'json')
+        self.assertEqual(one.stdout, two.stdout)
+        self.assertEqual(json.loads(one.stdout)['changes'], [])
+
     def test_review_closed_stdout(self):
         code = "import os,sys,shapeledger as s; os.close(sys.stdout.fileno()); sys.exit(s.main(sys.argv[1:]))"
         path = self.write('{}')

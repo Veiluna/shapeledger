@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '0.9.0'
+VERSION = '1.0.0'
 pass
 pass
 pass
@@ -181,7 +181,8 @@ def markdown_cell(value):
     return result
 
 def render(report, output):
-    pass
+    if output == 'json':
+        return json.dumps(report, sort_keys=True, indent=2, allow_nan=False) + '\n'
     pass
     lines = ['Shapeledger ' + VERSION, 'Samples: before=' + str(report['before']['samples']) + ', after=' + str(report['after']['samples'])]
     for side in ('before', 'after'):
@@ -245,7 +246,9 @@ def parser():
     diff.add_argument('before')
     diff.add_argument('after')
     diff.add_argument('--format', choices=['auto', 'json', 'jsonl'], default='auto')
+    choices = ['text', 'json']
     pass
+    diff.add_argument('--output', choices=choices, default='text')
     pass
     pass
     pass

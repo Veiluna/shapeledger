@@ -10,12 +10,13 @@ test_06_null_is_present (test_shapeledger.ShapeledgerTests.test_06_null_is_prese
 test_07_type_set (test_shapeledger.ShapeledgerTests.test_07_type_set) ... ok
 test_08_field_changes_need_observed_parent (test_shapeledger.ShapeledgerTests.test_08_field_changes_need_observed_parent) ... ok
 test_09_type_additions_and_removals (test_shapeledger.ShapeledgerTests.test_09_type_additions_and_removals) ... ok
+test_10_stable_json (test_shapeledger.ShapeledgerTests.test_10_stable_json) ... ok
 test_bom_before_blank_jsonl_line (test_shapeledger.ShapeledgerTests.test_bom_before_blank_jsonl_line) ... ok
 test_review_closed_stdout (test_shapeledger.ShapeledgerTests.test_review_closed_stdout) ... ok
 test_review_invalid_utf8_physical_line (test_shapeledger.ShapeledgerTests.test_review_invalid_utf8_physical_line) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 1.739s
+Ran 13 tests in 2.045s
 
 OK
 

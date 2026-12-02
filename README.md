@@ -1,6 +1,6 @@
-# shapeledger 0.9.0
+# shapeledger 1.0.0
 
-[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v0.9.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
+[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v1.0.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
 
 See API shape drift before your agent does. A single local Python file compares JSON samples without printing payload values.
 
@@ -30,6 +30,7 @@ A JSON document is **one sample**, including a root array. Booleans and numbers 
 - Observed type sets per path
 - Observed field additions and removals
 - Type additions and removals
+- Stable sorted JSON reports
 
 `.jsonl` / `.ndjson` selects JSONL automatically; other names select JSON. `--format jsonl` overrides detection.
 Blank JSONL lines are skipped; invalid records, including invalid UTF-8 bytes, report their physical one-based line number. Empty JSONL has zero samples.
@@ -49,6 +50,13 @@ An explicit null is a present field with type `null`; `nulls` and `missing` are 
 
 Field additions/removals require an observed object parent on both sides. If one side never observes that parent,
 there is insufficient evidence for child-field disappearance. Differences describe these samples, not production errors.
+
+```sh
+python shapeledger.py compare examples/before.json examples/after.json --output json
+```
+
+JSON output uses sorted keys and paths; repeated comparisons produce identical bytes. Reports include both complete
+profiles plus `changes`. Numeric type counts aggregate integers and finite floats as `number`.
 
 ## 中文简明使用
 
