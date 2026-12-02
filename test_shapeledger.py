@@ -82,6 +82,13 @@ class ShapeledgerTests(unittest.TestCase):
         node = s.profile_values([{'x': True}, {'x': 1}, {'x': None}, {'x': []}])['nodes']['$/k:x']
         self.assertEqual(node['observed_types'], ['array', 'boolean', 'null', 'number'])
 
+    def test_08_field_changes_need_observed_parent(self):
+        result = s.compare(s.profile_values([{'a': 1}]), s.profile_values([{'b': 2}]))
+        self.assertEqual({(c['kind'], c['path']) for c in result}, {('field_removed', '$/k:a'), ('field_added', '$/k:b')})
+        changes = s.compare(s.profile_values([{'a': {'x': 1}}]), s.profile_values([{'a': None}]))
+        self.assertFalse(any(c['kind'] == 'field_removed' for c in changes))
+        self.assertEqual(s.compare(s.profile_values([{'x': 1}]), s.profile_values([])), [])
+
     def test_review_closed_stdout(self):
         code = "import os,sys,shapeledger as s; os.close(sys.stdout.fileno()); sys.exit(s.main(sys.argv[1:]))"
         path = self.write('{}')

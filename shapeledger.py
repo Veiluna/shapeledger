@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '0.7.0'
+VERSION = '0.8.0'
 pass
 pass
 pass
@@ -144,7 +144,20 @@ pass
 def compare(before, after, includes=(), excludes=(), threshold=0.0):
     changes = []
     pass
-    pass
+    left, right = (before['nodes'], after['nodes'])
+    for path in sorted(set(left) | set(right)):
+        if not selected(path, includes, excludes):
+            continue
+        a, b = (left.get(path), right.get(path))
+        if a is None or b is None:
+            existing = a if a is not None else b
+            other = right if a is not None else left
+            parent = existing.get('parent')
+            if parent is not None and other.get(parent, {}).get('types', {}).get('object', 0):
+                changes.append({'kind': 'field_removed' if a is not None else 'field_added', 'path': path})
+            continue
+        pass
+        pass
     return changes
 pass
 pass

@@ -1,6 +1,6 @@
-# shapeledger 0.7.0
+# shapeledger 0.8.0
 
-[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v0.7.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
+[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v0.8.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
 
 See API shape drift before your agent does. A single local Python file compares JSON samples without printing payload values.
 
@@ -28,6 +28,7 @@ A JSON document is **one sample**, including a root array. Booleans and numbers 
 - Parent-object field presence and missing counts
 - Explicit null counts separate from missing
 - Observed type sets per path
+- Observed field additions and removals
 
 `.jsonl` / `.ndjson` selects JSONL automatically; other names select JSON. `--format jsonl` overrides detection.
 Blank JSONL lines are skipped; invalid records, including invalid UTF-8 bytes, report their physical one-based line number. Empty JSONL has zero samples.
@@ -44,6 +45,9 @@ Absent parent objects, null parents and scalar parents add no denominator to the
 no field presence denominator. A path absent from all samples is unobserved, not a fabricated zero-rate field.
 
 An explicit null is a present field with type `null`; `nulls` and `missing` are separate counts.
+
+Field additions/removals require an observed object parent on both sides. If one side never observes that parent,
+there is insufficient evidence for child-field disappearance. Differences describe these samples, not production errors.
 
 ## 中文简明使用
 
