@@ -1,6 +1,6 @@
-# shapeledger 0.2.0
+# shapeledger 0.3.0
 
-[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v0.2.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
+[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v0.3.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
 
 See API shape drift before your agent does. A single local Python file compares JSON samples without printing payload values.
 
@@ -23,10 +23,14 @@ A JSON document is **one sample**, including a root array. Booleans and numbers 
 
 - Root types and sample counts
 - JSONL streaming samples and safe line errors
+- Nested object paths with collision-safe escaping
 
 `.jsonl` / `.ndjson` selects JSONL automatically; other names select JSON. `--format jsonl` overrides detection.
 Blank JSONL lines are skipped; invalid records, including invalid UTF-8 bytes, report their physical one-based line number. Empty JSONL has zero samples.
 JSONL is read one line at a time; each record is decoded in memory. A single JSON document is decoded in memory.
+
+Paths start at `$`. An object key is `/k:` plus its JSON Pointer escaped name (`~` becomes `~0`, `/` becomes `~1`).
+An empty key is `/k:`. Reports retain field names; they never retain field values.
 
 ## 中文简明使用
 

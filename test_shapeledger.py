@@ -52,6 +52,12 @@ class ShapeledgerTests(unittest.TestCase):
         self.assertEqual(s.load_samples(str(path))['samples'], 2)
         self.assertEqual(s.load_samples(str(self.write('', '.jsonl')))['samples'], 0)
 
+    def test_03_nested_and_collision_safe_paths(self):
+        nodes = s.profile_values([{'a/b': {'~': 1}, 'a': {'b': 2}, '': True}])['nodes']
+        self.assertIn('$/k:a~1b/k:~0', nodes)
+        self.assertIn('$/k:a/k:b', nodes)
+        self.assertEqual(nodes['$/k:']['types'], {'boolean': 1})
+
     def test_review_closed_stdout(self):
         code = "import os,sys,shapeledger as s; os.close(sys.stdout.fileno()); sys.exit(s.main(sys.argv[1:]))"
         path = self.write('{}')

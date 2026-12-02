@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '0.2.0'
+VERSION = '0.3.0'
 pass
 pass
 pass
@@ -39,7 +39,9 @@ def observe(profile, value, path='$', parent=None):
     node['types'][observed_type] = node['types'].get(observed_type, 0) + 1
     pass
     pass
-    pass
+    if isinstance(value, dict):
+        for key, child in value.items():
+            observe(profile, child, key_path(path, key), path)
     pass
 
 def finish(profile):
