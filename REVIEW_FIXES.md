@@ -6,5 +6,6 @@ New regression tests were added before these fixes. On the old final implementat
 - v0.2+: remove the UTF-8 BOM only at the start of the first physical line, skip blank records, and preserve line numbers on decoding errors.
 - v1.1+: Markdown displays controls, including bidirectional controls, line/paragraph separators, lone surrogates and output-unencodable characters, using visible escapes.
 - v1.2+: stdin and file samples share strict UTF-8/BOM handling independent of process encoding.
+- v1.5+: exact counter deltas respect decimal thresholds, including equal boundaries and extreme negative exponents.
 
 The hardlink preservation regression skips only if the OS sandbox denies hardlink creation; ordinary files and lexical aliases remain exercised. No production data is used.

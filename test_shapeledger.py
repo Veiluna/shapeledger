@@ -123,6 +123,12 @@ class ShapeledgerTests(unittest.TestCase):
         self.assertEqual(s.compare(a, b, includes=['$'], excludes=['$']), [])
         self.assertEqual([c['path'] for c in s.compare(a, b, excludes=['$/k:x'])], ['$/k:xy'])
 
+    def test_15_presence_threshold(self):
+        a, b = s.profile_values([{'x': 1}, {}]), s.profile_values([{'x': 2}, {'x': 3}])
+        self.assertEqual(len(s.compare(a, b, threshold=.49)), 1)
+        self.assertEqual(s.compare(a, b, threshold=.5), [])
+        self.assertEqual(self.cli('compare', self.write('{}'), self.write('{}'), '--presence-threshold', 'nan').returncode, 2)
+
     def test_review_closed_stdout(self):
         code = "import os,sys,shapeledger as s; os.close(sys.stdout.fileno()); sys.exit(s.main(sys.argv[1:]))"
         path = self.write('{}')
@@ -185,6 +191,27 @@ class ShapeledgerTests(unittest.TestCase):
         result = subprocess.run([sys.executable, '-B', str(Path(s.__file__).resolve()), 'compare', '-', str(target), '--format', 'jsonl'], input=b'{}\n\xff\n', capture_output=True)
         self.assertEqual(result.returncode, 2)
         self.assertIn(b'line 2', result.stderr)
+
+
+    def test_extreme_decimal_exponent(self):
+        before = self.write('{}\n{"x": 1}\n', '.jsonl')
+        after = self.write('{"x": 1}\n', '.jsonl')
+        for target, changes in ((before, 0), (after, 1)):
+            result = subprocess.run([sys.executable, '-B', s.__file__, 'compare', str(before),
+                                     str(target), '--presence-threshold', '1e-100000000',
+                                     '--output', 'json'], capture_output=True, timeout=5)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(len(json.loads(result.stdout)['changes']), changes)
+
+    def test_review_exact_presence_threshold(self):
+        a = s.profile_values([{'x': 1}] * 3 + [{}] * 2)
+        b = s.profile_values([{'x': 1}] * 4 + [{}])
+        self.assertEqual(s.compare(a, b, threshold=.2), [])
+        self.assertEqual(len(s.compare(a, b, threshold=.19999999999999999)), 1)
+        before = self.write('{}\n{}\n{"x":1}\n{"x":1}\n{"x":1}\n', '.jsonl')
+        after = self.write('{}\n{"x":1}\n{"x":1}\n{"x":1}\n{"x":1}\n', '.jsonl')
+        result = self.cli('compare', before, after, '--presence-threshold', '.2', '--output', 'json')
+        self.assertEqual(json.loads(result.stdout)['changes'], [])
 
 if __name__ == '__main__':
     unittest.main()

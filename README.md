@@ -1,6 +1,6 @@
-# shapeledger 1.4.0
+# shapeledger 1.5.0
 
-[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v1.4.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
+[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v1.5.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
 
 See API shape drift before your agent does. A single local Python file compares JSON samples without printing payload values.
 
@@ -35,6 +35,7 @@ A JSON document is **one sample**, including a root array. Booleans and numbers 
 - One-sided stdin input
 - Included path subtrees
 - Excluded path subtrees
+- Presence-rate change thresholds
 
 `.jsonl` / `.ndjson` selects JSONL automatically; other names select JSON. `--format jsonl` overrides detection.
 Blank JSONL lines are skipped; invalid records, including invalid UTF-8 bytes, report their physical one-based line number. Empty JSONL has zero samples.
@@ -69,6 +70,8 @@ Use `-` for exactly one compare input, e.g. `cat examples/after.json | python sh
 Repeat `--include '$/k:status'` to select exact paths and descendant subtrees. Selection filters differences; complete aggregate profiles remain in reports and exports.
 
 Repeat `--exclude '$/k:debug'` to exclude subtrees. Exclusion takes precedence over inclusion; prefixes respect token boundaries.
+
+`--presence-threshold 0.1` reports a presence change only when its absolute fractional delta is **greater than** 0.1. Comparison uses exact counter ratios and the decimal threshold, so 3/5 to 4/5 is exactly 0.2 and does not exceed 0.2. Default 0 reports every nonzero delta; this does not suppress field/type changes.
 
 ## 中文简明使用
 

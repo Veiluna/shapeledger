@@ -6,10 +6,11 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.4.0'
+VERSION = '1.5.0'
 pass
 pass
-pass
+from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 
 def kind(value):
     if value is None:
@@ -141,11 +142,18 @@ def selected(path, includes=(), excludes=()):
     if any((matches(prefix) for prefix in excludes)):
         return False
     return True
-pass
+
+def exceeds_threshold(delta, threshold):
+    """Compare exactly, bounding exponent expansion by input and counter sizes."""
+    if not delta or not threshold:
+        return bool(delta)
+    if threshold.adjusted() < -delta.denominator.bit_length():
+        return True
+    return abs(delta) > Fraction(threshold)
 
 def compare(before, after, includes=(), excludes=(), threshold=0.0):
     changes = []
-    pass
+    threshold = Decimal(str(threshold))
     left, right = (before['nodes'], after['nodes'])
     for path in sorted(set(left) | set(right)):
         if not selected(path, includes, excludes):
@@ -162,7 +170,10 @@ def compare(before, after, includes=(), excludes=(), threshold=0.0):
             changes.append({'kind': 'type_removed', 'path': path, 'type': name})
         for name in sorted(set(b['types']) - set(a['types'])):
             changes.append({'kind': 'type_added', 'path': path, 'type': name})
-        pass
+        if 'presence' in a and 'presence' in b:
+            exact_delta = Fraction(b['observations'], b['parent_objects']) - Fraction(a['observations'], a['parent_objects'])
+            if exceeds_threshold(exact_delta, threshold):
+                changes.append({'kind': 'presence_changed', 'path': path, 'before': a['presence'], 'after': b['presence'], 'delta': float(exact_delta)})
     return changes
 pass
 pass
@@ -260,7 +271,7 @@ def parser():
     diff.add_argument('--output', choices=choices, default='text')
     diff.add_argument('--include', action='append', default=[], metavar='PATH')
     diff.add_argument('--exclude', action='append', default=[], metavar='PATH')
-    pass
+    diff.add_argument('--presence-threshold', type=probability, default=0.0, metavar='FRACTION')
     pass
     pass
     pass

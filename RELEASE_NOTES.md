@@ -1,7 +1,7 @@
-# 1.4.0
+# 1.5.0
 
-Excluded path subtrees.
+Presence-rate change thresholds.
 
-Validation: 21 cumulative synthetic regression tests, with any environment-limited skips disclosed in VALIDATION.md; new behavior first failed against the preceding implementation.
+Validation: 24 cumulative synthetic regression tests, with any environment-limited skips disclosed in VALIDATION.md; new behavior first failed against the preceding implementation.
 
 See VALIDATION.md and REVIEW_FIXES.md for exact evidence. Independent diff review required before release.
