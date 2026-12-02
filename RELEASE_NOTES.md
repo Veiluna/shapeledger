@@ -1,7 +1,7 @@
-# 1.5.0
+# 1.6.0
 
-Presence-rate change thresholds.
+Selected drift kinds as CI exit gates.
 
-Validation: 24 cumulative synthetic regression tests, with any environment-limited skips disclosed in VALIDATION.md; new behavior first failed against the preceding implementation.
+Validation: 25 cumulative synthetic regression tests, with any environment-limited skips disclosed in VALIDATION.md; new behavior first failed against the preceding implementation.
 
 See VALIDATION.md and REVIEW_FIXES.md for exact evidence. Independent diff review required before release.

@@ -16,6 +16,7 @@ test_12_stdin_one_side (test_shapeledger.ShapeledgerTests.test_12_stdin_one_side
 test_13_include_prefix_boundary (test_shapeledger.ShapeledgerTests.test_13_include_prefix_boundary) ... ok
 test_14_exclude_wins (test_shapeledger.ShapeledgerTests.test_14_exclude_wins) ... ok
 test_15_presence_threshold (test_shapeledger.ShapeledgerTests.test_15_presence_threshold) ... ok
+test_16_ci_exit_codes (test_shapeledger.ShapeledgerTests.test_16_ci_exit_codes) ... ok
 test_bom_before_blank_jsonl_line (test_shapeledger.ShapeledgerTests.test_bom_before_blank_jsonl_line) ... ok
 test_extreme_decimal_exponent (test_shapeledger.ShapeledgerTests.test_extreme_decimal_exponent) ... ok
 test_markdown_bidi_controls_and_line_separators (test_shapeledger.ShapeledgerTests.test_markdown_bidi_controls_and_line_separators) ... ok
@@ -27,7 +28,7 @@ test_review_stdin_utf8_bom_and_bad_bytes (test_shapeledger.ShapeledgerTests.test
 test_stdin_bom_before_blank_jsonl_line (test_shapeledger.ShapeledgerTests.test_stdin_bom_before_blank_jsonl_line) ... ok
 
 ----------------------------------------------------------------------
-Ran 24 tests in 4.341s
+Ran 25 tests in 4.873s
 
 OK
 

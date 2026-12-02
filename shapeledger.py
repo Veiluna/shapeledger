@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.5.0'
+VERSION = '1.6.0'
 pass
 pass
 from decimal import Decimal, InvalidOperation
@@ -272,7 +272,7 @@ def parser():
     diff.add_argument('--include', action='append', default=[], metavar='PATH')
     diff.add_argument('--exclude', action='append', default=[], metavar='PATH')
     diff.add_argument('--presence-threshold', type=probability, default=0.0, metavar='FRACTION')
-    pass
+    diff.add_argument('--fail-on', action='append', choices=['field_added', 'field_removed', 'type_added', 'type_removed', 'presence_changed'], default=[])
     pass
     pass
     pass
@@ -292,7 +292,8 @@ def main(argv=None):
         changes = compare(before, after, getattr(args, 'include', ()), getattr(args, 'exclude', ()), getattr(args, 'presence_threshold', 0.0))
         report = {'tool': 'shapeledger', 'version': VERSION, 'before': before, 'after': after, 'changes': changes}
         write_output(render(report, getattr(args, 'output', 'text')))
-        pass
+        if any((change['kind'] in args.fail_on for change in changes)):
+            return 1
         return 0
     except (ValueError, OSError, RecursionError, OverflowError):
         sys.stderr.write('shapeledger: input/report error')

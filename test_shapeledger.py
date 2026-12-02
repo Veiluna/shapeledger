@@ -129,6 +129,12 @@ class ShapeledgerTests(unittest.TestCase):
         self.assertEqual(s.compare(a, b, threshold=.5), [])
         self.assertEqual(self.cli('compare', self.write('{}'), self.write('{}'), '--presence-threshold', 'nan').returncode, 2)
 
+    def test_16_ci_exit_codes(self):
+        a, b = self.write('{}'), self.write('{"x":1}')
+        self.assertEqual(self.cli('compare', a, b, '--fail-on', 'field_added').returncode, 1)
+        self.assertEqual(self.cli('compare', a, b, '--fail-on', 'type_added').returncode, 0)
+        self.assertEqual(self.cli('compare', self.root / 'missing', b, '--fail-on', 'field_added').returncode, 2)
+
     def test_review_closed_stdout(self):
         code = "import os,sys,shapeledger as s; os.close(sys.stdout.fileno()); sys.exit(s.main(sys.argv[1:]))"
         path = self.write('{}')

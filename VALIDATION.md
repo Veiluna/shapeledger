@@ -1,23 +1,23 @@
-# Validation 1.5.0
+# Validation 1.6.0
 
-New test added before implementation: `test_15_presence_threshold`.
+New test added before implementation: `test_16_ci_exit_codes`.
 
 Previous-source run failed as expected:
 
 ```text
-test_15_presence_threshold (test_shapeledger.ShapeledgerTests.test_15_presence_threshold) ... FAIL
+test_16_ci_exit_codes (test_shapeledger.ShapeledgerTests.test_16_ci_exit_codes) ... FAIL
 
 ======================================================================
-FAIL: test_15_presence_threshold (test_shapeledger.ShapeledgerTests.test_15_presence_threshold)
+FAIL: test_16_ci_exit_codes (test_shapeledger.ShapeledgerTests.test_16_ci_exit_codes)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "test_shapeledger.py", line 128, in test_15_presence_threshold
-    self.assertEqual(len(s.compare(a, b, threshold=.49)), 1)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 0 != 1
+  File "test_shapeledger.py", line 134, in test_16_ci_exit_codes
+    self.assertEqual(self.cli('compare', a, b, '--fail-on', 'field_added').returncode, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.035s
+Ran 1 test in 0.195s
 
 FAILED (failures=1)
 
@@ -41,6 +41,7 @@ test_12_stdin_one_side (test_shapeledger.ShapeledgerTests.test_12_stdin_one_side
 test_13_include_prefix_boundary (test_shapeledger.ShapeledgerTests.test_13_include_prefix_boundary) ... ok
 test_14_exclude_wins (test_shapeledger.ShapeledgerTests.test_14_exclude_wins) ... ok
 test_15_presence_threshold (test_shapeledger.ShapeledgerTests.test_15_presence_threshold) ... ok
+test_16_ci_exit_codes (test_shapeledger.ShapeledgerTests.test_16_ci_exit_codes) ... ok
 test_bom_before_blank_jsonl_line (test_shapeledger.ShapeledgerTests.test_bom_before_blank_jsonl_line) ... ok
 test_extreme_decimal_exponent (test_shapeledger.ShapeledgerTests.test_extreme_decimal_exponent) ... ok
 test_markdown_bidi_controls_and_line_separators (test_shapeledger.ShapeledgerTests.test_markdown_bidi_controls_and_line_separators) ... ok
@@ -52,7 +53,7 @@ test_review_stdin_utf8_bom_and_bad_bytes (test_shapeledger.ShapeledgerTests.test
 test_stdin_bom_before_blank_jsonl_line (test_shapeledger.ShapeledgerTests.test_stdin_bom_before_blank_jsonl_line) ... ok
 
 ----------------------------------------------------------------------
-Ran 24 tests in 5.628s
+Ran 25 tests in 5.852s
 
 OK
 
