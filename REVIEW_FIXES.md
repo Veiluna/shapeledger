@@ -4,5 +4,6 @@ New regression tests were added before these fixes. On the old final implementat
 
 - All versions: flush report/help/version output before success; closed stdout returns 2 without a shutdown traceback.
 - v0.2+: remove the UTF-8 BOM only at the start of the first physical line, skip blank records, and preserve line numbers on decoding errors.
+- v1.1+: Markdown displays controls, including bidirectional controls, line/paragraph separators, lone surrogates and output-unencodable characters, using visible escapes.
 
 The hardlink preservation regression skips only if the OS sandbox denies hardlink creation; ordinary files and lexical aliases remain exercised. No production data is used.

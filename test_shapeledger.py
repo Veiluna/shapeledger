@@ -100,6 +100,12 @@ class ShapeledgerTests(unittest.TestCase):
         self.assertEqual(one.stdout, two.stdout)
         self.assertEqual(json.loads(one.stdout)['changes'], [])
 
+    def test_11_markdown_escaping(self):
+        result = self.cli('compare', self.write('{}'), self.write('{"a|b\\n[link](x)": 1}'), '--output', 'markdown')
+        self.assertEqual(result.returncode, 0)
+        self.assertIn('&#124;', result.stdout)
+        self.assertNotIn('[link]', result.stdout)
+
     def test_review_closed_stdout(self):
         code = "import os,sys,shapeledger as s; os.close(sys.stdout.fileno()); sys.exit(s.main(sys.argv[1:]))"
         path = self.write('{}')
@@ -125,6 +131,27 @@ class ShapeledgerTests(unittest.TestCase):
         result = self.cli('compare', path, path)
         self.assertEqual(result.returncode, 2)
         self.assertIn('line 3', result.stderr)
+
+
+    def test_markdown_bidi_controls_and_line_separators(self):
+        controls = '\u061c\u200e\u200f\u2028\u2029\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069'
+        result = self.cli('compare', self.write('{}'), self.write(json.dumps({controls: 1})), '--output', 'markdown')
+        self.assertEqual(result.returncode, 0)
+        for char in controls:
+            self.assertNotIn(char, result.stdout)
+            self.assertIn(format(ord(char), '04x'), result.stdout)
+
+    def test_review_markdown_visible_and_encodable(self):
+        before = self.write('{}')
+        after = self.write(json.dumps({'a\x01\ud800\U0001f680': 1}))
+        code = "import sys,shapeledger as s; sys.stdout.reconfigure(encoding='gbk'); sys.exit(s.main(sys.argv[1:]))"
+        result = subprocess.run([sys.executable, '-B', '-c', code, 'compare', str(before), str(after), '--output', 'markdown'], capture_output=True, cwd=Path(s.__file__).parent)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        rendered = result.stdout.decode('gbk')
+        self.assertNotIn('\x01', rendered)
+        self.assertIn('u0001', rendered)
+        self.assertIn('ud800', rendered)
+        self.assertIn('U0001f680', rendered)
 
 if __name__ == '__main__':
     unittest.main()

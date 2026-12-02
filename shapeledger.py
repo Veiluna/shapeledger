@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.0.0'
+VERSION = '1.1.0'
 pass
 pass
 pass
@@ -183,7 +183,14 @@ def markdown_cell(value):
 def render(report, output):
     if output == 'json':
         return json.dumps(report, sort_keys=True, indent=2, allow_nan=False) + '\n'
-    pass
+    if output == 'markdown':
+        lines = ['# Shapeledger comparison', '', '| Kind | Path | Details |', '| --- | --- | --- |']
+        for change in report['changes']:
+            details = {k: v for k, v in change.items() if k not in ('kind', 'path')}
+            lines.append('| ' + ' | '.join((markdown_cell(v) for v in (change['kind'], change['path'], json.dumps(details, sort_keys=True)))) + ' |')
+        lines.extend(['', 'Samples: before=' + str(report['before']['samples']) + ', after=' + str(report['after']['samples']), '', 'Observed differences are evidence from these samples, not proof of production errors.'])
+        pass
+        return '\n'.join(lines) + '\n'
     lines = ['Shapeledger ' + VERSION, 'Samples: before=' + str(report['before']['samples']) + ', after=' + str(report['after']['samples'])]
     for side in ('before', 'after'):
         for path, node in sorted(report[side]['nodes'].items()):
@@ -247,7 +254,7 @@ def parser():
     diff.add_argument('after')
     diff.add_argument('--format', choices=['auto', 'json', 'jsonl'], default='auto')
     choices = ['text', 'json']
-    pass
+    choices.append('markdown')
     diff.add_argument('--output', choices=choices, default='text')
     pass
     pass

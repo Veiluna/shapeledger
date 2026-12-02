@@ -1,7 +1,7 @@
-# 1.0.0
+# 1.1.0
 
-Stable sorted JSON reports.
+Escaped Markdown difference tables.
 
-Validation: 13 cumulative synthetic regression tests, with any environment-limited skips disclosed in VALIDATION.md; new behavior first failed against the preceding implementation.
+Validation: 16 cumulative synthetic regression tests, with any environment-limited skips disclosed in VALIDATION.md; new behavior first failed against the preceding implementation.
 
 See VALIDATION.md and REVIEW_FIXES.md for exact evidence. Independent diff review required before release.
