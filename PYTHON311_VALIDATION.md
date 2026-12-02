@@ -20,10 +20,13 @@ test_16_ci_exit_codes (test_shapeledger.ShapeledgerTests.test_16_ci_exit_codes) 
 test_17_value_free_baseline (test_shapeledger.ShapeledgerTests.test_17_value_free_baseline) ... ok
 test_18_baseline_comparison_validation (test_shapeledger.ShapeledgerTests.test_18_baseline_comparison_validation) ... ok
 test_19_merge_recounts_and_rejects_overlap (test_shapeledger.ShapeledgerTests.test_19_merge_recounts_and_rejects_overlap) ... ok
+test_20_sample_caps_and_disclosure (test_shapeledger.ShapeledgerTests.test_20_sample_caps_and_disclosure) ... ok
 test_bom_before_blank_jsonl_line (test_shapeledger.ShapeledgerTests.test_bom_before_blank_jsonl_line) ... ok
 test_extreme_decimal_exponent (test_shapeledger.ShapeledgerTests.test_extreme_decimal_exponent) ... ok
 test_markdown_bidi_controls_and_line_separators (test_shapeledger.ShapeledgerTests.test_markdown_bidi_controls_and_line_separators) ... ok
+test_multishard_baseline_cannot_retain_per_shard_cap (test_shapeledger.ShapeledgerTests.test_multishard_baseline_cannot_retain_per_shard_cap) ... ok
 test_review_atomic_save_never_clobbers (test_shapeledger.ShapeledgerTests.test_review_atomic_save_never_clobbers) ... ok
+test_review_cap_invalid_bytes_and_metadata (test_shapeledger.ShapeledgerTests.test_review_cap_invalid_bytes_and_metadata) ... ok
 test_review_closed_stdout (test_shapeledger.ShapeledgerTests.test_review_closed_stdout) ... ok
 test_review_exact_presence_threshold (test_shapeledger.ShapeledgerTests.test_review_exact_presence_threshold) ... ok
 test_review_existing_hardlink_is_not_overwritten (test_shapeledger.ShapeledgerTests.test_review_existing_hardlink_is_not_overwritten) ... ok
@@ -35,7 +38,7 @@ test_review_tilde_paths_and_baseline_stdin (test_shapeledger.ShapeledgerTests.te
 test_stdin_bom_before_blank_jsonl_line (test_shapeledger.ShapeledgerTests.test_stdin_bom_before_blank_jsonl_line) ... ok
 
 ----------------------------------------------------------------------
-Ran 32 tests in 8.467s
+Ran 35 tests in 9.011s
 
 OK
 

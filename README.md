@@ -1,6 +1,6 @@
-# shapeledger 1.9.0
+# shapeledger 1.10.0
 
-[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v1.9.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
+[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v1.10.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
 
 See API shape drift before your agent does. A single local Python file compares JSON samples without printing payload values.
 
@@ -40,6 +40,7 @@ A JSON document is **one sample**, including a root array. Booleans and numbers 
 - Value-free reusable baseline export
 - Validated baseline-to-sample comparisons
 - Compatible shard merging with recounted denominators
+- Per-input sample limits and truncation disclosure
 
 `.jsonl` / `.ndjson` selects JSONL automatically; other names select JSON. `--format jsonl` overrides detection.
 Blank JSONL lines are skipped; invalid records, including invalid UTF-8 bytes, report their physical one-based line number. Empty JSONL has zero samples.
@@ -89,7 +90,7 @@ Exit **2**: input, usage or report-writing failure. Without `--fail-on`, drift i
 python shapeledger.py profile examples/before.json --label api-v1 --save baseline.json
 ```
 
-Baselines contain schema `shapeledger.profile/1`, a required dataset label, a random shard identity and aggregate counts.
+Baselines contain schema `shapeledger.profile/2`, a required dataset label, a random shard identity and aggregate counts.
 They contain no sample values, filenames or timestamps. A label is metadata supplied by the caller; it is not authentication.
 Baseline UUIDs vary between exports; stable comparison JSON does not include generated IDs.
 `--save` requires a new destination. Existing files, including source aliases, hard links and symlinks, are never replaced.
@@ -113,6 +114,30 @@ Merge requires the same label and supported schema, preserves constituent shard 
 identities. It sums observations and recomputes all parent denominators, missing counts and rates across the union of fields.
 Callers must ensure independently exported shards represent disjoint samples; different UUIDs cannot prove sample disjointness.
 Never merge repeated exports of the same dataset to inflate evidence.
+
+```sh
+python shapeledger.py compare examples/before.jsonl examples/after.jsonl --max-samples 1 --output json
+python shapeledger.py profile examples/before.jsonl --label api-v1 --save capped.json --max-samples 1
+```
+
+`--max-samples N` limits each sample input independently to its first N nonblank records (positive integer).
+Each profile discloses `truncated` and `max_samples`. One extra nonblank line establishes truncation without parsing it;
+records beyond the cap are not validated. Exact N records with no further nonblank line is not truncated.
+This includes undecodable bytes after the cap: they establish truncation without being decoded.
+An imported aggregate baseline retains its exported count/cap: it cannot be re-sampled; export with a cap first.
+Merged profiles preserve truncation if any constituent was truncated; the merged limit is null because caps were per shard.
+Merging one input retains its existing cap. Truncated zero-sample profiles and inconsistent cap/count combinations are rejected.
+Version 1.10 writes protocol `shapeledger.profile/2` with truncation metadata and can also read legacy
+`shapeledger.profile/1` baselines. Versions 1.8 and 1.9 only read protocol 1 and reject protocol 2 explicitly.
+
+Example CLI result (abridged, from the synthetic fixtures):
+
+```json
+{"kind": "type_added", "path": "$/k:status", "type": "number"}
+{"kind": "type_removed", "path": "$/k:status", "type": "string"}
+```
+
+CI example above exits 1 because `type_added` is selected. Removing the gates exits 0. Malformed input exits 2.
 
 ## 中文简明使用
 

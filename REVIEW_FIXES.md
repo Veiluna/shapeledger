@@ -10,5 +10,6 @@ New regression tests were added before these fixes. On the old final implementat
 - v1.7+: exclusive atomic baseline publication preserves every existing output, source alias, hard link and symlink.
 - v1.8+: scan path tilde escapes token by token, accepting ~01 but rejecting ~~01; baseline stdin explicitly rejected and documented.
 - v1.9+: merge output obeys the same no-overwrite atomic-save rule.
+- v1.10: cap is applied to raw JSONL records before UTF-8 decoding; validate truncation/count consistency and reject per-shard caps on multishard aggregates; protocol 2 writes with backward protocol 1 reads.
 
 The hardlink preservation regression skips only if the OS sandbox denies hardlink creation; ordinary files and lexical aliases remain exercised. No production data is used.

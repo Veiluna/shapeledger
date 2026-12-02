@@ -182,6 +182,26 @@ class ShapeledgerTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(merged.read_text())['profile']['nodes']['$/k:x']['missing'], 1)
 
+    def test_20_sample_caps_and_disclosure(self):
+        path = self.write('{}\n{}\nPRIVATE_SENTINEL\n', '.jsonl')
+        result = self.cli('compare', path, path, '--max-samples', '2', '--output', 'json')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        for side in ('before', 'after'):
+            self.assertEqual(report[side]['samples'], 2)
+            self.assertTrue(report[side]['truncated'])
+        self.assertNotIn('PRIVATE_SENTINEL', result.stdout + result.stderr)
+        exact = self.write('{}\n{}\n', '.jsonl')
+        self.assertFalse(s.load_samples(str(exact), max_samples=2)['truncated'])
+        target = self.root / 'limited.profile'
+        self.assertEqual(self.cli('profile', path, '--label', 'api', '--save', target, '--max-samples', '1').returncode, 0)
+        self.assertTrue(json.loads(target.read_text())['profile']['truncated'])
+        invalid = json.loads(target.read_text())
+        invalid['profile']['max_samples'] = 2
+        with self.assertRaises(ValueError):
+            s.validate_baseline(invalid, 'api')
+        self.assertEqual(self.cli('compare', path, path, '--max-samples', '0').returncode, 2)
+
     def test_review_closed_stdout(self):
         code = "import os,sys,shapeledger as s; os.close(sys.stdout.fileno()); sys.exit(s.main(sys.argv[1:]))"
         path = self.write('{}')
@@ -311,6 +331,33 @@ class ShapeledgerTests(unittest.TestCase):
         original = baseline.read_bytes()
         self.assertEqual(self.cli('merge', baseline, '--label', 'api', '--save', baseline).returncode, 2)
         self.assertEqual(baseline.read_bytes(), original)
+
+
+    def test_multishard_baseline_cannot_retain_per_shard_cap(self):
+        exports = [s.export_profile(s.profile_values([{}]), 'api') for _ in range(2)]
+        merged = s.merge_baselines(exports, 'api')
+        for truncated in (False, True):
+            with self.subTest(truncated=truncated):
+                merged['profile'].update(truncated=truncated, max_samples=2)
+                with self.assertRaises(ValueError):
+                    s.validate_baseline(merged, 'api')
+
+    def test_review_cap_invalid_bytes_and_metadata(self):
+        path = self.root / 'capped.jsonl'
+        path.write_bytes(b'{}\n\xff\n')
+        result = self.cli('compare', path, path, '--max-samples', '1', '--output', 'json')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(json.loads(result.stdout)['before']['truncated'])
+        bad = s.export_profile(s.profile_values([]), 'api')
+        bad['profile'].update(truncated=True, max_samples=None)
+        with self.assertRaises(ValueError):
+            s.validate_baseline(bad, 'api')
+        old = s.export_profile(s.profile_values([{}]), 'api')
+        old['schema'] = 'shapeledger.profile/1'
+        old['profile'].pop('truncated', None)
+        old['profile'].pop('max_samples', None)
+        s.validate_baseline(old, 'api')
+        self.assertEqual(s.SCHEMA, 'shapeledger.profile/2')
 
 if __name__ == '__main__':
     unittest.main()

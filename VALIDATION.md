@@ -1,25 +1,27 @@
-# Validation 1.9.0
+# Validation 1.10.0
 
-New test added before implementation: `test_19_merge_recounts_and_rejects_overlap`.
+New test added before implementation: `test_20_sample_caps_and_disclosure`.
 
 Previous-source run failed as expected:
 
 ```text
-test_19_merge_recounts_and_rejects_overlap (test_shapeledger.ShapeledgerTests.test_19_merge_recounts_and_rejects_overlap) ... ERROR
+test_20_sample_caps_and_disclosure (test_shapeledger.ShapeledgerTests.test_20_sample_caps_and_disclosure) ... FAIL
 
 ======================================================================
-ERROR: test_19_merge_recounts_and_rejects_overlap (test_shapeledger.ShapeledgerTests.test_19_merge_recounts_and_rejects_overlap)
+FAIL: test_20_sample_caps_and_disclosure (test_shapeledger.ShapeledgerTests.test_20_sample_caps_and_disclosure)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "test_shapeledger.py", line 169, in test_19_merge_recounts_and_rejects_overlap
-    result = s.merge_baselines([a, b], 'api')
-             ^^^^^^^^^^^^^^^^^
-AttributeError: module 'shapeledger' has no attribute 'merge_baselines'. Did you mean: 'write_baseline'?
+  File "test_shapeledger.py", line 188, in test_20_sample_caps_and_disclosure
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: shapeledger.py [-h] [--version] {compare,profile,merge} ...
+shapeledger.py: error: unrecognized arguments: --max-samples 2
+
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.004s
+Ran 1 test in 0.156s
 
-FAILED (errors=1)
+FAILED (failures=1)
 
 ```
 
@@ -45,10 +47,13 @@ test_16_ci_exit_codes (test_shapeledger.ShapeledgerTests.test_16_ci_exit_codes) 
 test_17_value_free_baseline (test_shapeledger.ShapeledgerTests.test_17_value_free_baseline) ... ok
 test_18_baseline_comparison_validation (test_shapeledger.ShapeledgerTests.test_18_baseline_comparison_validation) ... ok
 test_19_merge_recounts_and_rejects_overlap (test_shapeledger.ShapeledgerTests.test_19_merge_recounts_and_rejects_overlap) ... ok
+test_20_sample_caps_and_disclosure (test_shapeledger.ShapeledgerTests.test_20_sample_caps_and_disclosure) ... ok
 test_bom_before_blank_jsonl_line (test_shapeledger.ShapeledgerTests.test_bom_before_blank_jsonl_line) ... ok
 test_extreme_decimal_exponent (test_shapeledger.ShapeledgerTests.test_extreme_decimal_exponent) ... ok
 test_markdown_bidi_controls_and_line_separators (test_shapeledger.ShapeledgerTests.test_markdown_bidi_controls_and_line_separators) ... ok
+test_multishard_baseline_cannot_retain_per_shard_cap (test_shapeledger.ShapeledgerTests.test_multishard_baseline_cannot_retain_per_shard_cap) ... ok
 test_review_atomic_save_never_clobbers (test_shapeledger.ShapeledgerTests.test_review_atomic_save_never_clobbers) ... ok
+test_review_cap_invalid_bytes_and_metadata (test_shapeledger.ShapeledgerTests.test_review_cap_invalid_bytes_and_metadata) ... ok
 test_review_closed_stdout (test_shapeledger.ShapeledgerTests.test_review_closed_stdout) ... ok
 test_review_exact_presence_threshold (test_shapeledger.ShapeledgerTests.test_review_exact_presence_threshold) ... ok
 test_review_existing_hardlink_is_not_overwritten (test_shapeledger.ShapeledgerTests.test_review_existing_hardlink_is_not_overwritten) ... skipped 'OS sandbox does not permit creating hardlinks'
@@ -60,7 +65,7 @@ test_review_tilde_paths_and_baseline_stdin (test_shapeledger.ShapeledgerTests.te
 test_stdin_bom_before_blank_jsonl_line (test_shapeledger.ShapeledgerTests.test_stdin_bom_before_blank_jsonl_line) ... ok
 
 ----------------------------------------------------------------------
-Ran 32 tests in 7.611s
+Ran 35 tests in 8.312s
 
 OK (skipped=1)
 

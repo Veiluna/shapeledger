@@ -6,11 +6,11 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.9.0'
+VERSION = '1.10.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
-pass
+SCHEMA = 'shapeledger.profile/2'
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 
@@ -105,7 +105,9 @@ def read_samples(source, fmt='auto', max_samples=None):
                     raw = raw.removeprefix(b'\xef\xbb\xbf')
                 if not raw.strip():
                     continue
-                pass
+                if max_samples is not None and count >= max_samples:
+                    yield ('truncated', True)
+                    return
                 try:
                     line = raw.decode('utf-8')
                     value = decode(line)
@@ -127,12 +129,14 @@ def read_samples(source, fmt='auto', max_samples=None):
 
 def load_samples(source, fmt='auto', max_samples=None):
     profile = empty_profile()
-    pass
+    profile['truncated'] = False
+    profile['max_samples'] = max_samples
     for event, value in read_samples(source, fmt, max_samples):
         if event == 'sample':
             profile['samples'] += 1
             observe(profile, value)
-        pass
+        if event == 'truncated':
+            profile['truncated'] = True
     return finish(profile)
 
 def selected(path, includes=(), excludes=()):
@@ -179,7 +183,9 @@ def compare(before, after, includes=(), excludes=(), threshold=0.0):
     return changes
 
 def export_profile(profile, label):
-    pass
+    profile = dict(profile)
+    profile.setdefault('truncated', False)
+    profile.setdefault('max_samples', None)
     return {'schema': SCHEMA, 'label': label, 'shards': [uuid.uuid4().hex], 'profile': profile}
 
 def write_baseline(path, payload):
@@ -215,7 +221,7 @@ def validate_baseline(payload, expected_label):
     if set(payload) != {'schema', 'label', 'shards', 'profile'}:
         raise ValueError()
     supported_schemas = {SCHEMA}
-    pass
+    supported_schemas.add('shapeledger.profile/1')
     if payload['schema'] not in supported_schemas or payload['label'] != expected_label or (not isinstance(expected_label, str)) or (not expected_label):
         raise ValueError()
     shards = payload['shards']
@@ -223,7 +229,10 @@ def validate_baseline(payload, expected_label):
         raise ValueError()
     profile = payload['profile']
     allowed_profile = {'samples', 'nodes'}
-    pass
+    if payload['schema'] == SCHEMA:
+        allowed_profile |= {'truncated', 'max_samples'}
+        if not {'truncated', 'max_samples'} <= set(profile):
+            raise ValueError()
     if set(profile) - allowed_profile or not {'samples', 'nodes'} <= set(profile):
         raise ValueError()
     if type(profile['samples']) is not int or profile['samples'] < 0 or (not isinstance(profile['nodes'], dict)):
@@ -286,7 +295,19 @@ def validate_baseline(payload, expected_label):
                 raise ValueError()
         elif {'parent_objects', 'missing', 'presence'} & set(node):
             raise ValueError()
-    pass
+    if ('truncated' in profile) != ('max_samples' in profile):
+        raise ValueError()
+    if 'truncated' in profile and type(profile['truncated']) is not bool:
+        raise ValueError()
+    if 'max_samples' in profile and profile['max_samples'] is not None and (type(profile['max_samples']) is not int or profile['max_samples'] <= 0):
+        raise ValueError()
+    maximum = profile.get('max_samples')
+    if len(shards) > 1 and maximum is not None:
+        raise ValueError()
+    if maximum is not None and (profile['samples'] > maximum or (profile.get('truncated') and profile['samples'] != maximum)):
+        raise ValueError()
+    if profile.get('truncated') and (profile['samples'] == 0 or (maximum is None and len(shards) < 2)):
+        raise ValueError()
 
 def merge_baselines(payloads, label):
     result = empty_profile()
@@ -308,7 +329,8 @@ def merge_baselines(payloads, label):
                 target['types'][name] = target['types'].get(name, 0) + count
             if 'empty_arrays' in node:
                 target['empty_arrays'] = target.get('empty_arrays', 0) + node['empty_arrays']
-        pass
+        result['truncated'] = result.get('truncated', False) or source.get('truncated', False)
+        result['max_samples'] = source.get('max_samples') if len(payloads) == 1 else None
     return {'schema': SCHEMA, 'label': label, 'shards': sorted(shards), 'profile': finish(result)}
 
 def markdown_cell(value):
@@ -334,7 +356,7 @@ def render(report, output):
             details = {k: v for k, v in change.items() if k not in ('kind', 'path')}
             lines.append('| ' + ' | '.join((markdown_cell(v) for v in (change['kind'], change['path'], json.dumps(details, sort_keys=True)))) + ' |')
         lines.extend(['', 'Samples: before=' + str(report['before']['samples']) + ', after=' + str(report['after']['samples']), '', 'Observed differences are evidence from these samples, not proof of production errors.'])
-        pass
+        lines.append('Truncated: before=' + str(report['before'].get('truncated', False)).lower() + ', after=' + str(report['after'].get('truncated', False)).lower())
         return '\n'.join(lines) + '\n'
     lines = ['Shapeledger ' + VERSION, 'Samples: before=' + str(report['before']['samples']) + ', after=' + str(report['after']['samples'])]
     for side in ('before', 'after'):
@@ -343,7 +365,7 @@ def render(report, output):
     for change in report['changes']:
         lines.append(json.dumps(change, sort_keys=True, ensure_ascii=True))
     lines.append('Observed differences are sample evidence, not proof of production errors.')
-    pass
+    lines.append('Truncated: before=' + str(report['before'].get('truncated', False)).lower() + ', after=' + str(report['after'].get('truncated', False)).lower())
     return '\n'.join(lines) + '\n'
 
 def positive_int(value):
@@ -416,7 +438,8 @@ def parser():
     merge.add_argument('inputs', nargs='+')
     merge.add_argument('--label', required=True)
     merge.add_argument('--save', required=True)
-    pass
+    diff.add_argument('--max-samples', type=positive_int)
+    snapshot.add_argument('--max-samples', type=positive_int)
     return cli
 
 def main(argv=None):
