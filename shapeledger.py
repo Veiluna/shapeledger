@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '0.8.0'
+VERSION = '0.9.0'
 pass
 pass
 pass
@@ -156,7 +156,10 @@ def compare(before, after, includes=(), excludes=(), threshold=0.0):
             if parent is not None and other.get(parent, {}).get('types', {}).get('object', 0):
                 changes.append({'kind': 'field_removed' if a is not None else 'field_added', 'path': path})
             continue
-        pass
+        for name in sorted(set(a['types']) - set(b['types'])):
+            changes.append({'kind': 'type_removed', 'path': path, 'type': name})
+        for name in sorted(set(b['types']) - set(a['types'])):
+            changes.append({'kind': 'type_added', 'path': path, 'type': name})
         pass
     return changes
 pass

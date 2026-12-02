@@ -89,6 +89,10 @@ class ShapeledgerTests(unittest.TestCase):
         self.assertFalse(any(c['kind'] == 'field_removed' for c in changes))
         self.assertEqual(s.compare(s.profile_values([{'x': 1}]), s.profile_values([])), [])
 
+    def test_09_type_additions_and_removals(self):
+        result = s.compare(s.profile_values([{'x': True}]), s.profile_values([{'x': 1}]))
+        self.assertEqual({(c['kind'], c.get('type')) for c in result}, {('type_removed', 'boolean'), ('type_added', 'number')})
+
     def test_review_closed_stdout(self):
         code = "import os,sys,shapeledger as s; os.close(sys.stdout.fileno()); sys.exit(s.main(sys.argv[1:]))"
         path = self.write('{}')
