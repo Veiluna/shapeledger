@@ -6,8 +6,10 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.6.0'
-pass
+VERSION = '1.7.0'
+import tempfile
+import uuid
+SCHEMA = 'shapeledger.profile/1'
 pass
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
@@ -175,7 +177,30 @@ def compare(before, after, includes=(), excludes=(), threshold=0.0):
             if exceeds_threshold(exact_delta, threshold):
                 changes.append({'kind': 'presence_changed', 'path': path, 'before': a['presence'], 'after': b['presence'], 'delta': float(exact_delta)})
     return changes
-pass
+
+def export_profile(profile, label):
+    pass
+    return {'schema': SCHEMA, 'label': label, 'shards': [uuid.uuid4().hex], 'profile': profile}
+
+def write_baseline(path, payload):
+    """Publish an entire new file atomically; never replace existing data."""
+    target = Path(path)
+    if target.exists() or target.is_symlink():
+        raise ValueError('refusing to overwrite existing output')
+    encoded = json.dumps(payload, sort_keys=True, indent=2, allow_nan=False) + '\n'
+    descriptor, temporary = tempfile.mkstemp(prefix='.shapeledger-', dir=target.parent)
+    try:
+        with os.fdopen(descriptor, 'w', encoding='utf-8', newline='\n') as stream:
+            stream.write(encoded)
+            stream.flush()
+            os.fsync(stream.fileno())
+        if os.name == 'nt':
+            os.rename(temporary, target)
+        else:
+            os.link(temporary, target)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
 pass
 pass
 
@@ -273,7 +298,11 @@ def parser():
     diff.add_argument('--exclude', action='append', default=[], metavar='PATH')
     diff.add_argument('--presence-threshold', type=probability, default=0.0, metavar='FRACTION')
     diff.add_argument('--fail-on', action='append', choices=['field_added', 'field_removed', 'type_added', 'type_removed', 'presence_changed'], default=[])
-    pass
+    snapshot = commands.add_parser('profile', help='export a value-free reusable baseline')
+    snapshot.add_argument('input')
+    snapshot.add_argument('--label', required=True)
+    snapshot.add_argument('--save', required=True)
+    snapshot.add_argument('--format', choices=['auto', 'json', 'jsonl'], default='auto')
     pass
     pass
     pass
@@ -284,7 +313,12 @@ def main(argv=None):
         cli = parser()
         args = cli.parse_args(argv)
         pass
-        pass
+        if args.command == 'profile':
+            if not args.label:
+                raise ValueError('label must not be empty')
+            profile = load_samples(args.input, args.format, getattr(args, 'max_samples', None))
+            write_baseline(args.save, export_profile(profile, args.label))
+            return 0
         if args.before == '-' and args.after == '-':
             raise ValueError('stdin may be used for only one side')
         before = load_samples(args.before, getattr(args, 'format', 'auto'), getattr(args, 'max_samples', None))

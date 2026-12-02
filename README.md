@@ -1,6 +1,6 @@
-# shapeledger 1.6.0
+# shapeledger 1.7.0
 
-[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v1.6.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
+[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v1.7.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
 
 See API shape drift before your agent does. A single local Python file compares JSON samples without printing payload values.
 
@@ -37,6 +37,7 @@ A JSON document is **one sample**, including a root array. Booleans and numbers 
 - Excluded path subtrees
 - Presence-rate change thresholds
 - Selected drift kinds as CI exit gates
+- Value-free reusable baseline export
 
 `.jsonl` / `.ndjson` selects JSONL automatically; other names select JSON. `--format jsonl` overrides detection.
 Blank JSONL lines are skipped; invalid records, including invalid UTF-8 bytes, report their physical one-based line number. Empty JSONL has zero samples.
@@ -81,6 +82,17 @@ python shapeledger.py compare examples/before.json examples/after.json --output 
 Exit **0**: comparison succeeded and no selected gate fired. Exit **1**: at least one selected change kind occurred.
 Exit **2**: input, usage or report-writing failure. Without `--fail-on`, drift is informational. Gate choices:
 `field_added`, `field_removed`, `type_added`, `type_removed`, `presence_changed`. Filters and presence threshold apply before gates.
+
+```sh
+python shapeledger.py profile examples/before.json --label api-v1 --save baseline.json
+```
+
+Baselines contain schema `shapeledger.profile/1`, a required dataset label, a random shard identity and aggregate counts.
+They contain no sample values, filenames or timestamps. A label is metadata supplied by the caller; it is not authentication.
+Baseline UUIDs vary between exports; stable comparison JSON does not include generated IDs.
+`--save` requires a new destination. Existing files, including source aliases, hard links and symlinks, are never replaced.
+The full UTF-8 baseline is flushed and published atomically in the destination directory (exclusive Windows rename or
+POSIX hard link). A concurrent destination creation fails safely. Choose a new filename for subsequent exports.
 
 ## 中文简明使用
 

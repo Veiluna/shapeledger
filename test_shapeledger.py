@@ -135,6 +135,15 @@ class ShapeledgerTests(unittest.TestCase):
         self.assertEqual(self.cli('compare', a, b, '--fail-on', 'type_added').returncode, 0)
         self.assertEqual(self.cli('compare', self.root / 'missing', b, '--fail-on', 'field_added').returncode, 2)
 
+    def test_17_value_free_baseline(self):
+        source, target = self.write('{"x":"PRIVATE_SENTINEL"}'), self.root / 'base.json'
+        result = self.cli('profile', source, '--label', 'api-v1', '--save', target)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        payload = json.loads(target.read_text())
+        self.assertEqual(payload['label'], 'api-v1')
+        self.assertEqual(payload['schema'], s.SCHEMA)
+        self.assertNotIn('PRIVATE_SENTINEL', target.read_text())
+
     def test_review_closed_stdout(self):
         code = "import os,sys,shapeledger as s; os.close(sys.stdout.fileno()); sys.exit(s.main(sys.argv[1:]))"
         path = self.write('{}')
@@ -218,6 +227,32 @@ class ShapeledgerTests(unittest.TestCase):
         after = self.write('{}\n{"x":1}\n{"x":1}\n{"x":1}\n{"x":1}\n', '.jsonl')
         result = self.cli('compare', before, after, '--presence-threshold', '.2', '--output', 'json')
         self.assertEqual(json.loads(result.stdout)['changes'], [])
+
+
+    def test_review_atomic_save_never_clobbers(self):
+        source = self.write('{"source":1}')
+        original = source.read_bytes()
+        result = self.cli('profile', source, '--label', 'api', '--save', source)
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(source.read_bytes(), original)
+        alias = source.parent / '.' / source.name
+        self.assertEqual(self.cli('profile', source, '--label', 'api', '--save', alias).returncode, 2)
+        self.assertEqual(source.read_bytes(), original)
+        existing = self.write('EXISTING_SYNTHETIC_DATA')
+        self.assertEqual(self.cli('profile', source, '--label', 'api', '--save', existing).returncode, 2)
+        self.assertEqual(existing.read_text(), 'EXISTING_SYNTHETIC_DATA')
+        fresh = self.root / 'fresh.json'
+        self.assertEqual(self.cli('profile', source, '--label', 'api', '--save', fresh).returncode, 0)
+        self.assertFalse(list(self.root.glob('.shapeledger-*')))
+
+    def test_review_existing_hardlink_is_not_overwritten(self):
+        source, alias = self.write('{}'), self.root / 'hardlink.json'
+        try:
+            os.link(source, alias)
+        except OSError:
+            self.skipTest('OS sandbox does not permit creating hardlinks')
+        self.assertEqual(self.cli('profile', source, '--label', 'api', '--save', alias).returncode, 2)
+        self.assertEqual(source.read_bytes(), b'{}')
 
 if __name__ == '__main__':
     unittest.main()
