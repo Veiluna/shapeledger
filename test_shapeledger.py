@@ -118,6 +118,11 @@ class ShapeledgerTests(unittest.TestCase):
         result = self.cli('compare', self.write('{}'), self.write('{"x":1,"xy":2}'), '--include', '$/k:x', '--output', 'json')
         self.assertEqual([c['path'] for c in json.loads(result.stdout)['changes']], ['$/k:x'])
 
+    def test_14_exclude_wins(self):
+        a, b = s.profile_values([{}]), s.profile_values([{'x': 1, 'xy': 2}])
+        self.assertEqual(s.compare(a, b, includes=['$'], excludes=['$']), [])
+        self.assertEqual([c['path'] for c in s.compare(a, b, excludes=['$/k:x'])], ['$/k:xy'])
+
     def test_review_closed_stdout(self):
         code = "import os,sys,shapeledger as s; os.close(sys.stdout.fileno()); sys.exit(s.main(sys.argv[1:]))"
         path = self.write('{}')

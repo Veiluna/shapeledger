@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.3.0'
+VERSION = '1.4.0'
 pass
 pass
 pass
@@ -138,7 +138,8 @@ def selected(path, includes=(), excludes=()):
         return path == prefix or path.startswith(prefix + '/')
     if includes and (not any((matches(prefix) for prefix in includes))):
         return False
-    pass
+    if any((matches(prefix) for prefix in excludes)):
+        return False
     return True
 pass
 
@@ -258,7 +259,7 @@ def parser():
     choices.append('markdown')
     diff.add_argument('--output', choices=choices, default='text')
     diff.add_argument('--include', action='append', default=[], metavar='PATH')
-    pass
+    diff.add_argument('--exclude', action='append', default=[], metavar='PATH')
     pass
     pass
     pass

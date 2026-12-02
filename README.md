@@ -1,6 +1,6 @@
-# shapeledger 1.3.0
+# shapeledger 1.4.0
 
-[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v1.3.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
+[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v1.4.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
 
 See API shape drift before your agent does. A single local Python file compares JSON samples without printing payload values.
 
@@ -34,6 +34,7 @@ A JSON document is **one sample**, including a root array. Booleans and numbers 
 - Escaped Markdown difference tables
 - One-sided stdin input
 - Included path subtrees
+- Excluded path subtrees
 
 `.jsonl` / `.ndjson` selects JSONL automatically; other names select JSON. `--format jsonl` overrides detection.
 Blank JSONL lines are skipped; invalid records, including invalid UTF-8 bytes, report their physical one-based line number. Empty JSONL has zero samples.
@@ -66,6 +67,8 @@ Use `--output markdown` for an escaped Markdown difference table. Control charac
 Use `-` for exactly one compare input, e.g. `cat examples/after.json | python shapeledger.py compare examples/before.json -`. File and stdin bytes use the same strict UTF-8 decoder and accept an initial UTF-8 BOM, independently of process encoding. stdin auto-detects as JSON; pass `--format jsonl` for JSONL stdin.
 
 Repeat `--include '$/k:status'` to select exact paths and descendant subtrees. Selection filters differences; complete aggregate profiles remain in reports and exports.
+
+Repeat `--exclude '$/k:debug'` to exclude subtrees. Exclusion takes precedence over inclusion; prefixes respect token boundaries.
 
 ## 中文简明使用
 
