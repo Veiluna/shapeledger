@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.7.0'
+VERSION = '1.8.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -201,7 +201,92 @@ def write_baseline(path, payload):
     finally:
         if os.path.exists(temporary):
             os.unlink(temporary)
-pass
+
+def load_baseline(path, expected_label):
+    try:
+        payload = decode(Path(path).read_text(encoding='utf-8'))
+        validate_baseline(payload, expected_label)
+        return payload
+    except (OSError, UnicodeError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
+        raise ValueError('invalid or incompatible baseline, label, or counters') from None
+
+def validate_baseline(payload, expected_label):
+    """Validate relationships instead of trusting imported counts or rates."""
+    if set(payload) != {'schema', 'label', 'shards', 'profile'}:
+        raise ValueError()
+    supported_schemas = {SCHEMA}
+    pass
+    if payload['schema'] not in supported_schemas or payload['label'] != expected_label or (not isinstance(expected_label, str)) or (not expected_label):
+        raise ValueError()
+    shards = payload['shards']
+    if not isinstance(shards, list) or not shards or any((not isinstance(s, str) or len(s) != 32 or any((c not in '0123456789abcdef' for c in s)) for s in shards)) or (len(set(shards)) != len(shards)):
+        raise ValueError()
+    profile = payload['profile']
+    allowed_profile = {'samples', 'nodes'}
+    pass
+    if set(profile) - allowed_profile or not {'samples', 'nodes'} <= set(profile):
+        raise ValueError()
+    if type(profile['samples']) is not int or profile['samples'] < 0 or (not isinstance(profile['nodes'], dict)):
+        raise ValueError()
+    nodes = profile['nodes']
+    if bool(nodes) != bool(profile['samples']) or (nodes and nodes.get('$', {}).get('observations') != profile['samples']):
+        raise ValueError()
+    for path, node in nodes.items():
+        if not isinstance(path, str) or not isinstance(node, dict):
+            raise ValueError()
+        if set(node) - {'observations', 'types', 'observed_types', 'parent', 'nulls', 'empty_arrays', 'parent_objects', 'missing', 'presence'}:
+            raise ValueError()
+        if not {'observations', 'types', 'parent', 'nulls'} <= set(node):
+            raise ValueError()
+        if type(node['observations']) is not int or node['observations'] <= 0 or (not isinstance(node['types'], dict)) or (not node['types']):
+            raise ValueError()
+        if set(node['types']) - {'null', 'boolean', 'number', 'string', 'object', 'array'} or any((type(v) is not int or v <= 0 for v in node['types'].values())) or sum(node['types'].values()) != node['observations']:
+            raise ValueError()
+        if type(node['nulls']) is not int or node['nulls'] != node['types'].get('null', 0):
+            raise ValueError()
+        if node.get('observed_types') != sorted(node['types']):
+            raise ValueError()
+        if 'empty_arrays' in node and (type(node['empty_arrays']) is not int or not 0 <= node['empty_arrays'] <= node['types'].get('array', 0)):
+            raise ValueError()
+        if ('array' in node['types']) != ('empty_arrays' in node):
+            raise ValueError()
+        if 'array' in node['types']:
+            nonempty_arrays = node['types']['array'] - node['empty_arrays']
+            elements = nodes.get(path + '/i:*', {}).get('observations', 0)
+            if type(elements) is not int or elements < nonempty_arrays or bool(elements) != bool(nonempty_arrays):
+                raise ValueError()
+        if path == '$':
+            if node['parent'] is not None:
+                raise ValueError()
+        else:
+            container, separator, token = path.rpartition('/')
+            if not separator or container not in nodes:
+                raise ValueError()
+            if token == 'i:*':
+                if node['parent'] is not None or not nodes[container]['types'].get('array', 0):
+                    raise ValueError()
+            elif token.startswith('k:'):
+                encoded = token[2:]
+                index = 0
+                while index < len(encoded):
+                    if encoded[index] == '~':
+                        if index + 1 >= len(encoded) or encoded[index + 1] not in '01':
+                            raise ValueError()
+                        index += 2
+                    else:
+                        index += 1
+                if node['parent'] != container:
+                    raise ValueError()
+            else:
+                raise ValueError()
+        parent = node['parent']
+        if parent is not None:
+            denominator = nodes[parent]['types'].get('object', 0)
+            if denominator < node['observations'] or type(node.get('parent_objects')) is not int or node['parent_objects'] != denominator or (type(node.get('missing')) is not int) or (node['missing'] != denominator - node['observations']) or (type(node.get('presence')) not in (int, float)) or (node['presence'] != node['observations'] / denominator):
+                raise ValueError()
+        elif {'parent_objects', 'missing', 'presence'} & set(node):
+            raise ValueError()
+    pass
 pass
 
 def markdown_cell(value):
@@ -303,7 +388,8 @@ def parser():
     snapshot.add_argument('--label', required=True)
     snapshot.add_argument('--save', required=True)
     snapshot.add_argument('--format', choices=['auto', 'json', 'jsonl'], default='auto')
-    pass
+    diff.add_argument('--baseline', action='store_true', help='read before as a named exported baseline file; stdin unsupported')
+    diff.add_argument('--expect-label', help='required dataset label when using --baseline')
     pass
     pass
     return cli
@@ -321,7 +407,14 @@ def main(argv=None):
             return 0
         if args.before == '-' and args.after == '-':
             raise ValueError('stdin may be used for only one side')
-        before = load_samples(args.before, getattr(args, 'format', 'auto'), getattr(args, 'max_samples', None))
+        if args.baseline:
+            if args.before == '-':
+                raise ValueError('baseline stdin is not supported; use a baseline file')
+            if not args.expect_label:
+                raise ValueError('--baseline requires --expect-label')
+            before = load_baseline(args.before, args.expect_label)['profile']
+        else:
+            before = load_samples(args.before, getattr(args, 'format', 'auto'), getattr(args, 'max_samples', None))
         after = load_samples(args.after, getattr(args, 'format', 'auto'), getattr(args, 'max_samples', None))
         changes = compare(before, after, getattr(args, 'include', ()), getattr(args, 'exclude', ()), getattr(args, 'presence_threshold', 0.0))
         report = {'tool': 'shapeledger', 'version': VERSION, 'before': before, 'after': after, 'changes': changes}

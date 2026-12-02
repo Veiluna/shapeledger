@@ -8,5 +8,6 @@ New regression tests were added before these fixes. On the old final implementat
 - v1.2+: stdin and file samples share strict UTF-8/BOM handling independent of process encoding.
 - v1.5+: exact counter deltas respect decimal thresholds, including equal boundaries and extreme negative exponents.
 - v1.7+: exclusive atomic baseline publication preserves every existing output, source alias, hard link and symlink.
+- v1.8+: scan path tilde escapes token by token, accepting ~01 but rejecting ~~01; baseline stdin explicitly rejected and documented.
 
 The hardlink preservation regression skips only if the OS sandbox denies hardlink creation; ordinary files and lexical aliases remain exercised. No production data is used.

@@ -144,6 +144,25 @@ class ShapeledgerTests(unittest.TestCase):
         self.assertEqual(payload['schema'], s.SCHEMA)
         self.assertNotIn('PRIVATE_SENTINEL', target.read_text())
 
+    def test_18_baseline_comparison_validation(self):
+        source, target = self.write('{"x":1}'), self.root / 'base.json'
+        self.cli('profile', source, '--label', 'api', '--save', target)
+        result = self.cli('compare', target, source, '--baseline', '--expect-label', 'api', '--output', 'json')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)['changes'], [])
+        self.assertEqual(self.cli('compare', target, source, '--baseline', '--expect-label', 'other').returncode, 2)
+        payload = json.loads(target.read_text())
+        payload['profile']['nodes']['$/k:x']['missing'] = 7
+        target.write_text(json.dumps(payload))
+        self.assertEqual(self.cli('compare', target, source, '--baseline', '--expect-label', 'api').returncode, 2)
+        for value in ({'x': []}, {'x': [1, None]}, {'x': {'': True, '/~': 7}}):
+            valid = s.export_profile(s.profile_values([value]), 'api')
+            s.validate_baseline(valid, 'api')
+        invalid = s.export_profile(s.profile_values([{'x': []}]), 'api')
+        invalid['profile']['nodes']['$/k:x']['empty_arrays'] = 0
+        with self.assertRaises(ValueError):
+            s.validate_baseline(invalid, 'api')
+
     def test_review_closed_stdout(self):
         code = "import os,sys,shapeledger as s; os.close(sys.stdout.fileno()); sys.exit(s.main(sys.argv[1:]))"
         path = self.write('{}')
@@ -253,6 +272,18 @@ class ShapeledgerTests(unittest.TestCase):
             self.skipTest('OS sandbox does not permit creating hardlinks')
         self.assertEqual(self.cli('profile', source, '--label', 'api', '--save', alias).returncode, 2)
         self.assertEqual(source.read_bytes(), b'{}')
+
+
+    def test_review_tilde_paths_and_baseline_stdin(self):
+        valid = s.export_profile(s.profile_values([{'~1': 1}]), 'api')
+        s.validate_baseline(valid, 'api')
+        valid['profile']['nodes']['$/k:~~01'] = valid['profile']['nodes'].pop('$/k:~01')
+        with self.assertRaises(ValueError):
+            s.validate_baseline(valid, 'api')
+        sample = self.write('{}')
+        result = self.cli('compare', '-', sample, '--baseline', '--expect-label', 'api', input='{}')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('baseline stdin is not supported', result.stderr)
 
 if __name__ == '__main__':
     unittest.main()
