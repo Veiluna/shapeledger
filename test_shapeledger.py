@@ -78,6 +78,10 @@ class ShapeledgerTests(unittest.TestCase):
         self.assertEqual(node['missing'], 1)
         self.assertEqual(node['presence'], .5)
 
+    def test_07_type_set(self):
+        node = s.profile_values([{'x': True}, {'x': 1}, {'x': None}, {'x': []}])['nodes']['$/k:x']
+        self.assertEqual(node['observed_types'], ['array', 'boolean', 'null', 'number'])
+
     def test_review_closed_stdout(self):
         code = "import os,sys,shapeledger as s; os.close(sys.stdout.fileno()); sys.exit(s.main(sys.argv[1:]))"
         path = self.write('{}')

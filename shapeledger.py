@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '0.6.0'
+VERSION = '0.7.0'
 pass
 pass
 pass
@@ -48,7 +48,8 @@ def observe(profile, value, path='$', parent=None):
             observe(profile, child, path + '/i:*', None)
 
 def finish(profile):
-    pass
+    for node in profile['nodes'].values():
+        node['observed_types'] = sorted(node['types'])
     for node in profile['nodes'].values():
         parent = node.get('parent')
         if parent is not None:
