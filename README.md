@@ -1,0 +1,41 @@
+# shapeledger 0.1.0
+
+[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v0.1.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
+
+See API shape drift before your agent does. A single local Python file compares JSON samples without printing payload values.
+
+Useful for API fixture checks, model response contracts and event schema reviews. Python 3.11+; no pip install,
+network calls, telemetry, credentials, server or runtime dependencies.
+
+```sh
+python shapeledger.py --version
+python shapeledger.py compare examples/before.json examples/after.json
+python -B -m unittest -v
+```
+
+Download `shapeledger.py` into your repository and run those same commands from CI or an agent shell.
+Only schema field names, escaped paths, type names and aggregate counts appear in reports. Field names may themselves
+be sensitive; treat schema reports accordingly. Parser errors omit payload fragments. Duplicate object members,
+NaN, Infinity and numeric overflow to infinity are rejected rather than silently altering the observed schema.
+A JSON document is **one sample**, including a root array. Booleans and numbers are distinct types.
+
+## Available capabilities
+
+- Root types and sample counts
+
+## 中文简明使用
+
+下载 `shapeledger.py`，使用 Python 3.11+ 执行 `python shapeledger.py compare 旧样本.json 新样本.json`。
+输入仅在本机读取，报告保留字段名和结构统计，不输出字段原值。差异只是样本证据，不能直接认定生产故障。
+运行 `python -B -m unittest -v` 可验证随附的合成测试；每个版本只开放本版及此前的功能。
+
+## Development
+
+The cumulative synthetic tests cover strict JSON rejection and value-free errors from the first version onward.
+Later releases add special-key paths, missing/null/unobserved semantics, line errors, Markdown escaping,
+stable reports, subprocess exit codes and baseline validation as those capabilities appear.
+Run an independent diff review before release (see AGENTS.md). No production or user data is included.
+Standard-library behavior was checked against the official [json](https://docs.python.org/3/library/json.html)
+and [argparse](https://docs.python.org/3/library/argparse.html) documentation.
+
+MIT licensed. Local sample inspection is not a full JSON Schema validator or a statistical production drift detector.

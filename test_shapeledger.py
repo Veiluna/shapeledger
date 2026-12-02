@@ -1,0 +1,58 @@
+"""Cumulative synthetic regression tests. Python 3.11+, no external packages."""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+import shapeledger as s
+
+class ShapeledgerTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.sequence = 0
+
+    def write(self, text, suffix='.json'):
+        self.sequence += 1
+        path = self.root / (str(self.sequence) + suffix)
+        path.write_text(text, encoding='utf-8')
+        return path
+
+    def cli(self, *args, input=None):
+        return subprocess.run([sys.executable, '-B', str(Path(s.__file__).resolve()), *map(str, args)],
+                              input=input, capture_output=True, text=True, encoding='utf-8',
+                              env={**os.environ, 'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONUTF8': '1'})
+
+    def run_input(self, text, suffix='.json'):
+        path = self.write(text, suffix)
+        return self.cli('compare', path, path)
+
+    def test_01_root_and_privacy(self):
+        p = s.profile_values([{"token": "PRIVATE_SENTINEL"}])
+        self.assertEqual(p['samples'], 1)
+        self.assertEqual(p['nodes']['$']['types'], {'object': 1})
+        for raw in ('NaN', 'Infinity', '1e9999', '{"x":1,"x":2}'):
+            result = self.run_input(raw)
+            self.assertEqual(result.returncode, 2)
+            self.assertNotIn(raw, result.stderr)
+        result = self.run_input('{"token":"PRIVATE_SENTINEL"}')
+        self.assertEqual(result.returncode, 0)
+        self.assertNotIn('PRIVATE_SENTINEL', result.stdout + result.stderr)
+        self.assertEqual(self.cli('--version').stdout.strip(), 'shapeledger ' + s.VERSION)
+
+    def test_review_closed_stdout(self):
+        code = "import os,sys,shapeledger as s; os.close(sys.stdout.fileno()); sys.exit(s.main(sys.argv[1:]))"
+        path = self.write('{}')
+        result = subprocess.run([sys.executable, '-B', '-c', code, 'compare', str(path), str(path)], capture_output=True, cwd=Path(s.__file__).parent)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertNotIn(b'Exception ignored', result.stderr)
+        for flag in ('--version', '--help'):
+            result = subprocess.run([sys.executable, '-B', '-c', code, flag], capture_output=True, cwd=Path(s.__file__).parent)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertNotIn(b'Exception ignored', result.stderr)
+
+if __name__ == '__main__':
+    unittest.main()

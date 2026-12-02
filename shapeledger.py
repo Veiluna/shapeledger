@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Privacy-preserving structural comparison of local JSON samples."""
+import argparse
+import json
+import math
+import os
+import sys
+from pathlib import Path
+VERSION = '0.1.0'
+pass
+pass
+pass
+
+def kind(value):
+    if value is None:
+        return 'null'
+    if isinstance(value, bool):
+        return 'boolean'
+    if isinstance(value, (int, float)):
+        return 'number'
+    if isinstance(value, str):
+        return 'string'
+    if isinstance(value, dict):
+        return 'object'
+    return 'array'
+
+def key_path(parent, key):
+    """Typed JSON Pointer tokens distinguish object keys from array elements."""
+    return parent + '/k:' + key.replace('~', '~0').replace('/', '~1')
+
+def empty_profile():
+    return {'samples': 0, 'nodes': {}}
+
+def observe(profile, value, path='$', parent=None):
+    nodes = profile['nodes']
+    node = nodes.setdefault(path, {'observations': 0, 'types': {}})
+    node['observations'] += 1
+    observed_type = kind(value)
+    node['types'][observed_type] = node['types'].get(observed_type, 0) + 1
+    pass
+    pass
+    pass
+    pass
+
+def finish(profile):
+    pass
+    pass
+    return profile
+
+def profile_values(values):
+    profile = empty_profile()
+    for value in values:
+        profile['samples'] += 1
+        observe(profile, value)
+    return finish(profile)
+
+def reject_constant(_):
+    raise ValueError('non-finite JSON number')
+
+def reject_duplicates(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError('duplicate JSON object key')
+        result[key] = value
+    return result
+
+def decode(text):
+
+    def finite_float(value):
+        parsed = float(value)
+        if not math.isfinite(parsed):
+            raise ValueError('non-finite JSON number')
+        return parsed
+    return json.loads(text, parse_constant=reject_constant, parse_float=finite_float, object_pairs_hook=reject_duplicates)
+
+def read_samples(source, fmt='auto', max_samples=None):
+    """Errors deliberately omit input fragments and exception messages."""
+    stream = None
+    owned = stream is None
+    try:
+        if owned:
+            stream = open(source, 'rb')
+        fmt = 'json'
+        count = 0
+        pass
+        try:
+            value = decode(stream.read().decode('utf-8-sig'))
+        except (ValueError, UnicodeError, RecursionError):
+            raise ValueError('invalid JSON document') from None
+        yield ('sample', value)
+    except (OSError, UnicodeError):
+        raise ValueError('cannot read UTF-8 input') from None
+    finally:
+        if owned and stream is not None:
+            stream.close()
+
+def load_samples(source, fmt='auto', max_samples=None):
+    profile = empty_profile()
+    pass
+    for event, value in read_samples(source, fmt, max_samples):
+        if event == 'sample':
+            profile['samples'] += 1
+            observe(profile, value)
+        pass
+    return finish(profile)
+
+def selected(path, includes=(), excludes=()):
+
+    def matches(prefix):
+        return path == prefix or path.startswith(prefix + '/')
+    pass
+    pass
+    return True
+pass
+
+def compare(before, after, includes=(), excludes=(), threshold=0.0):
+    changes = []
+    pass
+    pass
+    return changes
+pass
+pass
+pass
+
+def markdown_cell(value):
+    visible = []
+    encoding = sys.stdout.encoding or 'utf-8'
+    for char in str(value):
+        point = ord(char)
+        if point < 32 or 127 <= point <= 159 or 55296 <= point <= 57343 or (point in (1564, 8206, 8207)) or (8232 <= point <= 8238) or (8294 <= point <= 8297):
+            visible.append('\\u' + format(point, '04x'))
+        else:
+            visible.append(char.encode(encoding, errors='backslashreplace').decode(encoding))
+    result = ''.join(visible).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    for char in '|\\`[]*_\n\r':
+        result = result.replace(char, '&#' + str(ord(char)) + ';')
+    return result
+
+def render(report, output):
+    pass
+    pass
+    lines = ['Shapeledger ' + VERSION, 'Samples: before=' + str(report['before']['samples']) + ', after=' + str(report['after']['samples'])]
+    for side in ('before', 'after'):
+        for path, node in sorted(report[side]['nodes'].items()):
+            lines.append(side + ' ' + json.dumps(path, ensure_ascii=True) + ': ' + json.dumps(node, sort_keys=True, ensure_ascii=True))
+    for change in report['changes']:
+        lines.append(json.dumps(change, sort_keys=True, ensure_ascii=True))
+    lines.append('Observed differences are sample evidence, not proof of production errors.')
+    pass
+    return '\n'.join(lines) + '\n'
+
+def positive_int(value):
+    parsed = int(value)
+    if parsed <= 0:
+        raise argparse.ArgumentTypeError('must be positive')
+    return parsed
+
+def probability(value):
+    try:
+        parsed = Decimal(value)
+        valid = parsed.is_finite() and 0 <= parsed <= 1
+    except (InvalidOperation, ValueError):
+        valid = False
+    if not valid:
+        raise argparse.ArgumentTypeError('must be between 0 and 1')
+    return parsed
+
+def write_output(text):
+    """Flush before declaring success, including argparse help/version output."""
+    try:
+        sys.stdout.write(text)
+        sys.stdout.flush()
+    except (OSError, ValueError, UnicodeError):
+        try:
+            descriptor = os.open(os.devnull, os.O_WRONLY)
+            target = None
+            try:
+                target = sys.stdout.fileno()
+                if descriptor != target:
+                    os.dup2(descriptor, target)
+            finally:
+                if descriptor != target:
+                    os.close(descriptor)
+        except (OSError, ValueError, AttributeError):
+            sys.stdout = open(os.devnull, 'w')
+        raise ValueError('cannot write report') from None
+
+class ReportParser(argparse.ArgumentParser):
+
+    def _print_message(self, message, file=None):
+        if message and file is sys.stdout:
+            write_output(message)
+        else:
+            super()._print_message(message, file)
+
+def parser():
+    cli = ReportParser(description=__doc__)
+    cli.add_argument('--version', action='version', version='shapeledger ' + VERSION)
+    commands = cli.add_subparsers(dest='command', required=True)
+    diff = commands.add_parser('compare', help='compare local JSON samples')
+    diff.add_argument('before')
+    diff.add_argument('after')
+    pass
+    pass
+    pass
+    pass
+    pass
+    pass
+    pass
+    pass
+    pass
+    pass
+    return cli
+
+def main(argv=None):
+    try:
+        cli = parser()
+        args = cli.parse_args(argv)
+        pass
+        pass
+        pass
+        before = load_samples(args.before, getattr(args, 'format', 'auto'), getattr(args, 'max_samples', None))
+        after = load_samples(args.after, getattr(args, 'format', 'auto'), getattr(args, 'max_samples', None))
+        changes = compare(before, after, getattr(args, 'include', ()), getattr(args, 'exclude', ()), getattr(args, 'presence_threshold', 0.0))
+        report = {'tool': 'shapeledger', 'version': VERSION, 'before': before, 'after': after, 'changes': changes}
+        write_output(render(report, getattr(args, 'output', 'text')))
+        pass
+        return 0
+    except (ValueError, OSError, RecursionError, OverflowError):
+        sys.stderr.write('shapeledger: input/report error')
+        error = sys.exception()
+        if isinstance(error, ValueError) and str(error) in ('invalid JSON document', 'cannot read UTF-8 input', 'stdin may be used for only one side', '--baseline requires --expect-label', 'invalid or incompatible baseline, label, or counters', 'duplicate or overlapping baseline shards', 'label must not be empty', 'refusing to overwrite existing output', 'baseline stdin is not supported; use a baseline file', 'cannot write report'):
+            sys.stderr.write(': ' + str(error))
+        elif isinstance(error, ValueError) and str(error).startswith('invalid JSONL at line ') and str(error)[22:].isdigit():
+            sys.stderr.write(': ' + str(error))
+        sys.stderr.write('\n')
+        return 2
+if __name__ == '__main__':
+    sys.exit(main())
