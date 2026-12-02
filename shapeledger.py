@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.8.0'
+VERSION = '1.9.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -287,7 +287,29 @@ def validate_baseline(payload, expected_label):
         elif {'parent_objects', 'missing', 'presence'} & set(node):
             raise ValueError()
     pass
-pass
+
+def merge_baselines(payloads, label):
+    result = empty_profile()
+    shards = []
+    for payload in payloads:
+        validate_baseline(payload, label)
+        if set(shards) & set(payload['shards']):
+            raise ValueError('duplicate or overlapping baseline shards')
+        shards.extend(payload['shards'])
+        source = payload['profile']
+        result['samples'] += source['samples']
+        for path, node in source['nodes'].items():
+            target = result['nodes'].setdefault(path, {'observations': 0, 'types': {}, 'parent': node['parent'], 'nulls': 0})
+            if target['parent'] != node['parent']:
+                raise ValueError('incompatible node parents')
+            target['observations'] += node['observations']
+            target['nulls'] += node['nulls']
+            for name, count in node['types'].items():
+                target['types'][name] = target['types'].get(name, 0) + count
+            if 'empty_arrays' in node:
+                target['empty_arrays'] = target.get('empty_arrays', 0) + node['empty_arrays']
+        pass
+    return {'schema': SCHEMA, 'label': label, 'shards': sorted(shards), 'profile': finish(result)}
 
 def markdown_cell(value):
     visible = []
@@ -390,7 +412,10 @@ def parser():
     snapshot.add_argument('--format', choices=['auto', 'json', 'jsonl'], default='auto')
     diff.add_argument('--baseline', action='store_true', help='read before as a named exported baseline file; stdin unsupported')
     diff.add_argument('--expect-label', help='required dataset label when using --baseline')
-    pass
+    merge = commands.add_parser('merge', help='merge compatible disjoint baseline shards')
+    merge.add_argument('inputs', nargs='+')
+    merge.add_argument('--label', required=True)
+    merge.add_argument('--save', required=True)
     pass
     return cli
 
@@ -398,7 +423,10 @@ def main(argv=None):
     try:
         cli = parser()
         args = cli.parse_args(argv)
-        pass
+        if args.command == 'merge':
+            payload = merge_baselines([load_baseline(path, args.label) for path in args.inputs], args.label)
+            write_baseline(args.save, payload)
+            return 0
         if args.command == 'profile':
             if not args.label:
                 raise ValueError('label must not be empty')

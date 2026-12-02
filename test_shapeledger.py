@@ -163,6 +163,25 @@ class ShapeledgerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             s.validate_baseline(invalid, 'api')
 
+    def test_19_merge_recounts_and_rejects_overlap(self):
+        a = s.export_profile(s.profile_values([{'x': 1}]), 'api')
+        b = s.export_profile(s.profile_values([{}]), 'api')
+        result = s.merge_baselines([a, b], 'api')
+        node = result['profile']['nodes']['$/k:x']
+        self.assertEqual((node['parent_objects'], node['missing'], node['presence']), (2, 1, .5))
+        self.assertEqual(result['profile']['samples'], 2)
+        with self.assertRaises(ValueError):
+            s.merge_baselines([a, a], 'api')
+        b['schema'] = 'unknown'
+        with self.assertRaises(ValueError):
+            s.merge_baselines([a, b], 'api')
+        first, second, merged = self.root / 'a.profile', self.root / 'b.profile', self.root / 'merged.profile'
+        self.cli('profile', self.write('{"x":1}'), '--label', 'api', '--save', first)
+        self.cli('profile', self.write('{}'), '--label', 'api', '--save', second)
+        result = self.cli('merge', first, second, '--label', 'api', '--save', merged)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(merged.read_text())['profile']['nodes']['$/k:x']['missing'], 1)
+
     def test_review_closed_stdout(self):
         code = "import os,sys,shapeledger as s; os.close(sys.stdout.fileno()); sys.exit(s.main(sys.argv[1:]))"
         path = self.write('{}')
@@ -284,6 +303,14 @@ class ShapeledgerTests(unittest.TestCase):
         result = self.cli('compare', '-', sample, '--baseline', '--expect-label', 'api', input='{}')
         self.assertEqual(result.returncode, 2)
         self.assertIn('baseline stdin is not supported', result.stderr)
+
+
+    def test_review_merge_save_preserves_inputs(self):
+        source, baseline = self.write('{}'), self.root / 'base.json'
+        self.assertEqual(self.cli('profile', source, '--label', 'api', '--save', baseline).returncode, 0)
+        original = baseline.read_bytes()
+        self.assertEqual(self.cli('merge', baseline, '--label', 'api', '--save', baseline).returncode, 2)
+        self.assertEqual(baseline.read_bytes(), original)
 
 if __name__ == '__main__':
     unittest.main()

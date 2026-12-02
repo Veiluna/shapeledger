@@ -1,6 +1,6 @@
-# shapeledger 1.8.0
+# shapeledger 1.9.0
 
-[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v1.8.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
+[Download the single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v1.9.0/shapeledger.py) · [Before sample](examples/before.json) · [After sample](examples/after.json)
 
 See API shape drift before your agent does. A single local Python file compares JSON samples without printing payload values.
 
@@ -39,6 +39,7 @@ A JSON document is **one sample**, including a root array. Booleans and numbers 
 - Selected drift kinds as CI exit gates
 - Value-free reusable baseline export
 - Validated baseline-to-sample comparisons
+- Compatible shard merging with recounted denominators
 
 `.jsonl` / `.ndjson` selects JSONL automatically; other names select JSON. `--format jsonl` overrides detection.
 Blank JSONL lines are skipped; invalid records, including invalid UTF-8 bytes, report their physical one-based line number. Empty JSONL has zero samples.
@@ -102,6 +103,16 @@ python shapeledger.py compare baseline.json examples/after.json --baseline --exp
 Baseline import validates schema, expected label, type counts, paths, parent relationships and derived presence counters.
 Unknown or malformed baseline fields are rejected; newer incompatible schemas are not guessed.
 Baseline input must be a named UTF-8 file: `compare - SAMPLE --baseline` is rejected explicitly. Sample stdin remains supported.
+
+```sh
+python shapeledger.py profile examples/after.json --label api-v1 --save second.json
+python shapeledger.py merge baseline.json second.json --label api-v1 --save merged.json
+```
+
+Merge requires the same label and supported schema, preserves constituent shard identities and rejects repeated or overlapping
+identities. It sums observations and recomputes all parent denominators, missing counts and rates across the union of fields.
+Callers must ensure independently exported shards represent disjoint samples; different UUIDs cannot prove sample disjointness.
+Never merge repeated exports of the same dataset to inflate evidence.
 
 ## 中文简明使用
 
