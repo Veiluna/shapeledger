@@ -1,9 +1,12 @@
 {
   "items": [
     {
-      "array_observations": 3,
-      "empty_arrays": 2,
-      "path": "$/k:items"
+      "depth": 2,
+      "path": "$/k:items/i:*"
+    },
+    {
+      "depth": 2,
+      "path": "$/k:meta/k:active"
     }
   ],
   "sampling": {
@@ -20,6 +23,6 @@
     ]
   },
   "tool": "shapeledger",
-  "version": "1.17.0",
-  "view": "empty-arrays"
+  "version": "1.18.0",
+  "view": "deepest"
 }
