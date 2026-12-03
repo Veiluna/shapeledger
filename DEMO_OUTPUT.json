@@ -1,28 +1,32 @@
 {
   "items": [
     {
-      "missing": 1,
-      "observations": 2,
-      "parent_objects": 3,
-      "path": "$/k:meta"
+      "bucket": "dense",
+      "lower": 0,
+      "lower_inclusive": true,
+      "paths": 2,
+      "upper": 0.1,
+      "upper_inclusive": false
     },
     {
-      "missing": 1,
-      "observations": 1,
-      "parent_objects": 2,
-      "path": "$/k:meta/k:active"
+      "bucket": "partial",
+      "lower": 0.1,
+      "lower_inclusive": true,
+      "paths": 2,
+      "upper": 0.5,
+      "upper_inclusive": false
     },
     {
-      "missing": 2,
-      "observations": 1,
-      "parent_objects": 3,
-      "path": "$/k:only_null"
+      "bucket": "sparse",
+      "lower": 0.5,
+      "lower_inclusive": true,
+      "paths": 2,
+      "upper": 1,
+      "upper_inclusive": true
     },
     {
-      "missing": 1,
-      "observations": 2,
-      "parent_objects": 3,
-      "path": "$/k:optional"
+      "bucket": "unknown",
+      "paths": 2
     }
   ],
   "sampling": {
@@ -39,6 +43,6 @@
     ]
   },
   "tool": "shapeledger",
-  "version": "1.25.0",
-  "view": "optional"
+  "version": "1.26.0",
+  "view": "sparsity"
 }

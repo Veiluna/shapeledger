@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.25.0'
+VERSION = '1.26.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -427,6 +427,7 @@ INSPECT_VIEWS = [
     "null-only",
     "complete",
     "optional",
+    "sparsity",
 ]
 
 
@@ -565,6 +566,35 @@ def inspect_baseline(payload, view="paths", path=None, min_observations=3):
             for r in rows
             if r.get("missing", 0) > 0
         ]
+    if view == "sparsity":
+        counts = {"dense": 0, "partial": 0, "sparse": 0, "unknown": 0}
+        for row in rows:
+            parents = row.get("parent_objects")
+            if parents is None:
+                bucket = "unknown"
+            elif 10 * row["missing"] < parents:
+                bucket = "dense"
+            elif 2 * row["missing"] < parents:
+                bucket = "partial"
+            else:
+                bucket = "sparse"
+            counts[bucket] += 1
+        for name, low, high, inclusive in [
+            ("dense", 0, 0.1, False),
+            ("partial", 0.1, 0.5, False),
+            ("sparse", 0.5, 1, True),
+        ]:
+            items.append(
+                dict(
+                    bucket=name,
+                    paths=counts[name],
+                    lower=low,
+                    lower_inclusive=True,
+                    upper=high,
+                    upper_inclusive=inclusive,
+                )
+            )
+        items.append(dict(bucket="unknown", paths=counts["unknown"]))
     return dict(
         tool="shapeledger",
         version=VERSION,

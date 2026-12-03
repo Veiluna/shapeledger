@@ -1,11 +1,11 @@
-# shapeledger 1.25.0
+# shapeledger 1.26.0
 
-[下载单文件](https://github.com/Veiluna/shapeledger/releases/download/v1.25.0/shapeledger.py) · [英文完整说明](README.md)
+[下载单文件](https://github.com/Veiluna/shapeledger/releases/download/v1.26.0/shapeledger.py) · [英文完整说明](README.md)
 
-**可选字段**。只需下载 `shapeledger.py` 到空目录（Python 3.11+），运行：
+**稀疏度区间**。只需下载 `shapeledger.py` 到空目录（Python 3.11+），运行：
 
 ```sh
-python shapeledger.py inspect --demo --view optional
+python shapeledger.py inspect --demo --view sparsity
 ```
 
 无需仓库、示例文件、第三方依赖或网络。演示走真实校验与检查逻辑，包含3个样本、8条观测路径；optional 在3个父对象中出现2次，其中显式 null 与缺失分别统计。[实际输出](DEMO_OUTPUT.json)。
@@ -26,6 +26,7 @@ python shapeledger.py inspect --demo --view optional
 - `null-only`：仅 null 路径
 - `complete`：完整出现字段
 - `optional`：可选字段
+- `sparsity`：稀疏度区间
 
 真实数据先用 profile 导出新具名基线，再运行 `inspect baseline.json --expect-label 标签 --view 视图`。基线先校验，保留 schema、标签、shard 和截断元数据；旧基线缺失的元数据保持未知。根和数组元素没有对象字段分母；仅列已观测路径，不虚构未观测字段。输出仅路径、字段名、类型和聚合计数；名称与标签本身仍可能敏感。检查不创建文件，保存须由调用者显式重定向。
 

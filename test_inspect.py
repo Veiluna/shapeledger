@@ -68,6 +68,10 @@ class InspectionTests(unittest.TestCase):
             self.assertEqual(view("empty-arrays"), [])
         if "elements" in s.INSPECT_VIEWS:
             self.assertEqual(view("elements"), [])
+        if "sparsity" in s.INSPECT_VIEWS:
+            sparse = next(r for r in view("sparsity") if r["bucket"] == "sparse")
+            self.assertEqual(sparse["upper"], 1)
+            self.assertTrue(sparse["upper_inclusive"])
         if "exact" in s.INSPECT_VIEWS:
             self.assertEqual(view("exact", path="$/k:a")[0]["path"], "$/k:a")
             self.assertEqual(view("exact", path="$/k:absent"), [])
@@ -155,6 +159,81 @@ class InspectionTests(unittest.TestCase):
                     text=True,
                 )
                 self.assertEqual(result.returncode, 2)
+
+    def test_saved_baseline_cli_sparsity_uses_exact_integer_counts(self):
+        if "sparsity" not in s.INSPECT_VIEWS:
+            return
+        import subprocess
+        import sys
+
+        parents = 10**20
+        cases = [
+            (0, "dense"),
+            (parents // 10 - 1, "dense"),
+            (parents // 10, "partial"),
+            (parents // 10 + 1, "partial"),
+            (parents // 2 - 1, "partial"),
+            (parents // 2, "sparse"),
+            (parents // 2 + 1, "sparse"),
+            (parents - 1, "sparse"),
+        ]
+        payload = s.export_profile(s.profile_values([{"a": 1}]), "large")
+        profile = payload["profile"]
+        profile["samples"] = parents
+        profile["nodes"]["$"].update(observations=parents, types={"object": parents})
+        field = profile["nodes"]["$/k:a"]
+        with tempfile.TemporaryDirectory() as folder:
+            baseline = Path(folder) / "baseline.json"
+            command = [
+                sys.executable,
+                "-B",
+                str(Path(s.__file__).resolve()),
+                "inspect",
+                str(baseline),
+                "--expect-label",
+                "large",
+                "--view",
+                "sparsity",
+            ]
+            for missing, expected in cases:
+                with self.subTest(missing=missing):
+                    observed = parents - missing
+                    field.update(
+                        observations=observed,
+                        types={"number": observed},
+                        parent_objects=parents,
+                        missing=missing,
+                        presence=observed / parents,
+                    )
+                    baseline.write_text(json.dumps(payload), encoding="utf-8")
+                    result = subprocess.run(command, capture_output=True, text=True)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    items = json.loads(result.stdout)["items"]
+                    counts = {item["bucket"]: item["paths"] for item in items}
+                    expected_counts = {
+                        "dense": 0,
+                        "partial": 0,
+                        "sparse": 0,
+                        "unknown": 1,
+                    }
+                    expected_counts[expected] = 1
+                    self.assertEqual(counts, expected_counts)
+
+    def test_extreme_small_coverage_gate_is_bounded_and_exact(self):
+        if "coverage" not in s.INSPECT_VIEWS:
+            return
+        from decimal import Decimal
+
+        self.assertTrue(s.coverage_passed(1, 3, Decimal("1e-1000000000")))
+        self.assertFalse(s.coverage_passed(0, 1, Decimal("1e-1000000000")))
+        self.assertTrue(s.coverage_passed(0, 1, Decimal("0")))
+        self.assertFalse(s.coverage_passed(0, 0, Decimal("0")))
+        self.assertFalse(
+            s.coverage_passed(2, 3, Decimal("0.6666666666666666666666666667"))
+        )
+        self.assertTrue(
+            s.coverage_passed(2, 3, Decimal("0.6666666666666666666666666666"))
+        )
 
 
 if __name__ == "__main__":
