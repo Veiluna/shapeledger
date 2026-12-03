@@ -24,5 +24,8 @@ class MajorTests(unittest.TestCase):
     def test_max_missing(self):
         self.assertEqual(self.check({'id': 'max-missing', 'kind': 'max-missing', 'path': '$/k:optional', 'limit': 0})['status'],'fail')
 
+    def test_max_nulls(self):
+        self.assertEqual(self.check({'id': 'max-nulls', 'kind': 'max-nulls', 'path': '$/k:optional', 'limit': 0})['status'],'fail')
+
     def test_unknown_parent_stays_unknown(self):
         self.assertEqual(self.check(dict(id='x',kind='max-missing',path='$',limit=0))['status'],'unknown')
