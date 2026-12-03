@@ -1,3 +1,3 @@
-# v1.20.0
+# v1.21.0
 
-Adds Low-observation paths through `inspect --view low-sample`. Includes a built-in single-file synthetic demo, value-free deterministic JSON, validated baseline metadata and cumulative inspection views.
+Adds Object child-field inventory through `inspect --view children`. Includes a built-in single-file synthetic demo, value-free deterministic JSON, validated baseline metadata and cumulative inspection views.
