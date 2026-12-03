@@ -1,43 +1,61 @@
 {
   "items": [
     {
-      "depth": 0,
-      "observations": 3,
+      "counts": {
+        "object": 3
+      },
+      "denominator": 3,
       "path": "$"
     },
     {
-      "depth": 1,
-      "observations": 3,
+      "counts": {
+        "number": 3
+      },
+      "denominator": 3,
       "path": "$/k:id"
     },
     {
-      "depth": 1,
-      "observations": 3,
+      "counts": {
+        "array": 3
+      },
+      "denominator": 3,
       "path": "$/k:items"
     },
     {
-      "depth": 2,
-      "observations": 2,
+      "counts": {
+        "number": 1,
+        "string": 1
+      },
+      "denominator": 2,
       "path": "$/k:items/i:*"
     },
     {
-      "depth": 1,
-      "observations": 2,
+      "counts": {
+        "object": 2
+      },
+      "denominator": 2,
       "path": "$/k:meta"
     },
     {
-      "depth": 2,
-      "observations": 1,
+      "counts": {
+        "boolean": 1
+      },
+      "denominator": 1,
       "path": "$/k:meta/k:active"
     },
     {
-      "depth": 1,
-      "observations": 1,
+      "counts": {
+        "null": 1
+      },
+      "denominator": 1,
       "path": "$/k:only_null"
     },
     {
-      "depth": 1,
-      "observations": 2,
+      "counts": {
+        "null": 1,
+        "string": 1
+      },
+      "denominator": 2,
       "path": "$/k:optional"
     }
   ],
@@ -55,6 +73,6 @@
     ]
   },
   "tool": "shapeledger",
-  "version": "1.12.0",
-  "view": "paths"
+  "version": "1.13.0",
+  "view": "types"
 }

@@ -1,3 +1,3 @@
-# v1.12.0
+# v1.13.0
 
-Adds Observed path inventory through `inspect --view paths`. Includes a built-in single-file synthetic demo, value-free deterministic JSON, validated baseline metadata and cumulative inspection views.
+Adds Known type distributions through `inspect --view types`. Includes a built-in single-file synthetic demo, value-free deterministic JSON, validated baseline metadata and cumulative inspection views.
