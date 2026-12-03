@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '2.8.0'
+VERSION = '2.9.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -757,6 +757,12 @@ def read_product(path):
     except (OSError, UnicodeError, ValueError, RecursionError):
         raise ValueError('invalid product file') from None
 
+def contract_template(payload):
+    validate_baseline(payload, payload.get('label'))
+    rules = [dict(id='observed-' + str(index), kind='allowed-types', path=path, types=sorted(node['types'])) for index, (path, node) in enumerate(sorted(payload['profile']['nodes'].items()), 1)]
+    if not rules:
+        raise ValueError('no observed paths for template')
+    return dict(schema='shapeledger.contract/1', rules=rules)
 
 
 
@@ -803,6 +809,10 @@ def parser():
     contract.add_argument('--expect-label')
     contract.add_argument('--demo', action='store_true')
     contract.add_argument('--save', help='new destination for a reusable check product; never overwrites')
+    contract_template_cli = commands.add_parser('contract-template', help='generate editable allowed-type rules from a validated baseline')
+    contract_template_cli.add_argument('input', nargs='?')
+    contract_template_cli.add_argument('--expect-label')
+    contract_template_cli.add_argument('--demo', action='store_true')
     return cli
 
 def main(argv=None):
@@ -823,6 +833,17 @@ def main(argv=None):
                 write_baseline(args.save, report)
             write_output(json.dumps(report, sort_keys=True, indent=2, allow_nan=False) + '\n')
             return 0 if report['status'] == 'pass' else 1
+        if args.command == 'contract-template':
+            if args.demo:
+                if args.input or args.expect_label:
+                    raise ValueError('demo cannot combine with input options')
+                payload = inspection_demo()
+            else:
+                if not args.input or not args.expect_label:
+                    raise ValueError('baseline and expected label required')
+                payload = load_baseline(args.input, args.expect_label)
+            write_output(json.dumps(contract_template(payload), sort_keys=True, indent=2) + '\n')
+            return 0
         if args.command == 'inspect':
             if args.demo:
                 if args.input or args.expect_label:

@@ -1,231 +1,71 @@
 {
-  "checks": [
+  "rules": [
     {
-      "evidence": {
-        "element_types": null,
-        "empty_arrays": null,
-        "missing": 1,
-        "nulls": 1,
-        "observations": 2,
-        "parent_objects": 3,
-        "samples": 3,
-        "truncated": false,
-        "types": {
-          "null": 1,
-          "string": 1
-        }
-      },
-      "rule": {
-        "id": "demo-allowed-types",
-        "kind": "allowed-types",
-        "path": "$/k:optional",
-        "types": [
-          "string"
-        ]
-      },
-      "status": "fail"
+      "id": "observed-1",
+      "kind": "allowed-types",
+      "path": "$",
+      "types": [
+        "object"
+      ]
     },
     {
-      "evidence": {
-        "element_types": null,
-        "empty_arrays": null,
-        "missing": 1,
-        "nulls": 1,
-        "observations": 2,
-        "parent_objects": 3,
-        "samples": 3,
-        "truncated": false,
-        "types": {
-          "null": 1,
-          "string": 1
-        }
-      },
-      "rule": {
-        "id": "demo-required",
-        "kind": "required",
-        "path": "$/k:optional"
-      },
-      "status": "pass"
+      "id": "observed-2",
+      "kind": "allowed-types",
+      "path": "$/k:id",
+      "types": [
+        "number"
+      ]
     },
     {
-      "evidence": {
-        "element_types": null,
-        "empty_arrays": null,
-        "missing": 1,
-        "nulls": 1,
-        "observations": 2,
-        "parent_objects": 3,
-        "samples": 3,
-        "truncated": false,
-        "types": {
-          "null": 1,
-          "string": 1
-        }
-      },
-      "rule": {
-        "id": "demo-min-observations",
-        "kind": "min-observations",
-        "limit": 4,
-        "path": "$/k:optional"
-      },
-      "status": "fail"
+      "id": "observed-3",
+      "kind": "allowed-types",
+      "path": "$/k:items",
+      "types": [
+        "array"
+      ]
     },
     {
-      "evidence": {
-        "element_types": null,
-        "empty_arrays": null,
-        "missing": 1,
-        "nulls": 1,
-        "observations": 2,
-        "parent_objects": 3,
-        "samples": 3,
-        "truncated": false,
-        "types": {
-          "null": 1,
-          "string": 1
-        }
-      },
-      "rule": {
-        "id": "demo-max-missing",
-        "kind": "max-missing",
-        "limit": 0,
-        "path": "$/k:optional"
-      },
-      "status": "fail"
+      "id": "observed-4",
+      "kind": "allowed-types",
+      "path": "$/k:items/i:*",
+      "types": [
+        "number",
+        "string"
+      ]
     },
     {
-      "evidence": {
-        "element_types": null,
-        "empty_arrays": null,
-        "missing": 1,
-        "nulls": 1,
-        "observations": 2,
-        "parent_objects": 3,
-        "samples": 3,
-        "truncated": false,
-        "types": {
-          "null": 1,
-          "string": 1
-        }
-      },
-      "rule": {
-        "id": "demo-max-nulls",
-        "kind": "max-nulls",
-        "limit": 0,
-        "path": "$/k:optional"
-      },
-      "status": "fail"
+      "id": "observed-5",
+      "kind": "allowed-types",
+      "path": "$/k:meta",
+      "types": [
+        "object"
+      ]
     },
     {
-      "evidence": {
-        "element_types": null,
-        "empty_arrays": null,
-        "missing": 1,
-        "nulls": 1,
-        "observations": 2,
-        "parent_objects": 3,
-        "samples": 3,
-        "truncated": false,
-        "types": {
-          "null": 1,
-          "string": 1
-        }
-      },
-      "rule": {
-        "id": "demo-min-parents",
-        "kind": "min-parents",
-        "limit": 4,
-        "path": "$/k:optional"
-      },
-      "status": "fail"
+      "id": "observed-6",
+      "kind": "allowed-types",
+      "path": "$/k:meta/k:active",
+      "types": [
+        "boolean"
+      ]
     },
     {
-      "evidence": {
-        "element_types": {
-          "number": 1,
-          "string": 1
-        },
-        "empty_arrays": 2,
-        "missing": 0,
-        "nulls": 0,
-        "observations": 3,
-        "parent_objects": 3,
-        "samples": 3,
-        "truncated": false,
-        "types": {
-          "array": 3
-        }
-      },
-      "rule": {
-        "id": "demo-no-empty-arrays",
-        "kind": "no-empty-arrays",
-        "path": "$/k:items"
-      },
-      "status": "fail"
+      "id": "observed-7",
+      "kind": "allowed-types",
+      "path": "$/k:only_null",
+      "types": [
+        "null"
+      ]
     },
     {
-      "evidence": {
-        "element_types": {
-          "number": 1,
-          "string": 1
-        },
-        "empty_arrays": 2,
-        "missing": 0,
-        "nulls": 0,
-        "observations": 3,
-        "parent_objects": 3,
-        "samples": 3,
-        "truncated": false,
-        "types": {
-          "array": 3
-        }
-      },
-      "rule": {
-        "id": "demo-element-types",
-        "kind": "element-types",
-        "path": "$/k:items",
-        "types": [
-          "string"
-        ]
-      },
-      "status": "fail"
-    },
-    {
-      "evidence": {
-        "element_types": null,
-        "empty_arrays": null,
-        "missing": 1,
-        "nulls": 1,
-        "observations": 2,
-        "parent_objects": 3,
-        "samples": 3,
-        "truncated": false,
-        "types": {
-          "null": 1,
-          "string": 1
-        }
-      },
-      "rule": {
-        "id": "demo-forbidden",
-        "kind": "forbidden",
-        "path": "$/k:optional"
-      },
-      "status": "fail"
+      "id": "observed-8",
+      "kind": "allowed-types",
+      "path": "$/k:optional",
+      "types": [
+        "null",
+        "string"
+      ]
     }
   ],
-  "sampling": {
-    "max_samples": null,
-    "samples": 3,
-    "truncated": false
-  },
-  "schema": "shapeledger.check/1",
-  "source": {
-    "label": "synthetic-demo",
-    "schema": "shapeledger.profile/2",
-    "shards": [
-      "00000000000000000000000000000001"
-    ]
-  },
-  "status": "fail",
-  "version": "2.8.0"
+  "schema": "shapeledger.contract/1"
 }

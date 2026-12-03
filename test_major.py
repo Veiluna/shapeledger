@@ -45,3 +45,7 @@ class MajorTests(unittest.TestCase):
     def test_empty_array_elements_unknown(self):
         payload=s.inspection_demo();payload['profile']=dict(s.profile_values([{'items':[]}]),truncated=False,max_samples=None)
         self.assertEqual(self.check(dict(id='x',kind='element-types',path='$/k:items',types=['string']),payload)['status'],'unknown')
+
+    def test_template_is_editable_valid_contract(self):
+        product=s.inspection_demo();contract=s.contract_template(product)
+        self.assertEqual(s.contract_check(product,contract)['status'],'pass')

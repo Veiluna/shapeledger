@@ -1,16 +1,14 @@
-# ShapeLedger 2.8.0
+# ShapeLedger 2.9.0
 
-[Download single-file release](https://github.com/Veiluna/shapeledger/releases/download/v2.8.0/shapeledger.py) · [中文说明](README.zh-CN.md)
+[Download single-file release](https://github.com/Veiluna/shapeledger/releases/download/v2.9.0/shapeledger.py) · [中文说明](README.zh-CN.md)
 
-**Forbidden observed paths.**
+**Editable contract templates.**
 
 Download only `shapeledger.py` into an empty directory. Python 3.11+, no dependencies, repository, examples or network are needed.
 
 ```sh
-python shapeledger.py check --demo
+python shapeledger.py contract-template --demo
 ```
-
-Expected **exit 1**: the synthetic optional field includes an explicit null, but its allowed-type rule permits only string. Add `null` to that rule and adjust the other displayed limits to try a passing policy.
 
 [Actual self-contained command output](MAJOR_DEMO_OUTPUT.json).
 
@@ -41,6 +39,12 @@ Edit [this complete contract](examples/contract.json) for your own policy. Each 
 
 The built-in `check --demo` intentionally returns **exit 1**: `optional` has one explicit null among two observations, while its allowed types contain only `string`. To get a passing type policy, include both `null` and `string`; leave other rule thresholds consistent with your intended policy. This expected failure demonstrates the CI decision.
 
+```sh
+python shapeledger.py contract-template baseline.json --expect-label api > contract.json
+```
+
+Review and edit generated sample-derived allowed-type rules before adopting them as policy.
+
 ## Behavior and evidence boundaries
 
 Contracts use `shapeledger.contract/1`, distinct named rules, exact typed JSON paths and only the fields declared for each supported rule kind. Each check reports pass/fail/unknown and value-free aggregate counters. An unobserved path is unknown for type rules. Explicit null remains present and separate from missing. `check` exits 0 for all pass, 1 for fail or unknown, and 2 for invalid input; `--save` writes a new reusable check product and refuses overwrite. Required-path rules can decide observed absence only with nonempty, explicitly untruncated evidence. Root/array paths have no object-field missing denominator. Empty arrays provide no element-type evidence. Forbidden paths can pass on observed absence only with nonempty, explicitly untruncated evidence.
@@ -56,12 +60,13 @@ Contracts use `shapeledger.contract/1`, distinct named rules, exact typed JSON p
 - Empty-array restrictions
 - Array element type contracts
 - Forbidden observed paths
+- Editable contract templates
 
 ## Retained 1.x comparison and review guide
 
 The following reference documents established entry points that still run in this candidate. Historical release descriptions below refer to the retained 1.x workflow.
 
-[Download single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v2.8.0/shapeledger.py) · [中文说明](README.zh-CN.md)
+[Download single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v2.9.0/shapeledger.py) · [中文说明](README.zh-CN.md)
 
 **Value-free CI handoff summary**. Download only `shapeledger.py` into an empty directory and run the self-contained synthetic demo (Python 3.11+, no dependencies or network):
 
