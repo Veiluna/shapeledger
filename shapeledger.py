@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.21.0'
+VERSION = '1.22.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -423,6 +423,7 @@ INSPECT_VIEWS = [
     "opportunities",
     "low-sample",
     "children",
+    "elements",
 ]
 
 
@@ -521,6 +522,18 @@ def inspect_baseline(payload, view="paths", path=None, min_observations=3):
             )
             for r in rows
             if "object" in r["types"]
+        ]
+    if view == "elements":
+        items = [
+            dict(
+                path=r["path"],
+                array_observations=r["types"]["array"],
+                element_types=sorted(nodes[r["path"] + "/i:*"]["types"])
+                if r["path"] + "/i:*" in nodes
+                else None,
+            )
+            for r in rows
+            if "array" in r["types"]
         ]
     return dict(
         tool="shapeledger",

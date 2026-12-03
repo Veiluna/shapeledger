@@ -1,22 +1,12 @@
 {
   "items": [
     {
-      "children": [
-        "$/k:id",
-        "$/k:items",
-        "$/k:meta",
-        "$/k:only_null",
-        "$/k:optional"
+      "array_observations": 3,
+      "element_types": [
+        "number",
+        "string"
       ],
-      "object_observations": 3,
-      "path": "$"
-    },
-    {
-      "children": [
-        "$/k:meta/k:active"
-      ],
-      "object_observations": 2,
-      "path": "$/k:meta"
+      "path": "$/k:items"
     }
   ],
   "sampling": {
@@ -33,6 +23,6 @@
     ]
   },
   "tool": "shapeledger",
-  "version": "1.21.0",
-  "view": "children"
+  "version": "1.22.0",
+  "view": "elements"
 }

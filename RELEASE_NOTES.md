@@ -1,3 +1,3 @@
-# v1.21.0
+# v1.22.0
 
-Adds Object child-field inventory through `inspect --view children`. Includes a built-in single-file synthetic demo, value-free deterministic JSON, validated baseline metadata and cumulative inspection views.
+Adds Array element type inventory through `inspect --view elements`. Includes a built-in single-file synthetic demo, value-free deterministic JSON, validated baseline metadata and cumulative inspection views.
