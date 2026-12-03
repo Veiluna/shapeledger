@@ -1,3 +1,5 @@
+> Historical v1.11 reference evidence; see VALIDATION.md and GROWTH_CHECKS.json for this candidate.
+
 # CLI end-to-end evidence for 1.11.0
 
 Actual Python 3.11.17; synthetic JSONL inputs only. After the review fix, the saved-baseline comparison was rerun and its JSON bytes still matched the saved fixture. The added old-mode stability regression also passed.

@@ -1,3 +1,5 @@
+> Historical v1.11 reference evidence; see VALIDATION.md and GROWTH_CHECKS.json for this candidate.
+
 # Actual Python 3.11.17 validation for 1.11.0
 
 ```text

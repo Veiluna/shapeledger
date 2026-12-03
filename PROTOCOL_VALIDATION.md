@@ -1,3 +1,5 @@
+> Historical v1.11 reference evidence; see VALIDATION.md and GROWTH_CHECKS.json for this candidate.
+
 # Protocol evidence
 
 The following cross-release CLI evidence was inherited from the frozen 1.10.0 snapshot; it is historical, not a new 1.11.0 cross-release run. The current cumulative saved-baseline test additionally checks protocol 1 input with unknown truncation against protocol 2 merged input.

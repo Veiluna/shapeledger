@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.11.0'
+VERSION = '1.12.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -412,6 +412,55 @@ class ReportParser(argparse.ArgumentParser):
         else:
             super()._print_message(message, file)
 
+INSPECT_VIEWS = ["paths"]
+
+
+def inspect_baseline(payload, view="paths", path=None, min_observations=3):
+    """Analyze validated aggregate counters, retaining unknown denominators."""
+    if view not in INSPECT_VIEWS:
+        raise ValueError("unknown inspection view")
+    validate_baseline(payload, payload.get("label"))
+    profile = payload["profile"]
+    nodes = profile["nodes"]
+    rows = [dict(path=p, depth=p.count("/"), **n) for p, n in sorted(nodes.items())]
+    items = []
+    items = [
+        dict(path=r["path"], depth=r["depth"], observations=r["observations"])
+        for r in rows
+    ]
+    return dict(
+        tool="shapeledger",
+        version=VERSION,
+        view=view,
+        scope="Validated aggregate baseline; observed samples only. Null means unknown or not applicable, never fabricated zero.",
+        source={k: payload[k] for k in ("schema", "label", "shards")},
+        sampling={k: profile.get(k) for k in ("samples", "truncated", "max_samples")},
+        items=items,
+    )
+
+
+def inspection_demo():
+    profile = profile_values(
+        [
+            {
+                "id": 1,
+                "optional": None,
+                "only_null": None,
+                "items": [],
+                "meta": {"active": True},
+            },
+            {"id": 2, "items": [1, "synthetic"], "meta": {}},
+            {"id": 3, "optional": "synthetic", "items": []},
+        ]
+    )
+    return {
+        "schema": SCHEMA,
+        "label": "synthetic-demo",
+        "shards": ["00000000000000000000000000000001"],
+        "profile": dict(profile, truncated=False, max_samples=None),
+    }
+
+
 def parser():
     cli = ReportParser(description=__doc__)
     cli.add_argument('--version', action='version', version='shapeledger ' + VERSION)
@@ -441,12 +490,29 @@ def parser():
     merge.add_argument('--save', required=True)
     diff.add_argument('--max-samples', type=positive_int)
     snapshot.add_argument('--max-samples', type=positive_int)
+    inspection = commands.add_parser('inspect', help='inspect a validated value-free baseline or run a built-in synthetic demo')
+    inspection.add_argument('input', nargs='?')
+    inspection.add_argument('--demo', action='store_true')
+    inspection.add_argument('--expect-label')
+    inspection.add_argument('--view', choices=INSPECT_VIEWS, default='paths')
     return cli
 
 def main(argv=None):
     try:
         cli = parser()
         args = cli.parse_args(argv)
+        if args.command == 'inspect':
+            if args.demo:
+                if args.input or args.expect_label:
+                    raise ValueError('demo cannot combine with baseline input')
+                payload = inspection_demo()
+            else:
+                if not args.input or not args.expect_label:
+                    raise ValueError('inspect requires input and expected label, or --demo')
+                payload = load_baseline(args.input, args.expect_label)
+            report = inspect_baseline(payload, args.view, getattr(args, 'path', None), getattr(args, 'min_observations', 3))
+            write_output(json.dumps(report, sort_keys=True, indent=2, allow_nan=False) + '\n')
+            return 0
         if args.command == 'merge':
             payload = merge_baselines([load_baseline(path, args.label) for path in args.inputs], args.label)
             write_baseline(args.save, payload)

@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "depth": 0,
+      "observations": 3,
+      "path": "$"
+    },
+    {
+      "depth": 1,
+      "observations": 3,
+      "path": "$/k:id"
+    },
+    {
+      "depth": 1,
+      "observations": 3,
+      "path": "$/k:items"
+    },
+    {
+      "depth": 2,
+      "observations": 2,
+      "path": "$/k:items/i:*"
+    },
+    {
+      "depth": 1,
+      "observations": 2,
+      "path": "$/k:meta"
+    },
+    {
+      "depth": 2,
+      "observations": 1,
+      "path": "$/k:meta/k:active"
+    },
+    {
+      "depth": 1,
+      "observations": 1,
+      "path": "$/k:only_null"
+    },
+    {
+      "depth": 1,
+      "observations": 2,
+      "path": "$/k:optional"
+    }
+  ],
+  "sampling": {
+    "max_samples": null,
+    "samples": 3,
+    "truncated": false
+  },
+  "scope": "Validated aggregate baseline; observed samples only. Null means unknown or not applicable, never fabricated zero.",
+  "source": {
+    "label": "synthetic-demo",
+    "schema": "shapeledger.profile/2",
+    "shards": [
+      "00000000000000000000000000000001"
+    ]
+  },
+  "tool": "shapeledger",
+  "version": "1.12.0",
+  "view": "paths"
+}

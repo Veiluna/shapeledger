@@ -1,3 +1,5 @@
+> Historical v1.11 reference evidence; see VALIDATION.md and GROWTH_CHECKS.json for this candidate.
+
 # Inherited review fixes
 
 The following fixes were inherited from 1.10.0 and covered by the current cumulative suite. The new 1.11.0 diff still requires independent review.
