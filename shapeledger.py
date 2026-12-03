@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.24.0'
+VERSION = '1.25.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -426,6 +426,7 @@ INSPECT_VIEWS = [
     "elements",
     "null-only",
     "complete",
+    "optional",
 ]
 
 
@@ -552,6 +553,17 @@ def inspect_baseline(payload, view="paths", path=None, min_observations=3):
             )
             for r in rows
             if r.get("parent_objects", 0) > 0 and r.get("missing") == 0
+        ]
+    if view == "optional":
+        items = [
+            dict(
+                path=r["path"],
+                observations=r["observations"],
+                missing=r["missing"],
+                parent_objects=r["parent_objects"],
+            )
+            for r in rows
+            if r.get("missing", 0) > 0
         ]
     return dict(
         tool="shapeledger",

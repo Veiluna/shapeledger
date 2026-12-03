@@ -1,14 +1,28 @@
 {
   "items": [
     {
-      "observations": 3,
+      "missing": 1,
+      "observations": 2,
       "parent_objects": 3,
-      "path": "$/k:id"
+      "path": "$/k:meta"
     },
     {
-      "observations": 3,
+      "missing": 1,
+      "observations": 1,
+      "parent_objects": 2,
+      "path": "$/k:meta/k:active"
+    },
+    {
+      "missing": 2,
+      "observations": 1,
       "parent_objects": 3,
-      "path": "$/k:items"
+      "path": "$/k:only_null"
+    },
+    {
+      "missing": 1,
+      "observations": 2,
+      "parent_objects": 3,
+      "path": "$/k:optional"
     }
   ],
   "sampling": {
@@ -25,6 +39,6 @@
     ]
   },
   "tool": "shapeledger",
-  "version": "1.24.0",
-  "view": "complete"
+  "version": "1.25.0",
+  "view": "optional"
 }
