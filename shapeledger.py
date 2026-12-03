@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.26.0'
+VERSION = '1.27.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -428,6 +428,7 @@ INSPECT_VIEWS = [
     "complete",
     "optional",
     "sparsity",
+    "depths",
 ]
 
 
@@ -595,6 +596,11 @@ def inspect_baseline(payload, view="paths", path=None, min_observations=3):
                 )
             )
         items.append(dict(bucket="unknown", paths=counts["unknown"]))
+    if view == "depths":
+        items = [
+            dict(depth=d, paths=sum((r["depth"] == d for r in rows)))
+            for d in sorted({r["depth"] for r in rows})
+        ]
     return dict(
         tool="shapeledger",
         version=VERSION,
