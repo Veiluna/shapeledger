@@ -1,3 +1,3 @@
-# v1.15.0
+# v1.16.0
 
-Adds Explicit-null ranking through `inspect --view nulls`. Includes a built-in single-file synthetic demo, value-free deterministic JSON, validated baseline metadata and cumulative inspection views.
+Adds Multiple-type paths through `inspect --view multitype`. Includes a built-in single-file synthetic demo, value-free deterministic JSON, validated baseline metadata and cumulative inspection views.

@@ -1,14 +1,18 @@
 {
   "items": [
     {
-      "denominator": 1,
-      "nulls": 1,
-      "path": "$/k:only_null"
+      "path": "$/k:items/i:*",
+      "types": [
+        "number",
+        "string"
+      ]
     },
     {
-      "denominator": 2,
-      "nulls": 1,
-      "path": "$/k:optional"
+      "path": "$/k:optional",
+      "types": [
+        "null",
+        "string"
+      ]
     }
   ],
   "sampling": {
@@ -25,6 +29,6 @@
     ]
   },
   "tool": "shapeledger",
-  "version": "1.15.0",
-  "view": "nulls"
+  "version": "1.16.0",
+  "view": "multitype"
 }
