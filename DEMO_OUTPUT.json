@@ -1,22 +1,14 @@
 {
   "items": [
     {
-      "depth": 1,
-      "missing": 1,
-      "nulls": 1,
-      "observations": 2,
-      "observed_types": [
-        "null",
-        "string"
-      ],
-      "parent": "$",
-      "parent_objects": 3,
-      "path": "$/k:optional",
-      "presence": 0.6666666666666666,
-      "types": {
-        "null": 1,
-        "string": 1
-      }
+      "complete_fields": 2,
+      "complete_fraction": 0.3333333333333333,
+      "field_paths": 6,
+      "max_samples": null,
+      "observed_paths": 8,
+      "optional_fields": 4,
+      "samples": 3,
+      "truncated": false
     }
   ],
   "sampling": {
@@ -33,6 +25,6 @@
     ]
   },
   "tool": "shapeledger",
-  "version": "1.28.0",
-  "view": "exact"
+  "version": "1.29.0",
+  "view": "coverage"
 }

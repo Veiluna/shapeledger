@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.28.0'
+VERSION = '1.29.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -430,6 +430,7 @@ INSPECT_VIEWS = [
     "sparsity",
     "depths",
     "exact",
+    "coverage",
 ]
 
 
@@ -604,6 +605,21 @@ def inspect_baseline(payload, view="paths", path=None, min_observations=3):
         ]
     if view == "exact":
         items = [r for r in rows if r["path"] == path]
+    if view in ("coverage", "handoff"):
+        fields = [r for r in rows if r.get("parent_objects", 0) > 0]
+        complete = sum((r.get("missing") == 0 for r in fields))
+        items = [
+            dict(
+                samples=profile["samples"],
+                observed_paths=len(rows),
+                field_paths=len(fields),
+                complete_fields=complete,
+                optional_fields=len(fields) - complete,
+                complete_fraction=complete / len(fields) if fields else None,
+                truncated=profile.get("truncated"),
+                max_samples=profile.get("max_samples"),
+            )
+        ]
     return dict(
         tool="shapeledger",
         version=VERSION,
@@ -635,6 +651,17 @@ def inspection_demo():
         "shards": ["00000000000000000000000000000001"],
         "profile": dict(profile, truncated=False, max_samples=None),
     }
+
+
+def coverage_passed(complete, fields, threshold):
+    """Compare exact counters without expanding an unbounded decimal exponent."""
+    if fields == 0:
+        return False
+    if complete == 0:
+        return threshold == 0
+    if threshold == 0 or threshold.adjusted() < -fields.bit_length():
+        return True
+    return Fraction(complete, fields) >= Fraction(threshold)
 
 
 def parser():
@@ -673,6 +700,7 @@ def parser():
     inspection.add_argument('--view', choices=INSPECT_VIEWS, default='paths')
     inspection.add_argument('--path', help='exact typed path for the exact view')
     inspection.add_argument('--min-observations', type=positive_int, default=3)
+    inspection.add_argument('--min-complete-fraction', type=probability)
     return cli
 
 def main(argv=None):
@@ -691,8 +719,13 @@ def main(argv=None):
             if args.view == 'exact' and not args.path:
                 raise ValueError('exact view requires --path')
             report = inspect_baseline(payload, args.view, getattr(args, 'path', None), getattr(args, 'min_observations', 3))
+            gate = getattr(args, 'min_complete_fraction', None)
+            if gate is not None:
+                if args.view != 'coverage':
+                    raise ValueError('coverage gate requires coverage view')
+                report['gate'] = dict(min_complete_fraction=str(gate), passed=coverage_passed(report['items'][0]['complete_fields'], report['items'][0]['field_paths'], gate))
             write_output(json.dumps(report, sort_keys=True, indent=2, allow_nan=False) + '\n')
-            return 0
+            return 1 if gate is not None and not report['gate']['passed'] else 0
         if args.command == 'merge':
             payload = merge_baselines([load_baseline(path, args.label) for path in args.inputs], args.label)
             write_baseline(args.save, payload)
