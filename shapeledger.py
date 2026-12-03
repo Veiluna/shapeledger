@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.14.0'
+VERSION = '1.15.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -412,7 +412,7 @@ class ReportParser(argparse.ArgumentParser):
         else:
             super()._print_message(message, file)
 
-INSPECT_VIEWS = ["paths", "types", "missing"]
+INSPECT_VIEWS = ["paths", "types", "missing", "nulls"]
 
 
 def inspect_baseline(payload, view="paths", path=None, min_observations=3):
@@ -446,6 +446,15 @@ def inspect_baseline(payload, view="paths", path=None, min_observations=3):
                 if r.get("missing", 0) > 0
             ],
             key=lambda r: (-r["missing"], r["path"]),
+        )
+    if view == "nulls":
+        items = sorted(
+            [
+                dict(path=r["path"], nulls=r["nulls"], denominator=r["observations"])
+                for r in rows
+                if r.get("nulls", 0) > 0
+            ],
+            key=lambda r: (-r["nulls"], r["path"]),
         )
     return dict(
         tool="shapeledger",
