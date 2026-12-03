@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "evidence": {
+        "element_types": null,
+        "empty_arrays": null,
+        "missing": 1,
+        "nulls": 1,
+        "observations": 2,
+        "parent_objects": 3,
+        "samples": 3,
+        "truncated": false,
+        "types": {
+          "null": 1,
+          "string": 1
+        }
+      },
+      "rule": {
+        "id": "demo-allowed-types",
+        "kind": "allowed-types",
+        "path": "$/k:optional",
+        "types": [
+          "string"
+        ]
+      },
+      "status": "fail"
+    }
+  ],
+  "sampling": {
+    "max_samples": null,
+    "samples": 3,
+    "truncated": false
+  },
+  "schema": "shapeledger.check/1",
+  "source": {
+    "label": "synthetic-demo",
+    "schema": "shapeledger.profile/2",
+    "shards": [
+      "00000000000000000000000000000001"
+    ]
+  },
+  "status": "fail",
+  "version": "2.0.0"
+}

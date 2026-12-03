@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.30.0'
+VERSION = '2.0.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -667,6 +667,83 @@ def coverage_passed(complete, fields, threshold):
     return Fraction(complete, fields) >= Fraction(threshold)
 
 
+CONTRACT_KINDS = {'allowed-types': ['types']}
+JSON_TYPES = {'null', 'boolean', 'number', 'string', 'object', 'array'}
+
+
+def typed_path(value):
+    if not isinstance(value, str) or (value != '$' and not value.startswith('$/')):
+        return False
+    for token in value.split('/')[1:]:
+        if token == 'i:*':
+            continue
+        if not token.startswith('k:'):
+            return False
+        encoded = token[2:]
+        index = 0
+        while index < len(encoded):
+            if encoded[index] == '~':
+                if index + 1 == len(encoded) or encoded[index + 1] not in '01':
+                    return False
+                index += 2
+            else:
+                index += 1
+    return True
+
+
+def validate_contract(contract):
+    if not isinstance(contract, dict) or set(contract) != {'schema', 'rules'} or contract['schema'] != 'shapeledger.contract/1' or not isinstance(contract['rules'], list) or not contract['rules']:
+        raise ValueError('invalid contract')
+    identities = set()
+    for rule in contract['rules']:
+        if not isinstance(rule, dict) or rule.get('kind') not in CONTRACT_KINDS or not isinstance(rule.get('id'), str) or not rule['id'].strip() or rule['id'] in identities or not typed_path(rule.get('path')):
+            raise ValueError('invalid contract rule')
+        identities.add(rule['id'])
+        args = CONTRACT_KINDS[rule['kind']]
+        if set(rule) != {'id', 'kind', 'path', *args}:
+            raise ValueError('invalid contract arguments')
+        if 'types' in args and (not isinstance(rule['types'], list) or not rule['types'] or any(not isinstance(t, str) or t not in JSON_TYPES for t in rule['types']) or len(set(rule['types'])) != len(rule['types'])):
+            raise ValueError('invalid allowed types')
+        if 'limit' in args and (type(rule['limit']) is not int or rule['limit'] < 0):
+            raise ValueError('invalid contract limit')
+    return contract
+
+
+def rule_status(rule, evidence):
+    present = evidence['observations'] is not None
+    result = None
+    if rule['kind'] == 'allowed-types' and present:
+        result = set(evidence['types']) <= set(rule['types'])
+    return 'unknown' if result is None else 'pass' if result else 'fail'
+
+
+def contract_check(payload, contract):
+    validate_baseline(payload, payload.get('label'))
+    validate_contract(contract)
+    profile = payload['profile']
+    checks = []
+    for rule in contract['rules']:
+        node = profile['nodes'].get(rule['path'])
+        element = profile['nodes'].get(rule['path'] + '/i:*')
+        evidence = dict(observations=node['observations'] if node else None, types=dict(node['types']) if node else None, parent_objects=node.get('parent_objects') if node else None, missing=node.get('missing') if node else None, nulls=node['nulls'] if node else None, empty_arrays=node.get('empty_arrays') if node else None, element_types=dict(element['types']) if element else None, samples=profile['samples'], truncated=profile.get('truncated'))
+        checks.append(dict(rule=dict(rule), evidence=evidence, status=rule_status(rule, evidence)))
+    status = 'fail' if any(r['status'] == 'fail' for r in checks) else 'unknown' if any(r['status'] == 'unknown' for r in checks) else 'pass'
+    return dict(schema='shapeledger.check/1', version=VERSION, source={key: payload[key] for key in ('schema', 'label', 'shards')}, sampling={key: profile.get(key) for key in ('samples', 'truncated', 'max_samples')}, status=status, checks=checks)
+
+
+def contract_demo():
+    return dict(schema='shapeledger.contract/1', rules=[{'id': 'demo-allowed-types', 'kind': 'allowed-types', 'path': '$/k:optional', 'types': ['string']}])
+
+
+def read_product(path):
+    try:
+        return decode(Path(path).read_text(encoding='utf-8'))
+    except (OSError, UnicodeError, ValueError, RecursionError):
+        raise ValueError('invalid product file') from None
+
+
+
+
 def parser():
     cli = ReportParser(description=__doc__)
     cli.add_argument('--version', action='version', version='shapeledger ' + VERSION)
@@ -704,12 +781,32 @@ def parser():
     inspection.add_argument('--path', help='exact typed path for the exact view')
     inspection.add_argument('--min-observations', type=positive_int, default=3)
     inspection.add_argument('--min-complete-fraction', type=probability)
+    contract = commands.add_parser('check', help='check a validated baseline against a versioned contract')
+    contract.add_argument('input', nargs='?')
+    contract.add_argument('--contract')
+    contract.add_argument('--expect-label')
+    contract.add_argument('--demo', action='store_true')
+    contract.add_argument('--save', help='new destination for a reusable check product; never overwrites')
     return cli
 
 def main(argv=None):
     try:
         cli = parser()
         args = cli.parse_args(argv)
+        if args.command == 'check':
+            if args.demo:
+                if args.input or args.contract or args.expect_label:
+                    raise ValueError('demo cannot combine with input options')
+                payload, contract = inspection_demo(), contract_demo()
+            else:
+                if not args.input or not args.contract or not args.expect_label:
+                    raise ValueError('check requires baseline, contract, and expected label')
+                payload, contract = load_baseline(args.input, args.expect_label), read_product(args.contract)
+            report = contract_check(payload, contract)
+            if args.save:
+                write_baseline(args.save, report)
+            write_output(json.dumps(report, sort_keys=True, indent=2, allow_nan=False) + '\n')
+            return 0 if report['status'] == 'pass' else 1
         if args.command == 'inspect':
             if args.demo:
                 if args.input or args.expect_label:
@@ -768,7 +865,7 @@ def main(argv=None):
         if any((change['kind'] in args.fail_on for change in changes)):
             return 1
         return 0
-    except (ValueError, OSError, RecursionError, OverflowError):
+    except (ValueError, OSError, RecursionError, OverflowError, TypeError, KeyError, AttributeError):
         sys.stderr.write('shapeledger: input/report error')
         error = sys.exception()
         if isinstance(error, ValueError) and str(error) in ('invalid JSON document', 'cannot read UTF-8 input', 'stdin may be used for only one side', '--baseline or --against-baseline requires --expect-label', '--against-baseline cannot use sample parsing or limit options', 'invalid or incompatible baseline, label, or counters', 'duplicate or overlapping baseline shards', 'label must not be empty', 'refusing to overwrite existing output', 'baseline stdin is not supported; use a baseline file', 'cannot write report'):

@@ -1,0 +1,38 @@
+{
+  "project": "shapeledger",
+  "version": "2.0.0",
+  "artifact": "shapeledger.py",
+  "sha256": "62c8078188bf3b4bf1f282667b90152cfc535e018316bd0ddfa39295e07af091",
+  "file_count": 23,
+  "files": {
+    ".gitignore": "7f4b0fabb6d4cc1e5e2d035ac2817e2beec937f8500624db7559fd064fe7ff09",
+    "AGENTS.md": "df16aeef9ad356fcd5788ee9fd2ef4001c9a8ba0ada10116c3f3af555884d301",
+    "COMPARISON_REFERENCE.md": "6a57a6d3acaeef301c373e1faff9b84442041ace68654fc327cda7bb8087ebe1",
+    "DEMO_OUTPUT.json": "9cc03782835f6f6eb9a5e10a7591c7c534e3d6e0906cb36c1a4e51f53e5d76ad",
+    "examples/after.json": "e80bfd063bd3d1522ad4558682a276c73502169b29449d95c2710c600d5060a5",
+    "examples/after.jsonl": "ee7080c2f973617017c0abe397631034a26dd1208a0352bb39c607f04d4943fc",
+    "examples/before.json": "03ee0b58ab3257c5f1129b3517a3fb7d2155861398a1a7bac1826f2d30007d57",
+    "examples/before.jsonl": "e568fad7be6742e0a3b394b518ee689e253a79a2db16698781c5c199b176bfb6",
+    "examples/contract.json": "28366d4e2bd209ad39067dbd21294833ff8285c231506c00405b6e974fcf139e",
+    "LICENSE": "4d3bbe2d4c63500e4ee74a3a2950b37a84e52c8fb01e9b1aefd44cb31a8a753c",
+    "MAJOR_CHECKS.json": "cf9239da2e88bc5e407a5b4da203becc867eb4130c79018a64f35c038c08758f",
+    "MAJOR_DEMO_OUTPUT.json": "0130c8eda2a2bab0f27203bb1d5682ffdd5cb7a6023c33ac1a38dbb60f48c404",
+    "MAJOR_E2E_PY311.json": "0ffd13952bb8b1054b48bab389f23ff22dff7afc32418a45cfdd882f724056d3",
+    "MAJOR_E2E_PY314.json": "b8b1b48909a569e3b3c6e718e9ed9b59796bb117e367ad6ca69554dbe8f8c4bc",
+    "MAJOR_LINT.json": "4e7af54076a57c09770dcb17c5c6dfb1a8e55fe19541d8e5aa3c5274e6d26f7b",
+    "README.md": "d8eee4244449099af4fdbcd41fed6202eb7417e893583051b16a5b516294234c",
+    "README.zh-CN.md": "300b45c1855e86016621de6f9305371a2ab37a0432901c827fcec83d3f0a670e",
+    "RELEASE_NOTES.md": "329b59c0600b5a1f4727fca5ded3422c9fc4ad2c57c521c1ecfeab0087da9863",
+    "shapeledger.py": "62c8078188bf3b4bf1f282667b90152cfc535e018316bd0ddfa39295e07af091",
+    "test_inspect.py": "6fd1f23192f2531f76fe2245e90acb019013e69473bba8c35e052d8c8a81f96b",
+    "test_major.py": "cf1e5ff0732f05c6b12eaef0d3a63f871efa54358056ca0b692a93a3e222c6a5",
+    "test_shapeledger.py": "d9aaa322f31cdb4ea31921f151977cae006848371ebd064e012e46e506494182",
+    "VALIDATION.md": "7b41165ee6bb020e67281a83a21b2c19f2c26f7b9eeb21140f15b1879556c9b3"
+  },
+  "evidence": [
+    "MAJOR_CHECKS.json",
+    "MAJOR_LINT.json",
+    "MAJOR_E2E_PY311.json",
+    "MAJOR_E2E_PY314.json"
+  ]
+}

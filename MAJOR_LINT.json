@@ -1,0 +1,14 @@
+{
+  "command": [
+    "G:\\Projects\\githubProjects\\.portfolio-qa\\formatter\\bin\\ruff.exe",
+    "check",
+    "shapeledger.py",
+    "test_major.py",
+    "--select",
+    "F",
+    "--no-cache"
+  ],
+  "exit": 0,
+  "stdout": "All checks passed!\n",
+  "stderr": ""
+}

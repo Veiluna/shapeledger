@@ -1,5 +1,12 @@
-# Validation v1.30.0
+# shapeledger v2.0.0 candidate validation
 
-The complete cumulative suite ran on actual Python 3.11.17 and current Python 3.14 during staging; the established hardlink test may skip under the OS sandbox. New inspection contracts cover deterministic aggregate-only output, positive/negative view predicates, empty/unknown evidence, baseline metadata, wrong-label rejection, and a real empty-directory single-file demo. The tests failed before the inspection API/command existed.
+The new regression failed against the previous candidate before implementation. The complete cumulative tests passed after implementation.
 
-Built-in demo output is included as DEMO_OUTPUT.json; production inspect uses the same validator and aggregate analyzer. Python syntax, ruff fatal-error lint and no-dependency checks passed. Only introduced view algorithms are included in this version. Independent review remains required before release.
+The complete cumulative suite ran on Python 3.11.17 and 3.14.7. Fatal-error Ruff lint passed. Single-file empty-directory CLI flows ran on both interpreters, including real profile → contract check → saved product, overwrite refusal, bad JSON and extra-field rejection. 3.x also exercised saved result regression analysis, rule-definition changes, malformed shards/counters/statuses and available exit gates.
+
+- [MAJOR_CHECKS.json](MAJOR_CHECKS.json)
+- [MAJOR_LINT.json](MAJOR_LINT.json)
+- [MAJOR_E2E_PY311.json](MAJOR_E2E_PY311.json)
+- [MAJOR_E2E_PY314.json](MAJOR_E2E_PY314.json)
+
+SHA256 `shapeledger.py`: `62c8078188bf3b4bf1f282667b90152cfc535e018316bd0ddfa39295e07af091`. Private candidate only; independent review and publication have not been implied by these checks.

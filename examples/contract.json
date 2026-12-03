@@ -1,0 +1,13 @@
+{
+  "schema": "shapeledger.contract/1",
+  "rules": [
+    {
+      "id": "status-type",
+      "kind": "allowed-types",
+      "path": "$/k:status",
+      "types": [
+        "string"
+      ]
+    }
+  ]
+}
