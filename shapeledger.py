@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.18.0'
+VERSION = '1.19.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -420,6 +420,7 @@ INSPECT_VIEWS = [
     "multitype",
     "empty-arrays",
     "deepest",
+    "opportunities",
 ]
 
 
@@ -486,6 +487,16 @@ def inspect_baseline(payload, view="paths", path=None, min_observations=3):
             dict(path=r["path"], depth=r["depth"])
             for r in rows
             if r["depth"] == deepest
+        ]
+    if view == "opportunities":
+        items = [
+            dict(
+                path=r["path"],
+                parent_objects=r.get("parent_objects"),
+                observations=r["observations"],
+                presence=r.get("presence"),
+            )
+            for r in rows
         ]
     return dict(
         tool="shapeledger",

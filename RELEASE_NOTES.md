@@ -1,3 +1,3 @@
-# v1.18.0
+# v1.19.0
 
-Adds Deepest observed paths through `inspect --view deepest`. Includes a built-in single-file synthetic demo, value-free deterministic JSON, validated baseline metadata and cumulative inspection views.
+Adds Parent-object opportunities through `inspect --view opportunities`. Includes a built-in single-file synthetic demo, value-free deterministic JSON, validated baseline metadata and cumulative inspection views.

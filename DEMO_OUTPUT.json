@@ -1,12 +1,52 @@
 {
   "items": [
     {
-      "depth": 2,
-      "path": "$/k:items/i:*"
+      "observations": 3,
+      "parent_objects": null,
+      "path": "$",
+      "presence": null
     },
     {
-      "depth": 2,
-      "path": "$/k:meta/k:active"
+      "observations": 3,
+      "parent_objects": 3,
+      "path": "$/k:id",
+      "presence": 1.0
+    },
+    {
+      "observations": 3,
+      "parent_objects": 3,
+      "path": "$/k:items",
+      "presence": 1.0
+    },
+    {
+      "observations": 2,
+      "parent_objects": null,
+      "path": "$/k:items/i:*",
+      "presence": null
+    },
+    {
+      "observations": 2,
+      "parent_objects": 3,
+      "path": "$/k:meta",
+      "presence": 0.6666666666666666
+    },
+    {
+      "observations": 1,
+      "parent_objects": 2,
+      "path": "$/k:meta/k:active",
+      "presence": 0.5
+    },
+    {
+      "observations": 1,
+      "parent_objects": 3,
+      "path": "$/k:only_null",
+      "presence": 0.3333333333333333
+    },
+    {
+      "observations": 2,
+      "parent_objects": 3,
+      "path": "$/k:optional",
+      "presence": 0.6666666666666666
     }
   ],
   "sampling": {
@@ -23,6 +63,6 @@
     ]
   },
   "tool": "shapeledger",
-  "version": "1.18.0",
-  "view": "deepest"
+  "version": "1.19.0",
+  "view": "opportunities"
 }
