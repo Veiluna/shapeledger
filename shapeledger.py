@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.19.0'
+VERSION = '1.20.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -421,6 +421,7 @@ INSPECT_VIEWS = [
     "empty-arrays",
     "deepest",
     "opportunities",
+    "low-sample",
 ]
 
 
@@ -498,6 +499,16 @@ def inspect_baseline(payload, view="paths", path=None, min_observations=3):
             )
             for r in rows
         ]
+    if view == "low-sample":
+        items = [
+            dict(
+                path=r["path"],
+                observations=r["observations"],
+                threshold=min_observations,
+            )
+            for r in rows
+            if r["observations"] < min_observations
+        ]
     return dict(
         tool="shapeledger",
         version=VERSION,
@@ -565,6 +576,7 @@ def parser():
     inspection.add_argument('--demo', action='store_true')
     inspection.add_argument('--expect-label')
     inspection.add_argument('--view', choices=INSPECT_VIEWS, default='paths')
+    inspection.add_argument('--min-observations', type=positive_int, default=3)
     return cli
 
 def main(argv=None):
