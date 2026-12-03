@@ -69,6 +69,29 @@
         "path": "$/k:optional"
       },
       "status": "fail"
+    },
+    {
+      "evidence": {
+        "element_types": null,
+        "empty_arrays": null,
+        "missing": 1,
+        "nulls": 1,
+        "observations": 2,
+        "parent_objects": 3,
+        "samples": 3,
+        "truncated": false,
+        "types": {
+          "null": 1,
+          "string": 1
+        }
+      },
+      "rule": {
+        "id": "demo-max-missing",
+        "kind": "max-missing",
+        "limit": 0,
+        "path": "$/k:optional"
+      },
+      "status": "fail"
     }
   ],
   "sampling": {
@@ -85,5 +108,5 @@
     ]
   },
   "status": "fail",
-  "version": "2.2.0"
+  "version": "2.3.0"
 }
