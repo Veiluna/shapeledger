@@ -33,5 +33,12 @@ class MajorTests(unittest.TestCase):
     def test_no_empty_arrays(self):
         self.assertEqual(self.check({'id': 'no-empty-arrays', 'kind': 'no-empty-arrays', 'path': '$/k:items'})['status'],'fail')
 
+    def test_element_types(self):
+        self.assertEqual(self.check({'id': 'element-types', 'kind': 'element-types', 'path': '$/k:items', 'types': ['string']})['status'],'fail')
+
     def test_unknown_parent_stays_unknown(self):
         self.assertEqual(self.check(dict(id='x',kind='max-missing',path='$',limit=0))['status'],'unknown')
+
+    def test_empty_array_elements_unknown(self):
+        payload=s.inspection_demo();payload['profile']=dict(s.profile_values([{'items':[]}]),truncated=False,max_samples=None)
+        self.assertEqual(self.check(dict(id='x',kind='element-types',path='$/k:items',types=['string']),payload)['status'],'unknown')

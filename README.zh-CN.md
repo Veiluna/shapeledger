@@ -1,8 +1,8 @@
-# ShapeLedger 2.6.0
+# ShapeLedger 2.7.0
 
-[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v2.6.0/shapeledger.py) · [完整英文文档](README.md)
+[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v2.7.0/shapeledger.py) · [完整英文文档](README.md)
 
-本版新增 **Empty-array restrictions**，1.x 的旧入口仍可直接运行，完整旧用法保留在英文说明后半部分。
+本版新增 **Array element type contracts**，1.x 的旧入口仍可直接运行，完整旧用法保留在英文说明后半部分。
 
 Download only `shapeledger.py` into an empty directory. Python 3.11+, no dependencies, repository, examples or network are needed.
 
@@ -21,3 +21,4 @@ Expected **exit 1**: the synthetic optional field includes an explicit null, but
 - Explicit-null budgets
 - Parent-opportunity minimums
 - Empty-array restrictions
+- Array element type contracts

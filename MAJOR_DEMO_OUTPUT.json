@@ -162,6 +162,33 @@
         "path": "$/k:items"
       },
       "status": "fail"
+    },
+    {
+      "evidence": {
+        "element_types": {
+          "number": 1,
+          "string": 1
+        },
+        "empty_arrays": 2,
+        "missing": 0,
+        "nulls": 0,
+        "observations": 3,
+        "parent_objects": 3,
+        "samples": 3,
+        "truncated": false,
+        "types": {
+          "array": 3
+        }
+      },
+      "rule": {
+        "id": "demo-element-types",
+        "kind": "element-types",
+        "path": "$/k:items",
+        "types": [
+          "string"
+        ]
+      },
+      "status": "fail"
     }
   ],
   "sampling": {
@@ -178,5 +205,5 @@
     ]
   },
   "status": "fail",
-  "version": "2.6.0"
+  "version": "2.7.0"
 }
