@@ -1,3 +1,3 @@
-# v2.5.0
+# v2.6.0
 
-Adds **Parent-opportunity minimums** with an executable single-file workflow, incremental regression coverage and a synthetic demonstration. All previous capabilities remain available. This directory is a private candidate, not publication evidence.
+Adds **Empty-array restrictions** with an executable single-file workflow, incremental regression coverage and a synthetic demonstration. All previous capabilities remain available. This directory is a private candidate, not publication evidence.

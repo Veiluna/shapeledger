@@ -1,8 +1,8 @@
-# ShapeLedger 2.5.0
+# ShapeLedger 2.6.0
 
-[Download single-file release](https://github.com/Veiluna/shapeledger/releases/download/v2.5.0/shapeledger.py) · [中文说明](README.zh-CN.md)
+[Download single-file release](https://github.com/Veiluna/shapeledger/releases/download/v2.6.0/shapeledger.py) · [中文说明](README.zh-CN.md)
 
-**Parent-opportunity minimums.**
+**Empty-array restrictions.**
 
 Download only `shapeledger.py` into an empty directory. Python 3.11+, no dependencies, repository, examples or network are needed.
 
@@ -53,12 +53,13 @@ Contracts use `shapeledger.contract/1`, distinct named rules, exact typed JSON p
 - Missing-field budgets
 - Explicit-null budgets
 - Parent-opportunity minimums
+- Empty-array restrictions
 
 ## Retained 1.x comparison and review guide
 
 The following reference documents established entry points that still run in this candidate. Historical release descriptions below refer to the retained 1.x workflow.
 
-[Download single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v2.5.0/shapeledger.py) · [中文说明](README.zh-CN.md)
+[Download single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v2.6.0/shapeledger.py) · [中文说明](README.zh-CN.md)
 
 **Value-free CI handoff summary**. Download only `shapeledger.py` into an empty directory and run the self-contained synthetic demo (Python 3.11+, no dependencies or network):
 

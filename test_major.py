@@ -30,5 +30,8 @@ class MajorTests(unittest.TestCase):
     def test_min_parents(self):
         self.assertEqual(self.check({'id': 'min-parents', 'kind': 'min-parents', 'path': '$/k:optional', 'limit': 4})['status'],'fail')
 
+    def test_no_empty_arrays(self):
+        self.assertEqual(self.check({'id': 'no-empty-arrays', 'kind': 'no-empty-arrays', 'path': '$/k:items'})['status'],'fail')
+
     def test_unknown_parent_stays_unknown(self):
         self.assertEqual(self.check(dict(id='x',kind='max-missing',path='$',limit=0))['status'],'unknown')
