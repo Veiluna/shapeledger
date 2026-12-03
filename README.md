@@ -1,8 +1,8 @@
-# ShapeLedger 2.1.0
+# ShapeLedger 2.2.0
 
-[Download single-file release](https://github.com/Veiluna/shapeledger/releases/download/v2.1.0/shapeledger.py) · [中文说明](README.zh-CN.md)
+[Download single-file release](https://github.com/Veiluna/shapeledger/releases/download/v2.2.0/shapeledger.py) · [中文说明](README.zh-CN.md)
 
-**Required observed paths.**
+**Minimum observation evidence.**
 
 Download only `shapeledger.py` into an empty directory. Python 3.11+, no dependencies, repository, examples or network are needed.
 
@@ -49,12 +49,13 @@ Contracts use `shapeledger.contract/1`, distinct named rules, exact typed JSON p
 
 - Versioned structure contracts
 - Required observed paths
+- Minimum observation evidence
 
 ## Retained 1.x comparison and review guide
 
 The following reference documents established entry points that still run in this candidate. Historical release descriptions below refer to the retained 1.x workflow.
 
-[Download single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v2.1.0/shapeledger.py) · [中文说明](README.zh-CN.md)
+[Download single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v2.2.0/shapeledger.py) · [中文说明](README.zh-CN.md)
 
 **Value-free CI handoff summary**. Download only `shapeledger.py` into an empty directory and run the self-contained synthetic demo (Python 3.11+, no dependencies or network):
 

@@ -17,3 +17,6 @@ class MajorTests(unittest.TestCase):
 
     def test_required(self):
         self.assertEqual(self.check({'id': 'required', 'kind': 'required', 'path': '$/k:absent'})['status'],'fail')
+
+    def test_min_observations(self):
+        self.assertEqual(self.check({'id': 'min-observations', 'kind': 'min-observations', 'path': '$/k:optional', 'limit': 3})['status'],'fail')

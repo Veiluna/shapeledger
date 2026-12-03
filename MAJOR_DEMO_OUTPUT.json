@@ -46,6 +46,29 @@
         "path": "$/k:optional"
       },
       "status": "pass"
+    },
+    {
+      "evidence": {
+        "element_types": null,
+        "empty_arrays": null,
+        "missing": 1,
+        "nulls": 1,
+        "observations": 2,
+        "parent_objects": 3,
+        "samples": 3,
+        "truncated": false,
+        "types": {
+          "null": 1,
+          "string": 1
+        }
+      },
+      "rule": {
+        "id": "demo-min-observations",
+        "kind": "min-observations",
+        "limit": 4,
+        "path": "$/k:optional"
+      },
+      "status": "fail"
     }
   ],
   "sampling": {
@@ -62,5 +85,5 @@
     ]
   },
   "status": "fail",
-  "version": "2.1.0"
+  "version": "2.2.0"
 }
