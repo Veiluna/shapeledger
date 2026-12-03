@@ -1,18 +1,9 @@
 {
   "items": [
     {
-      "path": "$/k:items/i:*",
-      "types": [
-        "number",
-        "string"
-      ]
-    },
-    {
-      "path": "$/k:optional",
-      "types": [
-        "null",
-        "string"
-      ]
+      "array_observations": 3,
+      "empty_arrays": 2,
+      "path": "$/k:items"
     }
   ],
   "sampling": {
@@ -29,6 +20,6 @@
     ]
   },
   "tool": "shapeledger",
-  "version": "1.16.0",
-  "view": "multitype"
+  "version": "1.17.0",
+  "view": "empty-arrays"
 }

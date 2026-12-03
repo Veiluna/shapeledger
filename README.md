@@ -1,11 +1,11 @@
-# shapeledger 1.16.0
+# shapeledger 1.17.0
 
-[Download single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v1.16.0/shapeledger.py) · [中文说明](README.zh-CN.md)
+[Download single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v1.17.0/shapeledger.py) · [中文说明](README.zh-CN.md)
 
-**Multiple-type paths**. Download only `shapeledger.py` into an empty directory and run the self-contained synthetic demo (Python 3.11+, no dependencies or network):
+**Empty-array observations**. Download only `shapeledger.py` into an empty directory and run the self-contained synthetic demo (Python 3.11+, no dependencies or network):
 
 ```sh
-python shapeledger.py inspect --demo --view multitype
+python shapeledger.py inspect --demo --view empty-arrays
 ```
 
 The same real validation and inspection pipeline produces JSON from **3 samples and 8 observed paths**. The demo `optional` field has 2 observations / 3 parent objects, with explicit null separate from its one missing observation. `only_null` supplies a positive null-only case; `items` includes empty arrays and mixed element types. [Actual command output](DEMO_OUTPUT.json).
@@ -14,7 +14,7 @@ The same real validation and inspection pipeline produces JSON from **3 samples 
 
 ```sh
 python shapeledger.py profile examples/before.json --label api --save api-baseline.json
-python shapeledger.py inspect api-baseline.json --expect-label api --view multitype
+python shapeledger.py inspect api-baseline.json --expect-label api --view empty-arrays
 python shapeledger.py compare api-baseline.json examples/after.json --baseline --expect-label api --fail-on type_removed
 ```
 
@@ -27,8 +27,11 @@ python shapeledger.py compare api-baseline.json examples/after.json --baseline -
 - `missing` — Missing-field ranking
 - `nulls` — Explicit-null ranking
 - `multitype` — Multiple-type paths
+- `empty-arrays` — Empty-array observations
 
 Only observed paths are listed. Missing fields use observed parent-object opportunities; roots and array elements have no object-field denominator. Explicit null is present and distinct from missing. Unknown metadata and inapplicable denominators stay `null`. Empty lists mean no qualifying observed evidence, not proof of absence in production.
+
+Empty-array counts use observed arrays as denominator; an array with zero observed elements has unknown element types.
 
 ## Complete comparison and baseline guide
 
