@@ -189,6 +189,28 @@
         ]
       },
       "status": "fail"
+    },
+    {
+      "evidence": {
+        "element_types": null,
+        "empty_arrays": null,
+        "missing": 1,
+        "nulls": 1,
+        "observations": 2,
+        "parent_objects": 3,
+        "samples": 3,
+        "truncated": false,
+        "types": {
+          "null": 1,
+          "string": 1
+        }
+      },
+      "rule": {
+        "id": "demo-forbidden",
+        "kind": "forbidden",
+        "path": "$/k:optional"
+      },
+      "status": "fail"
     }
   ],
   "sampling": {
@@ -205,5 +227,5 @@
     ]
   },
   "status": "fail",
-  "version": "2.7.0"
+  "version": "2.8.0"
 }

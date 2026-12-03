@@ -36,6 +36,9 @@ class MajorTests(unittest.TestCase):
     def test_element_types(self):
         self.assertEqual(self.check({'id': 'element-types', 'kind': 'element-types', 'path': '$/k:items', 'types': ['string']})['status'],'fail')
 
+    def test_forbidden(self):
+        self.assertEqual(self.check({'id': 'forbidden', 'kind': 'forbidden', 'path': '$/k:optional'})['status'],'fail')
+
     def test_unknown_parent_stays_unknown(self):
         self.assertEqual(self.check(dict(id='x',kind='max-missing',path='$',limit=0))['status'],'unknown')
 
