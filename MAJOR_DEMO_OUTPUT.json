@@ -24,6 +24,28 @@
         ]
       },
       "status": "fail"
+    },
+    {
+      "evidence": {
+        "element_types": null,
+        "empty_arrays": null,
+        "missing": 1,
+        "nulls": 1,
+        "observations": 2,
+        "parent_objects": 3,
+        "samples": 3,
+        "truncated": false,
+        "types": {
+          "null": 1,
+          "string": 1
+        }
+      },
+      "rule": {
+        "id": "demo-required",
+        "kind": "required",
+        "path": "$/k:optional"
+      },
+      "status": "pass"
     }
   ],
   "sampling": {
@@ -40,5 +62,5 @@
     ]
   },
   "status": "fail",
-  "version": "2.0.0"
+  "version": "2.1.0"
 }

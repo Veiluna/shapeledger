@@ -14,3 +14,6 @@ class MajorTests(unittest.TestCase):
         self.assertEqual(self.check(dict(id='a',kind='allowed-types',path='$/k:optional',types=['string']))['status'],'fail')
         self.assertEqual(self.check(dict(id='a',kind='allowed-types',path='$/k:unobserved',types=['string']))['status'],'unknown')
         self.assertNotIn('synthetic',str(s.contract_check(s.inspection_demo(),s.contract_demo())['checks']))
+
+    def test_required(self):
+        self.assertEqual(self.check({'id': 'required', 'kind': 'required', 'path': '$/k:absent'})['status'],'fail')

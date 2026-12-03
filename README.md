@@ -1,8 +1,8 @@
-# ShapeLedger 2.0.0
+# ShapeLedger 2.1.0
 
-[Download single-file release](https://github.com/Veiluna/shapeledger/releases/download/v2.0.0/shapeledger.py) · [中文说明](README.zh-CN.md)
+[Download single-file release](https://github.com/Veiluna/shapeledger/releases/download/v2.1.0/shapeledger.py) · [中文说明](README.zh-CN.md)
 
-**Versioned structure contracts.**
+**Required observed paths.**
 
 Download only `shapeledger.py` into an empty directory. Python 3.11+, no dependencies, repository, examples or network are needed.
 
@@ -43,17 +43,18 @@ The built-in `check --demo` intentionally returns **exit 1**: `optional` has one
 
 ## Behavior and evidence boundaries
 
-Contracts use `shapeledger.contract/1`, distinct named rules, exact typed JSON paths and only the fields declared for each supported rule kind. Each check reports pass/fail/unknown and value-free aggregate counters. An unobserved path is unknown for type rules. Explicit null remains present and separate from missing. `check` exits 0 for all pass, 1 for fail or unknown, and 2 for invalid input; `--save` writes a new reusable check product and refuses overwrite.
+Contracts use `shapeledger.contract/1`, distinct named rules, exact typed JSON paths and only the fields declared for each supported rule kind. Each check reports pass/fail/unknown and value-free aggregate counters. An unobserved path is unknown for type rules. Explicit null remains present and separate from missing. `check` exits 0 for all pass, 1 for fail or unknown, and 2 for invalid input; `--save` writes a new reusable check product and refuses overwrite. Required-path rules can decide observed absence only with nonempty, explicitly untruncated evidence.
 
 ## Cumulative capabilities
 
 - Versioned structure contracts
+- Required observed paths
 
 ## Retained 1.x comparison and review guide
 
 The following reference documents established entry points that still run in this candidate. Historical release descriptions below refer to the retained 1.x workflow.
 
-[Download single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v2.0.0/shapeledger.py) · [中文说明](README.zh-CN.md)
+[Download single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v2.1.0/shapeledger.py) · [中文说明](README.zh-CN.md)
 
 **Value-free CI handoff summary**. Download only `shapeledger.py` into an empty directory and run the self-contained synthetic demo (Python 3.11+, no dependencies or network):
 

@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '2.0.0'
+VERSION = '2.1.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -667,7 +667,7 @@ def coverage_passed(complete, fields, threshold):
     return Fraction(complete, fields) >= Fraction(threshold)
 
 
-CONTRACT_KINDS = {'allowed-types': ['types']}
+CONTRACT_KINDS = {'allowed-types': ['types'], 'required': []}
 JSON_TYPES = {'null', 'boolean', 'number', 'string', 'object', 'array'}
 
 
@@ -714,6 +714,8 @@ def rule_status(rule, evidence):
     result = None
     if rule['kind'] == 'allowed-types' and present:
         result = set(evidence['types']) <= set(rule['types'])
+    if rule['kind'] == 'required':
+        result = True if present else False if evidence['samples'] > 0 and evidence['truncated'] is False else None
     return 'unknown' if result is None else 'pass' if result else 'fail'
 
 
@@ -732,7 +734,7 @@ def contract_check(payload, contract):
 
 
 def contract_demo():
-    return dict(schema='shapeledger.contract/1', rules=[{'id': 'demo-allowed-types', 'kind': 'allowed-types', 'path': '$/k:optional', 'types': ['string']}])
+    return dict(schema='shapeledger.contract/1', rules=[{'id': 'demo-allowed-types', 'kind': 'allowed-types', 'path': '$/k:optional', 'types': ['string']}, {'id': 'demo-required', 'kind': 'required', 'path': '$/k:optional'}])
 
 
 def read_product(path):

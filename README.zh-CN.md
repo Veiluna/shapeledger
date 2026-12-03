@@ -1,8 +1,8 @@
-# ShapeLedger 2.0.0
+# ShapeLedger 2.1.0
 
-[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v2.0.0/shapeledger.py) · [完整英文文档](README.md)
+[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v2.1.0/shapeledger.py) · [完整英文文档](README.md)
 
-本版新增 **Versioned structure contracts**，1.x 的旧入口仍可直接运行，完整旧用法保留在英文说明后半部分。
+本版新增 **Required observed paths**，1.x 的旧入口仍可直接运行，完整旧用法保留在英文说明后半部分。
 
 Download only `shapeledger.py` into an empty directory. Python 3.11+, no dependencies, repository, examples or network are needed.
 
@@ -15,3 +15,4 @@ Expected **exit 1**: the synthetic optional field includes an explicit null, but
 规则路径采用 exact typed path，例如 `$/k:id`。check 退出码：全通过为 0，失败或证据未知为 1，输入/输出错误为 2。`--save` 只写新文件，拒绝覆盖；名称与标签可能敏感，报告不包含 payload 值。缺失、显式 null、未观测和分母不适用保持区分。
 
 - Versioned structure contracts
+- Required observed paths
