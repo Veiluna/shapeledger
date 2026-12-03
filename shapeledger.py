@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.27.0'
+VERSION = '1.28.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -429,6 +429,7 @@ INSPECT_VIEWS = [
     "optional",
     "sparsity",
     "depths",
+    "exact",
 ]
 
 
@@ -601,6 +602,8 @@ def inspect_baseline(payload, view="paths", path=None, min_observations=3):
             dict(depth=d, paths=sum((r["depth"] == d for r in rows)))
             for d in sorted({r["depth"] for r in rows})
         ]
+    if view == "exact":
+        items = [r for r in rows if r["path"] == path]
     return dict(
         tool="shapeledger",
         version=VERSION,
@@ -668,6 +671,7 @@ def parser():
     inspection.add_argument('--demo', action='store_true')
     inspection.add_argument('--expect-label')
     inspection.add_argument('--view', choices=INSPECT_VIEWS, default='paths')
+    inspection.add_argument('--path', help='exact typed path for the exact view')
     inspection.add_argument('--min-observations', type=positive_int, default=3)
     return cli
 
@@ -684,6 +688,8 @@ def main(argv=None):
                 if not args.input or not args.expect_label:
                     raise ValueError('inspect requires input and expected label, or --demo')
                 payload = load_baseline(args.input, args.expect_label)
+            if args.view == 'exact' and not args.path:
+                raise ValueError('exact view requires --path')
             report = inspect_baseline(payload, args.view, getattr(args, 'path', None), getattr(args, 'min_observations', 3))
             write_output(json.dumps(report, sort_keys=True, indent=2, allow_nan=False) + '\n')
             return 0
