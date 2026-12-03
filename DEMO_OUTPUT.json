@@ -1,12 +1,8 @@
 {
   "items": [
     {
-      "array_observations": 3,
-      "element_types": [
-        "number",
-        "string"
-      ],
-      "path": "$/k:items"
+      "observations": 1,
+      "path": "$/k:only_null"
     }
   ],
   "sampling": {
@@ -23,6 +19,6 @@
     ]
   },
   "tool": "shapeledger",
-  "version": "1.22.0",
-  "view": "elements"
+  "version": "1.23.0",
+  "view": "null-only"
 }
