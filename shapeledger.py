@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '2.4.0'
+VERSION = '2.5.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -667,7 +667,7 @@ def coverage_passed(complete, fields, threshold):
     return Fraction(complete, fields) >= Fraction(threshold)
 
 
-CONTRACT_KINDS = {'allowed-types': ['types'], 'required': [], 'min-observations': ['limit'], 'max-missing': ['limit'], 'max-nulls': ['limit']}
+CONTRACT_KINDS = {'allowed-types': ['types'], 'required': [], 'min-observations': ['limit'], 'max-missing': ['limit'], 'max-nulls': ['limit'], 'min-parents': ['limit']}
 JSON_TYPES = {'null', 'boolean', 'number', 'string', 'object', 'array'}
 
 
@@ -722,6 +722,8 @@ def rule_status(rule, evidence):
         result = evidence['missing'] <= rule['limit']
     if rule['kind'] == 'max-nulls' and present:
         result = evidence['nulls'] <= rule['limit']
+    if rule['kind'] == 'min-parents' and evidence['parent_objects'] is not None:
+        result = evidence['parent_objects'] >= rule['limit']
     return 'unknown' if result is None else 'pass' if result else 'fail'
 
 
@@ -740,7 +742,7 @@ def contract_check(payload, contract):
 
 
 def contract_demo():
-    return dict(schema='shapeledger.contract/1', rules=[{'id': 'demo-allowed-types', 'kind': 'allowed-types', 'path': '$/k:optional', 'types': ['string']}, {'id': 'demo-required', 'kind': 'required', 'path': '$/k:optional'}, {'id': 'demo-min-observations', 'kind': 'min-observations', 'path': '$/k:optional', 'limit': 4}, {'id': 'demo-max-missing', 'kind': 'max-missing', 'path': '$/k:optional', 'limit': 0}, {'id': 'demo-max-nulls', 'kind': 'max-nulls', 'path': '$/k:optional', 'limit': 0}])
+    return dict(schema='shapeledger.contract/1', rules=[{'id': 'demo-allowed-types', 'kind': 'allowed-types', 'path': '$/k:optional', 'types': ['string']}, {'id': 'demo-required', 'kind': 'required', 'path': '$/k:optional'}, {'id': 'demo-min-observations', 'kind': 'min-observations', 'path': '$/k:optional', 'limit': 4}, {'id': 'demo-max-missing', 'kind': 'max-missing', 'path': '$/k:optional', 'limit': 0}, {'id': 'demo-max-nulls', 'kind': 'max-nulls', 'path': '$/k:optional', 'limit': 0}, {'id': 'demo-min-parents', 'kind': 'min-parents', 'path': '$/k:optional', 'limit': 4}])
 
 
 def read_product(path):
