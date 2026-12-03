@@ -1,8 +1,14 @@
 {
   "items": [
     {
-      "observations": 1,
-      "path": "$/k:only_null"
+      "observations": 3,
+      "parent_objects": 3,
+      "path": "$/k:id"
+    },
+    {
+      "observations": 3,
+      "parent_objects": 3,
+      "path": "$/k:items"
     }
   ],
   "sampling": {
@@ -19,6 +25,6 @@
     ]
   },
   "tool": "shapeledger",
-  "version": "1.23.0",
-  "view": "null-only"
+  "version": "1.24.0",
+  "view": "complete"
 }
