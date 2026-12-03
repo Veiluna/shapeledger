@@ -1,11 +1,11 @@
-# shapeledger 1.29.0
+# shapeledger 1.30.0
 
-[Download single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v1.29.0/shapeledger.py) · [中文说明](README.zh-CN.md)
+[Download single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v1.30.0/shapeledger.py) · [中文说明](README.zh-CN.md)
 
-**Coverage overview and CI gate**. Download only `shapeledger.py` into an empty directory and run the self-contained synthetic demo (Python 3.11+, no dependencies or network):
+**Value-free CI handoff summary**. Download only `shapeledger.py` into an empty directory and run the self-contained synthetic demo (Python 3.11+, no dependencies or network):
 
 ```sh
-python shapeledger.py inspect --demo --view coverage
+python shapeledger.py inspect --demo --view handoff
 ```
 
 The same real validation and inspection pipeline produces JSON from **3 samples and 8 observed paths**. The demo `optional` field has 2 observations / 3 parent objects, with explicit null separate from its one missing observation. `only_null` supplies a positive null-only case; `items` includes empty arrays and mixed element types. [Actual command output](DEMO_OUTPUT.json).
@@ -14,7 +14,7 @@ The same real validation and inspection pipeline produces JSON from **3 samples 
 
 ```sh
 python shapeledger.py profile examples/before.json --label api --save api-baseline.json
-python shapeledger.py inspect api-baseline.json --expect-label api --view coverage
+python shapeledger.py inspect api-baseline.json --expect-label api --view handoff
 python shapeledger.py compare api-baseline.json examples/after.json --baseline --expect-label api --fail-on type_removed
 ```
 
@@ -40,6 +40,7 @@ python shapeledger.py compare api-baseline.json examples/after.json --baseline -
 - `depths` — Paths grouped by depth
 - `exact` — Exact path inspection
 - `coverage` — Coverage overview and CI gate
+- `handoff` — Value-free CI handoff summary
 
 Only observed paths are listed. Missing fields use observed parent-object opportunities; roots and array elements have no object-field denominator. Explicit null is present and distinct from missing. Unknown metadata and inapplicable denominators stay `null`. Empty lists mean no qualifying observed evidence, not proof of absence in production.
 
@@ -54,6 +55,8 @@ Depth counts typed path tokens below `$`, including array element tokens.
 Exact lookup requires `--path` and matches the complete typed path literally; an unobserved path returns an empty list.
 
 `inspect --demo --view coverage --min-complete-fraction 0.8` gates complete observed fields / observed fields with parent-object denominators. Exit 1 means below threshold or unknown; exit 0 means the sample coverage gate passed. Ratios compare exactly. Other views reject the coverage gate. This does not certify production coverage.
+
+The handoff view bundles sample/path counts, observed type names and original truncation metadata for CI or agent review without payload values.
 
 ## Complete comparison and baseline guide
 

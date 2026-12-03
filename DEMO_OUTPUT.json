@@ -4,6 +4,14 @@
       "complete_fields": 2,
       "complete_fraction": 0.3333333333333333,
       "field_paths": 6,
+      "known_type_names": [
+        "array",
+        "boolean",
+        "null",
+        "number",
+        "object",
+        "string"
+      ],
       "max_samples": null,
       "observed_paths": 8,
       "optional_fields": 4,
@@ -25,6 +33,6 @@
     ]
   },
   "tool": "shapeledger",
-  "version": "1.29.0",
-  "view": "coverage"
+  "version": "1.30.0",
+  "view": "handoff"
 }

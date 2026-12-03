@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '1.29.0'
+VERSION = '1.30.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -431,6 +431,7 @@ INSPECT_VIEWS = [
     "depths",
     "exact",
     "coverage",
+    "handoff",
 ]
 
 
@@ -620,6 +621,8 @@ def inspect_baseline(payload, view="paths", path=None, min_observations=3):
                 max_samples=profile.get("max_samples"),
             )
         ]
+        if view == "handoff":
+            items[0]["known_type_names"] = sorted({t for r in rows for t in r["types"]})
     return dict(
         tool="shapeledger",
         version=VERSION,
