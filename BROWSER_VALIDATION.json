@@ -1,6 +1,6 @@
 {
-  "version": "v3.24.0",
-  "sourceSha256": "c168a22fe45c7c5b4d948eeec5e0a2bde355be568d74ecd720630a4a78e5a661",
+  "version": "v3.25.0",
+  "sourceSha256": "1f40560c237e445363134d11521cb1907d4f45c80237180984975e96b0113b01",
   "browser": "159.0.8154.6",
   "engine": "桌面无头 Chromium",
   "language": "zh-CN",
@@ -8,8 +8,8 @@
   "artifacts": [
     {
       "name": "WORKBENCH_EXTERNAL.html",
-      "sha256": "32c7983513fb89c9a1d91665379a22b8c6abecd024bc837bfd6f2764a3245fdc",
-      "fixtureSha256": "74f81803e9d33615d6897bbafa505d3efa8724047600e33130b677035afb6f43",
+      "sha256": "e61605f3f2485024dff5f7865d3db781f34fe7171d652c630b5b2da9f2174708",
+      "fixtureSha256": "17a9277a1526e45da2687ed655b9ae93f8f5f9cf185a3beaa46d3b495d4dd28b",
       "checks": [
         "默认简体中文、实际来源类别",
         "已保存基线来源",
@@ -24,7 +24,7 @@
     },
     {
       "name": "WORKBENCH_DEMO.html",
-      "sha256": "db7e0e9933e32d6ca9026002ec4c0070fc5ed8d50b367f61ea0ee4ef041f5527",
+      "sha256": "23a7297c278a885802b508b6a3a502e929154024f35ab92120dc455214a87f8c",
       "checks": [
         "默认简体中文、实际来源类别"
       ],
@@ -34,9 +34,9 @@
   ],
   "newOperation": {
     "product": "shapeledger",
-    "level": 24,
-    "operation": "无样本值的字段 JSON 下载",
-    "sha256": "74f81803e9d33615d6897bbafa505d3efa8724047600e33130b677035afb6f43",
+    "level": 25,
+    "operation": "可编辑的类型契约草案",
+    "sha256": "17a9277a1526e45da2687ed655b9ae93f8f5f9cf185a3beaa46d3b495d4dd28b",
     "browser": "159.0.8154.6",
     "pageErrors": []
   }

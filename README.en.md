@@ -1,8 +1,8 @@
-# ShapeLedger 3.24.0
+# ShapeLedger 3.25.0
 
-[Download ShapeLedger v3.24.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.24.0/shapeledger.py) · Python 3.11+
+[Download ShapeLedger v3.25.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.25.0/shapeledger.py) · Python 3.11+
 
-**Value-free field JSON download.** Generate a local interactive HTML workbench from your own JSON/JSONL samples. Standard library only; no server, dependencies or network required.
+**Editable contract draft.** Generate a local interactive HTML workbench from your own JSON/JSONL samples. Standard library only; no server, dependencies or network required.
 
 ```sh
 python shapeledger.py workbench --demo --save WORKBENCH_DEMO.html
@@ -26,7 +26,7 @@ Each destination must be new. Input parsing and output encoding finish before pu
 
 ## This release
 
-Value-free field JSON download. See [browser acceptance and validation](VALIDATION.md).
+Editable contract draft. See [browser acceptance and validation](VALIDATION.md).
 
 ## Cumulative workbench operations
 
@@ -45,6 +45,7 @@ Value-free field JSON download. See [browser acceptance and validation](VALIDATI
 - Inclusive evidence minimum
 - Field handoff selection
 - Value-free field JSON download
+- Editable contract draft
 
 ## Historical v3.9.0 CLI reference
 
