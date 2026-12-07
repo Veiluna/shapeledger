@@ -1,6 +1,6 @@
 {
-  "version": "v3.27.0",
-  "sourceSha256": "e4ec64e27d794e3b2913688938d32ac7271626d28c2be0401f77bd9daa16249d",
+  "version": "v3.28.0",
+  "sourceSha256": "e352280297f5f908ee7fd5457ad8645cb569610bcbd5f0284ba821b6911e2c30",
   "browser": "159.0.8154.6",
   "engine": "桌面无头 Chromium",
   "language": "zh-CN",
@@ -8,8 +8,8 @@
   "artifacts": [
     {
       "name": "WORKBENCH_EXTERNAL.html",
-      "sha256": "3c02faa6b43f67c66d094fbd04bee15fa4ac7927c4477937fd4bf61e9094c2a6",
-      "fixtureSha256": "f77b711a413e9518fc22708039462a0a98b0b8a30909fce13a60edca616c24de",
+      "sha256": "1d6f2b3a4e204a845793191dcdd07fd24580c385adf45176a35f7f74bba4d194",
+      "fixtureSha256": "7781b5a9985dc12dea5616cbf2eed023fa0425c923a13f078bd31ae1841bba31",
       "checks": [
         "默认简体中文、实际来源类别",
         "已保存基线来源",
@@ -18,14 +18,15 @@
         "错误阈值与有效输入恢复",
         "其他筛选后的未知分母",
         "机器 JSON 的字段与路径",
-        "顶层分组与下拉选项一致"
+        "顶层分组与下拉选项一致",
+        "来源详情中文键名"
       ],
       "errors": [],
       "requests": []
     },
     {
       "name": "WORKBENCH_DEMO.html",
-      "sha256": "e46bf950f98bb1cdd43acaee5a24d00fb23312bc5d83b22b6342982a06ac3fe2",
+      "sha256": "258f763e2cdb0bb76ab3bd6aeadcc5d499d7527cf731e977975c7cf16e0a9b97",
       "checks": [
         "默认简体中文、实际来源类别"
       ],
@@ -35,9 +36,9 @@
   ],
   "newOperation": {
     "product": "shapeledger",
-    "level": 27,
-    "operation": "顶层字段分组",
-    "sha256": "f77b711a413e9518fc22708039462a0a98b0b8a30909fce13a60edca616c24de",
+    "level": 28,
+    "operation": "来源与采样证据",
+    "sha256": "7781b5a9985dc12dea5616cbf2eed023fa0425c923a13f078bd31ae1841bba31",
     "browser": "159.0.8154.6",
     "pageErrors": []
   }

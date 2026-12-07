@@ -1,8 +1,8 @@
-# ShapeLedger 3.27.0
+# ShapeLedger 3.28.0
 
-[Download ShapeLedger v3.27.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.27.0/shapeledger.py) · Python 3.11+
+[Download ShapeLedger v3.28.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.28.0/shapeledger.py) · Python 3.11+
 
-**Top-level field groups.** Generate a local interactive HTML workbench from your own JSON/JSONL samples. Standard library only; no server, dependencies or network required.
+**Source and sampling evidence.** Generate a local interactive HTML workbench from your own JSON/JSONL samples. Standard library only; no server, dependencies or network required.
 
 ```sh
 python shapeledger.py workbench --demo --save WORKBENCH_DEMO.html
@@ -26,7 +26,7 @@ Each destination must be new. Input parsing and output encoding finish before pu
 
 ## This release
 
-Top-level field groups. See [browser acceptance and validation](VALIDATION.md).
+Source and sampling evidence. See [browser acceptance and validation](VALIDATION.md).
 
 ## Cumulative workbench operations
 
@@ -48,6 +48,7 @@ Top-level field groups. See [browser acceptance and validation](VALIDATION.md).
 - Editable contract draft
 - Two-field evidence comparison
 - Top-level field groups
+- Source and sampling evidence
 
 ## Historical v3.9.0 CLI reference
 

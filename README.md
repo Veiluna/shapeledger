@@ -1,8 +1,8 @@
-# ShapeLedger v3.27.0
+# ShapeLedger v3.28.0
 
-[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.27.0/shapeledger.py) · Python 3.11+
+[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.28.0/shapeledger.py) · Python 3.11+
 
-**顶层字段分组。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
+**来源与采样证据。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
 
 ```sh
 python shapeledger.py workbench --demo --save fields.html
@@ -26,7 +26,7 @@ python shapeledger.py workbench examples/workbench.json --label api --save exter
 
 ## 本版新增操作
 
-顶层字段分组。在默认中文页面中操作，并核对结果区随操作更新。
+来源与采样证据。在默认中文页面中操作，并核对结果区随操作更新。
 
 ## 累积交互能力
 
@@ -48,6 +48,7 @@ python shapeledger.py workbench examples/workbench.json --label api --save exter
 - 可编辑的类型契约草案
 - 两个字段的证据对照
 - 顶层字段分组
+- 来源与采样证据
 
 ## 证据边界
 
