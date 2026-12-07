@@ -1,8 +1,8 @@
-# ShapeLedger 3.19.0
+# ShapeLedger 3.20.0
 
-[Download ShapeLedger v3.19.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.19.0/shapeledger.py) · Python 3.11+
+[Download ShapeLedger v3.20.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.20.0/shapeledger.py) · Python 3.11+
 
-**Structure breadcrumbs.** Generate a local interactive HTML workbench from your own JSON/JSONL samples. Standard library only; no server, dependencies or network required.
+**Leaf-field view.** Generate a local interactive HTML workbench from your own JSON/JSONL samples. Standard library only; no server, dependencies or network required.
 
 ```sh
 python shapeledger.py workbench --demo --save WORKBENCH_DEMO.html
@@ -26,7 +26,7 @@ Each destination must be new. Input parsing and output encoding finish before pu
 
 ## This release
 
-Structure breadcrumbs. See [browser acceptance and validation](VALIDATION.md).
+Leaf-field view. See [browser acceptance and validation](VALIDATION.md).
 
 ## Cumulative workbench operations
 
@@ -40,6 +40,7 @@ Structure breadcrumbs. See [browser acceptance and validation](VALIDATION.md).
 - Exact typed-path depth
 - Exact ancestor subtrees
 - Structure breadcrumbs
+- Leaf-field view
 
 ## Historical v3.9.0 CLI reference
 
