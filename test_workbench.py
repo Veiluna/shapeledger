@@ -9,7 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parent
 TARGET = Path(__import__('os').environ.get('UX_TARGET', ROOT))
 PRODUCT = 'hunkparcel' if 'hunkparcel' in str(TARGET) else 'shapeledger'
-LEVEL = int(__import__('os').environ.get('UX_LEVEL', '21'))
+LEVEL = int(__import__('os').environ.get('UX_LEVEL', '22'))
 spec = importlib.util.spec_from_file_location(PRODUCT, TARGET / (PRODUCT + '.py'))
 tool = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tool)
@@ -115,6 +115,7 @@ class WorkbenchAcceptance(unittest.TestCase):
 
     def test_filter_recovery_and_print_boundaries(self):
         html = tool.WORKBENCH_TEMPLATE
+        self.assertIn("feedback.textContent === validationMessage", html)
         self.assertIn("filter !== decidableMissing", html)
 
 

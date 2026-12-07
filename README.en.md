@@ -1,8 +1,8 @@
-# ShapeLedger 3.21.0
+# ShapeLedger 3.22.0
 
-[Download ShapeLedger v3.21.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.21.0/shapeledger.py) · Python 3.11+
+[Download ShapeLedger v3.22.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.22.0/shapeledger.py) · Python 3.11+
 
-**Observation ordering.** Generate a local interactive HTML workbench from your own JSON/JSONL samples. Standard library only; no server, dependencies or network required.
+**Inclusive evidence minimum.** Generate a local interactive HTML workbench from your own JSON/JSONL samples. Standard library only; no server, dependencies or network required.
 
 ```sh
 python shapeledger.py workbench --demo --save WORKBENCH_DEMO.html
@@ -26,7 +26,7 @@ Each destination must be new. Input parsing and output encoding finish before pu
 
 ## This release
 
-Observation ordering. See [browser acceptance and validation](VALIDATION.md).
+Inclusive evidence minimum. See [browser acceptance and validation](VALIDATION.md).
 
 ## Cumulative workbench operations
 
@@ -42,6 +42,7 @@ Observation ordering. See [browser acceptance and validation](VALIDATION.md).
 - Structure breadcrumbs
 - Leaf-field view
 - Observation ordering
+- Inclusive evidence minimum
 
 ## Historical v3.9.0 CLI reference
 
