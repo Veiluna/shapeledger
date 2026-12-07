@@ -22,7 +22,7 @@
       "id": "new-evidence",
       "kind": "allowed-types",
       "path": "$/k:arrived",
-      "transition": "stable"
+      "transition": "became_decidable"
     },
     {
       "after": "fail",
@@ -52,5 +52,5 @@
   "new_failures": 1,
   "schema": "shapeledger.check-diff/1",
   "scope": "Supplied aggregate evidence; rule changes are not measurement regressions.",
-  "version": "3.2.0"
+  "version": "3.3.0"
 }

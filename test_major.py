@@ -80,3 +80,6 @@ class MajorTests(unittest.TestCase):
 
     def test_became_unknown(self):
         self.assertIn('became_unknown',{r['transition'] for r in s.check_diff_demo()['items']})
+
+    def test_became_decidable(self):
+        self.assertIn('became_decidable',{r['transition'] for r in s.check_diff_demo()['items']})

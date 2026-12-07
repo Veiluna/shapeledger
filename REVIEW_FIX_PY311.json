@@ -1,5 +1,5 @@
 {
-  "version": "3.2.0",
+  "version": "3.3.0",
   "interpreter": "Python 3.11.17",
   "type_set_reordering_new_failure": true,
   "contradictory_reports_rejected": true,
@@ -35,7 +35,7 @@
         "before-check.json"
       ],
       "exit": 0,
-      "stdout": "{\n  \"checks\": [\n    {\n      \"evidence\": {\n        \"element_types\": null,\n        \"empty_arrays\": null,\n        \"missing\": 0,\n        \"nulls\": 0,\n        \"observations\": 2,\n        \"parent_objects\": 2,\n        \"samples\": 2,\n        \"truncated\": false,\n        \"types\": {\n          \"string\": 2\n        }\n      },\n      \"rule\": {\n        \"id\": \"stable\",\n        \"kind\": \"allowed-types\",\n        \"path\": \"$/k:value\",\n        \"types\": [\n          \"string\",\n          \"number\"\n        ]\n      },\n      \"status\": \"pass\"\n    }\n  ],\n  \"sampling\": {\n    \"max_samples\": null,\n    \"samples\": 2,\n    \"truncated\": false\n  },\n  \"schema\": \"shapeledger.check/1\",\n  \"source\": {\n    \"label\": \"api\",\n    \"schema\": \"shapeledger.profile/2\",\n    \"shards\": [\n      \"e4101d1b3ab14f898d1d9d3417f41710\"\n    ]\n  },\n  \"status\": \"pass\",\n  \"version\": \"3.2.0\"\n}\n",
+      "stdout": "{\n  \"checks\": [\n    {\n      \"evidence\": {\n        \"element_types\": null,\n        \"empty_arrays\": null,\n        \"missing\": 0,\n        \"nulls\": 0,\n        \"observations\": 2,\n        \"parent_objects\": 2,\n        \"samples\": 2,\n        \"truncated\": false,\n        \"types\": {\n          \"string\": 2\n        }\n      },\n      \"rule\": {\n        \"id\": \"stable\",\n        \"kind\": \"allowed-types\",\n        \"path\": \"$/k:value\",\n        \"types\": [\n          \"string\",\n          \"number\"\n        ]\n      },\n      \"status\": \"pass\"\n    }\n  ],\n  \"sampling\": {\n    \"max_samples\": null,\n    \"samples\": 2,\n    \"truncated\": false\n  },\n  \"schema\": \"shapeledger.check/1\",\n  \"source\": {\n    \"label\": \"api\",\n    \"schema\": \"shapeledger.profile/2\",\n    \"shards\": [\n      \"7673bd1f1ce34e14939bf9188a9d4b66\"\n    ]\n  },\n  \"status\": \"pass\",\n  \"version\": \"3.3.0\"\n}\n",
       "stderr": ""
     },
     {
@@ -69,7 +69,7 @@
         "after-check.json"
       ],
       "exit": 1,
-      "stdout": "{\n  \"checks\": [\n    {\n      \"evidence\": {\n        \"element_types\": null,\n        \"empty_arrays\": null,\n        \"missing\": 0,\n        \"nulls\": 2,\n        \"observations\": 2,\n        \"parent_objects\": 2,\n        \"samples\": 2,\n        \"truncated\": false,\n        \"types\": {\n          \"null\": 2\n        }\n      },\n      \"rule\": {\n        \"id\": \"stable\",\n        \"kind\": \"allowed-types\",\n        \"path\": \"$/k:value\",\n        \"types\": [\n          \"number\",\n          \"string\"\n        ]\n      },\n      \"status\": \"fail\"\n    }\n  ],\n  \"sampling\": {\n    \"max_samples\": null,\n    \"samples\": 2,\n    \"truncated\": false\n  },\n  \"schema\": \"shapeledger.check/1\",\n  \"source\": {\n    \"label\": \"api\",\n    \"schema\": \"shapeledger.profile/2\",\n    \"shards\": [\n      \"1bb4138d6def46f1928d56df014c8211\"\n    ]\n  },\n  \"status\": \"fail\",\n  \"version\": \"3.2.0\"\n}\n",
+      "stdout": "{\n  \"checks\": [\n    {\n      \"evidence\": {\n        \"element_types\": null,\n        \"empty_arrays\": null,\n        \"missing\": 0,\n        \"nulls\": 2,\n        \"observations\": 2,\n        \"parent_objects\": 2,\n        \"samples\": 2,\n        \"truncated\": false,\n        \"types\": {\n          \"null\": 2\n        }\n      },\n      \"rule\": {\n        \"id\": \"stable\",\n        \"kind\": \"allowed-types\",\n        \"path\": \"$/k:value\",\n        \"types\": [\n          \"number\",\n          \"string\"\n        ]\n      },\n      \"status\": \"fail\"\n    }\n  ],\n  \"sampling\": {\n    \"max_samples\": null,\n    \"samples\": 2,\n    \"truncated\": false\n  },\n  \"schema\": \"shapeledger.check/1\",\n  \"source\": {\n    \"label\": \"api\",\n    \"schema\": \"shapeledger.profile/2\",\n    \"shards\": [\n      \"39aac81d49d840fabb2966c6a91419bf\"\n    ]\n  },\n  \"status\": \"fail\",\n  \"version\": \"3.3.0\"\n}\n",
       "stderr": ""
     },
     {
@@ -82,7 +82,7 @@
         "after-check.json"
       ],
       "exit": 0,
-      "stdout": "{\n  \"items\": [\n    {\n      \"after\": \"fail\",\n      \"before\": \"pass\",\n      \"id\": \"stable\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:value\",\n      \"transition\": \"new_failure\"\n    }\n  ],\n  \"new_failures\": 1,\n  \"schema\": \"shapeledger.check-diff/1\",\n  \"scope\": \"Supplied aggregate evidence; rule changes are not measurement regressions.\",\n  \"version\": \"3.2.0\"\n}\n",
+      "stdout": "{\n  \"items\": [\n    {\n      \"after\": \"fail\",\n      \"before\": \"pass\",\n      \"id\": \"stable\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:value\",\n      \"transition\": \"new_failure\"\n    }\n  ],\n  \"new_failures\": 1,\n  \"schema\": \"shapeledger.check-diff/1\",\n  \"scope\": \"Supplied aggregate evidence; rule changes are not measurement regressions.\",\n  \"version\": \"3.3.0\"\n}\n",
       "stderr": ""
     },
     {

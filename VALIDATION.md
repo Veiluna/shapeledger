@@ -1,4 +1,4 @@
-# shapeledger v3.2.0 candidate validation
+# shapeledger v3.3.0 candidate validation
 
 The new regression failed against the previous candidate before implementation. The complete cumulative tests passed after implementation.
 
@@ -12,4 +12,4 @@ The complete cumulative suite ran on Python 3.11.17 and 3.14.7. Fatal-error Ruff
 - [ROUND2_PY311.json](ROUND2_PY311.json)
 - [ROUND2_PY314.json](ROUND2_PY314.json)
 
-SHA256 `shapeledger.py`: `76528efd60e87ed5c8168a7f064cfe7347e16e974e30a5f4510218fadc01f3f6`. Private candidate only; independent review and publication have not been implied by these checks.
+SHA256 `shapeledger.py`: `bd481d23221778bfab877879b4cd35b167694739cc330970098c2ae5350a4230`. Private candidate only; independent review and publication have not been implied by these checks.
