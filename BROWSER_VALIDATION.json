@@ -1,6 +1,6 @@
 {
-  "version": "v3.15.0",
-  "sourceSha256": "9bf898c1abb679d111fae1869e78f24431f9a9273fe170ba2d9a0b9a412a1ed4",
+  "version": "v3.16.0",
+  "sourceSha256": "a58e25e0d81052d6ab1d1cbca717146c227c9a76cb5bfe0e84e95e3a110bafba",
   "browser": "159.0.8154.6",
   "engine": "桌面无头 Chromium",
   "language": "zh-CN",
@@ -8,20 +8,21 @@
   "artifacts": [
     {
       "name": "WORKBENCH_EXTERNAL.html",
-      "sha256": "e7c7fd449fb04cf29f2e24151665f1e1fa8a33c4190cc3e5b7e8effb8e487b58",
-      "fixtureSha256": "65d2bcce551a2522a06d9555b48db0817b2c0fd709b56272e56cbdb7ca05f050",
+      "sha256": "743f97cabc31f50d10cc0622304a2eb5066ffceed790f0579eb4c63e9f228e39",
+      "fixtureSha256": "a735dbde1742bb46cd15623b289d2c4e870e0ef617b3e940cd30e34d3390bef5",
       "checks": [
         "默认简体中文、实际来源类别",
         "已保存基线来源",
         "外部固定样例选择与真实标识",
-        "零匹配与清除恢复"
+        "零匹配与清除恢复",
+        "其他筛选后的未知分母"
       ],
       "errors": [],
       "requests": []
     },
     {
       "name": "WORKBENCH_DEMO.html",
-      "sha256": "94741d43f548c92725c833eb5b714791d0525c45480d7024f3a5de994767cd4e",
+      "sha256": "2d1a9e48381fb8395d6a67d1ae782065a8f68900fa2951a2b38b4c25adb15806",
       "checks": [
         "默认简体中文、实际来源类别"
       ],
@@ -31,9 +32,9 @@
   ],
   "newOperation": {
     "product": "shapeledger",
-    "level": 15,
-    "operation": "显式 null 计数排序",
-    "sha256": "65d2bcce551a2522a06d9555b48db0817b2c0fd709b56272e56cbdb7ca05f050",
+    "level": 16,
+    "operation": "可判定的缺失字段",
+    "sha256": "a735dbde1742bb46cd15623b289d2c4e870e0ef617b3e940cd30e34d3390bef5",
     "browser": "159.0.8154.6",
     "pageErrors": []
   }

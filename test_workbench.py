@@ -9,7 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parent
 TARGET = Path(__import__('os').environ.get('UX_TARGET', ROOT))
 PRODUCT = 'hunkparcel' if 'hunkparcel' in str(TARGET) else 'shapeledger'
-LEVEL = int(__import__('os').environ.get('UX_LEVEL', '15'))
+LEVEL = int(__import__('os').environ.get('UX_LEVEL', '16'))
 spec = importlib.util.spec_from_file_location(PRODUCT, TARGET / (PRODUCT + '.py'))
 tool = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tool)
@@ -111,6 +111,11 @@ class WorkbenchAcceptance(unittest.TestCase):
         self.assertIn("用户提供的补丁" if PRODUCT == "hunkparcel" else "用户提供的样本", html)
         self.assertIn("内置合成示例", html)
         self.assertIn("已保存的基线", html)
+
+
+    def test_filter_recovery_and_print_boundaries(self):
+        html = tool.WORKBENCH_TEMPLATE
+        self.assertIn("filter !== decidableMissing", html)
 
 
 if __name__ == '__main__':
