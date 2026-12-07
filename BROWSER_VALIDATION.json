@@ -1,6 +1,6 @@
 {
-  "version": "v3.12.0",
-  "sourceSha256": "638a84e7e3f96f5a1eb07c4464c8cab13bc5af56bf7373e18c3957a680589cf4",
+  "version": "v3.13.0",
+  "sourceSha256": "0b350223f374e63b52b9324b00717c1d70ac8ecfa368690cf2956e859e22d194",
   "browser": "159.0.8154.6",
   "engine": "桌面无头 Chromium",
   "language": "zh-CN",
@@ -8,8 +8,8 @@
   "artifacts": [
     {
       "name": "WORKBENCH_EXTERNAL.html",
-      "sha256": "801ce0a4845b653c45d723d88f917d6ff00606edf74def2a0c816f728c3b5ff6",
-      "fixtureSha256": "8606d623584c9be89132dfdbd53f6f5335bed72baed791bd4588a06e3b1a738d",
+      "sha256": "2eb7b3d2d15e2a8e82d7b4aec0c0ab1365c51816551b2515e921600cf271d241",
+      "fixtureSha256": "5ba815c97221247cd7af78832686657e41f758628141a74e2ae71dceb41f788c",
       "checks": [
         "默认简体中文、实际来源类别",
         "已保存基线来源",
@@ -21,7 +21,7 @@
     },
     {
       "name": "WORKBENCH_DEMO.html",
-      "sha256": "d6662a8b15d27149b668d84e8b910cbd801890f43a459bffa14bb4c7a666f1fc",
+      "sha256": "5709ff148059ce64959544533476578ebfd89c67454fa0b06c1802bc2854f313",
       "checks": [
         "默认简体中文、实际来源类别"
       ],
@@ -31,9 +31,9 @@
   ],
   "newOperation": {
     "product": "shapeledger",
-    "level": 12,
-    "operation": "已观察类型明细",
-    "sha256": "8606d623584c9be89132dfdbd53f6f5335bed72baed791bd4588a06e3b1a738d",
+    "level": 13,
+    "operation": "已观察类型筛选",
+    "sha256": "5ba815c97221247cd7af78832686657e41f758628141a74e2ae71dceb41f788c",
     "browser": "159.0.8154.6",
     "pageErrors": []
   }
