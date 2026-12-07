@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '3.5.0'
+VERSION = '3.6.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -764,7 +764,7 @@ def contract_template(payload):
         raise ValueError('no observed paths for template')
     return dict(schema='shapeledger.contract/1', rules=rules)
 
-CHECK_DIFF_FEATURES = [0, 1, 2, 3, 4, 5]
+CHECK_DIFF_FEATURES = [0, 1, 2, 3, 4, 5, 6]
 
 
 def validate_check(report):
@@ -898,6 +898,7 @@ def compare_checks(before, after):
         items.append(item)
     report = dict(schema='shapeledger.check-diff/1', version=VERSION, scope='Supplied aggregate evidence; rule changes are not measurement regressions.', items=items, new_failures=sum(item['transition'] == 'new_failure' for item in items))
     report['by_path'] = {name: dict(rules=sum(item['path'] == name for item in items), new_failures=sum(item['path'] == name and item['transition'] == 'new_failure' for item in items)) for name in sorted({item['path'] for item in items})}
+    report['by_kind'] = {name: dict(rules=sum(item['kind'] == name for item in items), new_failures=sum(item['kind'] == name and item['transition'] == 'new_failure' for item in items)) for name in sorted({item['kind'] for item in items})}
 
     return report
 

@@ -1,8 +1,8 @@
-# ShapeLedger 3.5.0
+# ShapeLedger 3.6.0
 
-[Download single-file release](https://github.com/Veiluna/shapeledger/releases/download/v3.5.0/shapeledger.py) · [中文说明](README.zh-CN.md)
+[Download single-file release](https://github.com/Veiluna/shapeledger/releases/download/v3.6.0/shapeledger.py) · [中文说明](README.zh-CN.md)
 
-**Path-level regression groups.**
+**Rule-kind regression groups.**
 
 Download only `shapeledger.py` into an empty directory. Python 3.11+, no dependencies, repository, examples or network are needed.
 
@@ -75,6 +75,7 @@ Contracts use `shapeledger.contract/1`, distinct named rules, exact typed JSON p
 - Unknown-to-decidable transitions
 - Evidence counter deltas
 - Path-level regression groups
+- Rule-kind regression groups
 
 ## Retained 1.x comparison and review guide
 

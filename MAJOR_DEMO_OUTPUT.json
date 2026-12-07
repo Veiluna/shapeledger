@@ -1,4 +1,18 @@
 {
+  "by_kind": {
+    "allowed-types": {
+      "new_failures": 1,
+      "rules": 3
+    },
+    "max-nulls": {
+      "new_failures": 0,
+      "rules": 1
+    },
+    "required": {
+      "new_failures": 0,
+      "rules": 2
+    }
+  },
   "by_path": {
     "$/k:arrived": {
       "new_failures": 0,
@@ -98,5 +112,5 @@
   "new_failures": 1,
   "schema": "shapeledger.check-diff/1",
   "scope": "Supplied aggregate evidence; rule changes are not measurement regressions.",
-  "version": "3.5.0"
+  "version": "3.6.0"
 }
