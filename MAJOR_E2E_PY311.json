@@ -1,5 +1,5 @@
 {
-  "version": "2.9.0",
+  "version": "3.0.0",
   "interpreter": "Python 3.11.17",
   "single_file_demo": true,
   "commands": [
@@ -8,11 +8,11 @@
         "G:\\Projects\\githubProjects\\.portfolio-qa\\pythons\\cpython-3.11.17-windows-x86_64-none\\python.exe",
         "-B",
         "shapeledger.py",
-        "contract-template",
+        "check-diff",
         "--demo"
       ],
       "exit": 0,
-      "stdout": "{\n  \"rules\": [\n    {\n      \"id\": \"observed-1\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$\",\n      \"types\": [\n        \"object\"\n      ]\n    },\n    {\n      \"id\": \"observed-2\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:id\",\n      \"types\": [\n        \"number\"\n      ]\n    },\n    {\n      \"id\": \"observed-3\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:items\",\n      \"types\": [\n        \"array\"\n      ]\n    },\n    {\n      \"id\": \"observed-4\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:items/i:*\",\n      \"types\": [\n        \"number\",\n        \"string\"\n      ]\n    },\n    {\n      \"id\": \"observed-5\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:meta\",\n      \"types\": [\n        \"object\"\n      ]\n    },\n    {\n      \"id\": \"observed-6\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:meta/k:active\",\n      \"types\": [\n        \"boolean\"\n      ]\n    },\n    {\n      \"id\": \"observed-7\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:only_null\",\n      \"types\": [\n        \"null\"\n      ]\n    },\n    {\n      \"id\": \"observed-8\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:optional\",\n      \"types\": [\n        \"null\",\n        \"string\"\n      ]\n    }\n  ],\n  \"schema\": \"shapeledger.contract/1\"\n}\n",
+      "stdout": "{\n  \"items\": [\n    {\n      \"after\": \"unknown\",\n      \"before\": \"pass\",\n      \"id\": \"lost-evidence\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:gone\",\n      \"transition\": \"stable\"\n    },\n    {\n      \"after\": \"pass\",\n      \"before\": \"unknown\",\n      \"id\": \"new-evidence\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:arrived\",\n      \"transition\": \"stable\"\n    },\n    {\n      \"after\": \"fail\",\n      \"before\": \"pass\",\n      \"id\": \"new-failure\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:optional\",\n      \"transition\": \"new_failure\"\n    },\n    {\n      \"after\": \"pass\",\n      \"before\": \"fail\",\n      \"id\": \"recovered\",\n      \"kind\": \"max-nulls\",\n      \"path\": \"$/k:fixed\",\n      \"transition\": \"recovered\"\n    }\n  ],\n  \"new_failures\": 1,\n  \"schema\": \"shapeledger.check-diff/1\",\n  \"scope\": \"Supplied aggregate evidence; rule changes are not measurement regressions.\",\n  \"version\": \"3.0.0\"\n}\n",
       "stderr": ""
     },
     {
@@ -46,7 +46,7 @@
         "before-check.json"
       ],
       "exit": 0,
-      "stdout": "{\n  \"checks\": [\n    {\n      \"evidence\": {\n        \"element_types\": null,\n        \"empty_arrays\": null,\n        \"missing\": 0,\n        \"nulls\": 0,\n        \"observations\": 1,\n        \"parent_objects\": 1,\n        \"samples\": 1,\n        \"truncated\": false,\n        \"types\": {\n          \"string\": 1\n        }\n      },\n      \"rule\": {\n        \"id\": \"optional-type\",\n        \"kind\": \"allowed-types\",\n        \"path\": \"$/k:optional\",\n        \"types\": [\n          \"string\"\n        ]\n      },\n      \"status\": \"pass\"\n    }\n  ],\n  \"sampling\": {\n    \"max_samples\": null,\n    \"samples\": 1,\n    \"truncated\": false\n  },\n  \"schema\": \"shapeledger.check/1\",\n  \"source\": {\n    \"label\": \"api\",\n    \"schema\": \"shapeledger.profile/2\",\n    \"shards\": [\n      \"5815cd159832491a8b9a0d84f789bd5e\"\n    ]\n  },\n  \"status\": \"pass\",\n  \"version\": \"2.9.0\"\n}\n",
+      "stdout": "{\n  \"checks\": [\n    {\n      \"evidence\": {\n        \"element_types\": null,\n        \"empty_arrays\": null,\n        \"missing\": 0,\n        \"nulls\": 0,\n        \"observations\": 1,\n        \"parent_objects\": 1,\n        \"samples\": 1,\n        \"truncated\": false,\n        \"types\": {\n          \"string\": 1\n        }\n      },\n      \"rule\": {\n        \"id\": \"optional-type\",\n        \"kind\": \"allowed-types\",\n        \"path\": \"$/k:optional\",\n        \"types\": [\n          \"string\"\n        ]\n      },\n      \"status\": \"pass\"\n    }\n  ],\n  \"sampling\": {\n    \"max_samples\": null,\n    \"samples\": 1,\n    \"truncated\": false\n  },\n  \"schema\": \"shapeledger.check/1\",\n  \"source\": {\n    \"label\": \"api\",\n    \"schema\": \"shapeledger.profile/2\",\n    \"shards\": [\n      \"6685e0b32dbd48c3b05d731479479aae\"\n    ]\n  },\n  \"status\": \"pass\",\n  \"version\": \"3.0.0\"\n}\n",
       "stderr": ""
     },
     {
@@ -80,7 +80,7 @@
         "after-check.json"
       ],
       "exit": 1,
-      "stdout": "{\n  \"checks\": [\n    {\n      \"evidence\": {\n        \"element_types\": null,\n        \"empty_arrays\": null,\n        \"missing\": 0,\n        \"nulls\": 1,\n        \"observations\": 1,\n        \"parent_objects\": 1,\n        \"samples\": 1,\n        \"truncated\": false,\n        \"types\": {\n          \"null\": 1\n        }\n      },\n      \"rule\": {\n        \"id\": \"optional-type\",\n        \"kind\": \"allowed-types\",\n        \"path\": \"$/k:optional\",\n        \"types\": [\n          \"string\"\n        ]\n      },\n      \"status\": \"fail\"\n    }\n  ],\n  \"sampling\": {\n    \"max_samples\": null,\n    \"samples\": 1,\n    \"truncated\": false\n  },\n  \"schema\": \"shapeledger.check/1\",\n  \"source\": {\n    \"label\": \"api\",\n    \"schema\": \"shapeledger.profile/2\",\n    \"shards\": [\n      \"0be895245c954b87861df892606c9043\"\n    ]\n  },\n  \"status\": \"fail\",\n  \"version\": \"2.9.0\"\n}\n",
+      "stdout": "{\n  \"checks\": [\n    {\n      \"evidence\": {\n        \"element_types\": null,\n        \"empty_arrays\": null,\n        \"missing\": 0,\n        \"nulls\": 1,\n        \"observations\": 1,\n        \"parent_objects\": 1,\n        \"samples\": 1,\n        \"truncated\": false,\n        \"types\": {\n          \"null\": 1\n        }\n      },\n      \"rule\": {\n        \"id\": \"optional-type\",\n        \"kind\": \"allowed-types\",\n        \"path\": \"$/k:optional\",\n        \"types\": [\n          \"string\"\n        ]\n      },\n      \"status\": \"fail\"\n    }\n  ],\n  \"sampling\": {\n    \"max_samples\": null,\n    \"samples\": 1,\n    \"truncated\": false\n  },\n  \"schema\": \"shapeledger.check/1\",\n  \"source\": {\n    \"label\": \"api\",\n    \"schema\": \"shapeledger.profile/2\",\n    \"shards\": [\n      \"36e81913b5ac49a7b4445cc2c88af8c6\"\n    ]\n  },\n  \"status\": \"fail\",\n  \"version\": \"3.0.0\"\n}\n",
       "stderr": ""
     },
     {
@@ -128,6 +128,97 @@
         "api",
         "--contract",
         "bad-contract.json"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "shapeledger: input/report error\n"
+    },
+    {
+      "command": [
+        "G:\\Projects\\githubProjects\\.portfolio-qa\\pythons\\cpython-3.11.17-windows-x86_64-none\\python.exe",
+        "-B",
+        "shapeledger.py",
+        "check-diff",
+        "before-check.json",
+        "after-check.json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"items\": [\n    {\n      \"after\": \"fail\",\n      \"before\": \"pass\",\n      \"id\": \"optional-type\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:optional\",\n      \"transition\": \"new_failure\"\n    }\n  ],\n  \"new_failures\": 1,\n  \"schema\": \"shapeledger.check-diff/1\",\n  \"scope\": \"Supplied aggregate evidence; rule changes are not measurement regressions.\",\n  \"version\": \"3.0.0\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "G:\\Projects\\githubProjects\\.portfolio-qa\\pythons\\cpython-3.11.17-windows-x86_64-none\\python.exe",
+        "-B",
+        "shapeledger.py",
+        "check-diff",
+        "before-check.json",
+        "changed-check.json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"items\": [\n    {\n      \"after\": \"pass\",\n      \"before\": \"pass\",\n      \"id\": \"optional-type\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:optional\",\n      \"transition\": \"rule_changed\"\n    }\n  ],\n  \"new_failures\": 0,\n  \"schema\": \"shapeledger.check-diff/1\",\n  \"scope\": \"Supplied aggregate evidence; rule changes are not measurement regressions.\",\n  \"version\": \"3.0.0\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "G:\\Projects\\githubProjects\\.portfolio-qa\\pythons\\cpython-3.11.17-windows-x86_64-none\\python.exe",
+        "-B",
+        "shapeledger.py",
+        "check-diff",
+        "before-check.json",
+        "malformed-check.json"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "shapeledger: input/report error\n"
+    },
+    {
+      "command": [
+        "G:\\Projects\\githubProjects\\.portfolio-qa\\pythons\\cpython-3.11.17-windows-x86_64-none\\python.exe",
+        "-B",
+        "shapeledger.py",
+        "check-diff",
+        "before-check.json",
+        "malformed-check.json"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "shapeledger: input/report error\n"
+    },
+    {
+      "command": [
+        "G:\\Projects\\githubProjects\\.portfolio-qa\\pythons\\cpython-3.11.17-windows-x86_64-none\\python.exe",
+        "-B",
+        "shapeledger.py",
+        "check-diff",
+        "before-check.json",
+        "malformed-check.json"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "shapeledger: input/report error\n"
+    },
+    {
+      "command": [
+        "G:\\Projects\\githubProjects\\.portfolio-qa\\pythons\\cpython-3.11.17-windows-x86_64-none\\python.exe",
+        "-B",
+        "shapeledger.py",
+        "check-diff",
+        "before-check.json",
+        "malformed-check.json"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "shapeledger: input/report error\n"
+    },
+    {
+      "command": [
+        "G:\\Projects\\githubProjects\\.portfolio-qa\\pythons\\cpython-3.11.17-windows-x86_64-none\\python.exe",
+        "-B",
+        "shapeledger.py",
+        "check-diff",
+        "before-check.json",
+        "malformed-check.json"
       ],
       "exit": 2,
       "stdout": "",

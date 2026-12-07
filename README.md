@@ -1,14 +1,16 @@
-# ShapeLedger 2.9.0
+# ShapeLedger 3.0.0
 
-[Download single-file release](https://github.com/Veiluna/shapeledger/releases/download/v2.9.0/shapeledger.py) · [中文说明](README.zh-CN.md)
+[Download single-file release](https://github.com/Veiluna/shapeledger/releases/download/v3.0.0/shapeledger.py) · [中文说明](README.zh-CN.md)
 
-**Editable contract templates.**
+**Saved contract-check regression analysis.**
 
 Download only `shapeledger.py` into an empty directory. Python 3.11+, no dependencies, repository, examples or network are needed.
 
 ```sh
-python shapeledger.py contract-template --demo
+python shapeledger.py check-diff --demo
 ```
+
+The demo has **1 newly failing rule** and **1 recovered rule** from two independently computed check products.
 
 [Actual self-contained command output](MAJOR_DEMO_OUTPUT.json).
 
@@ -45,9 +47,15 @@ python shapeledger.py contract-template baseline.json --expect-label api > contr
 
 Review and edit generated sample-derived allowed-type rules before adopting them as policy.
 
+Create a second baseline with the same `api` label, check the same edited contract into `check-after.json`, then run:
+
+```sh
+python shapeledger.py check-diff check-before.json check-after.json
+```
+
 ## Behavior and evidence boundaries
 
-Contracts use `shapeledger.contract/1`, distinct named rules, exact typed JSON paths and only the fields declared for each supported rule kind. Each check reports pass/fail/unknown and value-free aggregate counters. An unobserved path is unknown for type rules. Explicit null remains present and separate from missing. `check` exits 0 for all pass, 1 for fail or unknown, and 2 for invalid input; `--save` writes a new reusable check product and refuses overwrite. Required-path rules can decide observed absence only with nonempty, explicitly untruncated evidence. Root/array paths have no object-field missing denominator. Empty arrays provide no element-type evidence. Forbidden paths can pass on observed absence only with nonempty, explicitly untruncated evidence.
+Contracts use `shapeledger.contract/1`, distinct named rules, exact typed JSON paths and only the fields declared for each supported rule kind. Each check reports pass/fail/unknown and value-free aggregate counters. An unobserved path is unknown for type rules. Explicit null remains present and separate from missing. `check` exits 0 for all pass, 1 for fail or unknown, and 2 for invalid input; `--save` writes a new reusable check product and refuses overwrite. Required-path rules can decide observed absence only with nonempty, explicitly untruncated evidence. Root/array paths have no object-field missing denominator. Empty arrays provide no element-type evidence. Forbidden paths can pass on observed absence only with nonempty, explicitly untruncated evidence. `check-diff` validates both saved products and their statuses/counters, and requires the same dataset label. Stable rule IDs with changed definitions become rule_changed rather than measurement regressions. New failures are any comparable non-fail → fail transition; fail → pass is recovered. Missing evidence remains unknown. Prior to the new-failure gate, check-diff exits 0 for valid analysis even when failures are listed. Allowed type lists are sets: changing only their order preserves the rule identity and cannot suppress a new failure. Saved evidence also validates exact boolean/integer types, sampling caps and truncation constraints, root/field denominator categories, sample opportunities and array element multiplicity. If the check contains both an array and its direct element path, the child type counts must match the element counts recorded by the parent. An empty array can leave the child unobserved.
 
 ## Cumulative capabilities
 
@@ -61,12 +69,13 @@ Contracts use `shapeledger.contract/1`, distinct named rules, exact typed JSON p
 - Array element type contracts
 - Forbidden observed paths
 - Editable contract templates
+- Saved contract-check regression analysis
 
 ## Retained 1.x comparison and review guide
 
 The following reference documents established entry points that still run in this candidate. Historical release descriptions below refer to the retained 1.x workflow.
 
-[Download single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v2.9.0/shapeledger.py) · [中文说明](README.zh-CN.md)
+[Download single-file CLI](https://github.com/Veiluna/shapeledger/releases/download/v1.30.0/shapeledger.py) · [中文说明](README.zh-CN.md)
 
 **Value-free CI handoff summary**. Download only `shapeledger.py` into an empty directory and run the self-contained synthetic demo (Python 3.11+, no dependencies or network):
 

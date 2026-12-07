@@ -4,6 +4,7 @@
     "check",
     "shapeledger.py",
     "test_major.py",
+    "test_review_fixes.py",
     "--select",
     "F",
     "--no-cache"

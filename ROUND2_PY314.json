@@ -1,0 +1,198 @@
+{
+  "version": "3.0.0",
+  "interpreter": "Python 3.14.7",
+  "sha256": "0d2e751dff889a2e96d46c74fe0594b0e73df491aa984560accefd760d90c46a",
+  "old_writers_read": [
+    "2.0.0",
+    "2.1.0",
+    "2.2.0",
+    "2.3.0",
+    "2.4.0",
+    "2.5.0",
+    "2.6.0",
+    "2.7.0",
+    "2.8.0",
+    "2.9.0"
+  ],
+  "observed_new_failures": 1,
+  "contradictory_exit": 2,
+  "legit_empty_accepted": true,
+  "commands": [
+    {
+      "args": [
+        "profile",
+        "input.jsonl",
+        "--label",
+        "array",
+        "--save",
+        "before-baseline.json"
+      ],
+      "exit": 0
+    },
+    {
+      "args": [
+        "check",
+        "before-baseline.json",
+        "--expect-label",
+        "array",
+        "--contract",
+        "policy.json",
+        "--save",
+        "before.json"
+      ],
+      "exit": 0
+    },
+    {
+      "args": [
+        "profile",
+        "input.jsonl",
+        "--label",
+        "array",
+        "--save",
+        "after-baseline.json"
+      ],
+      "exit": 0
+    },
+    {
+      "args": [
+        "check",
+        "after-baseline.json",
+        "--expect-label",
+        "array",
+        "--contract",
+        "policy.json",
+        "--save",
+        "after.json"
+      ],
+      "exit": 1
+    },
+    {
+      "args": [
+        "profile",
+        "input.jsonl",
+        "--label",
+        "array",
+        "--save",
+        "empty-baseline.json"
+      ],
+      "exit": 0
+    },
+    {
+      "args": [
+        "check",
+        "empty-baseline.json",
+        "--expect-label",
+        "array",
+        "--contract",
+        "policy.json",
+        "--save",
+        "empty.json"
+      ],
+      "exit": 1
+    },
+    {
+      "args": [
+        "check-diff",
+        "before.json",
+        "after.json"
+      ],
+      "exit": 0
+    },
+    {
+      "args": [
+        "check-diff",
+        "empty.json",
+        "empty.json"
+      ],
+      "exit": 0
+    },
+    {
+      "args": [
+        "check-diff",
+        "before.json",
+        "bad.json"
+      ],
+      "exit": 2
+    },
+    {
+      "args": [
+        "check-diff",
+        "G:\\Projects\\githubProjects\\.major-work\\tables\\empty-runtime\\shapeledger-2.0.0-314\\before-check.json",
+        "G:\\Projects\\githubProjects\\.major-work\\tables\\empty-runtime\\shapeledger-2.0.0-314\\after-check.json"
+      ],
+      "exit": 0
+    },
+    {
+      "args": [
+        "check-diff",
+        "G:\\Projects\\githubProjects\\.major-work\\tables\\empty-runtime\\shapeledger-2.1.0-314\\before-check.json",
+        "G:\\Projects\\githubProjects\\.major-work\\tables\\empty-runtime\\shapeledger-2.1.0-314\\after-check.json"
+      ],
+      "exit": 0
+    },
+    {
+      "args": [
+        "check-diff",
+        "G:\\Projects\\githubProjects\\.major-work\\tables\\empty-runtime\\shapeledger-2.2.0-314\\before-check.json",
+        "G:\\Projects\\githubProjects\\.major-work\\tables\\empty-runtime\\shapeledger-2.2.0-314\\after-check.json"
+      ],
+      "exit": 0
+    },
+    {
+      "args": [
+        "check-diff",
+        "G:\\Projects\\githubProjects\\.major-work\\tables\\empty-runtime\\shapeledger-2.3.0-314\\before-check.json",
+        "G:\\Projects\\githubProjects\\.major-work\\tables\\empty-runtime\\shapeledger-2.3.0-314\\after-check.json"
+      ],
+      "exit": 0
+    },
+    {
+      "args": [
+        "check-diff",
+        "G:\\Projects\\githubProjects\\.major-work\\tables\\empty-runtime\\shapeledger-2.4.0-314\\before-check.json",
+        "G:\\Projects\\githubProjects\\.major-work\\tables\\empty-runtime\\shapeledger-2.4.0-314\\after-check.json"
+      ],
+      "exit": 0
+    },
+    {
+      "args": [
+        "check-diff",
+        "G:\\Projects\\githubProjects\\.major-work\\tables\\empty-runtime\\shapeledger-2.5.0-314\\before-check.json",
+        "G:\\Projects\\githubProjects\\.major-work\\tables\\empty-runtime\\shapeledger-2.5.0-314\\after-check.json"
+      ],
+      "exit": 0
+    },
+    {
+      "args": [
+        "check-diff",
+        "G:\\Projects\\githubProjects\\.major-work\\tables\\empty-runtime\\shapeledger-2.6.0-314\\before-check.json",
+        "G:\\Projects\\githubProjects\\.major-work\\tables\\empty-runtime\\shapeledger-2.6.0-314\\after-check.json"
+      ],
+      "exit": 0
+    },
+    {
+      "args": [
+        "check-diff",
+        "G:\\Projects\\githubProjects\\.major-work\\tables\\empty-runtime\\shapeledger-2.7.0-314\\before-check.json",
+        "G:\\Projects\\githubProjects\\.major-work\\tables\\empty-runtime\\shapeledger-2.7.0-314\\after-check.json"
+      ],
+      "exit": 0
+    },
+    {
+      "args": [
+        "check-diff",
+        "G:\\Projects\\githubProjects\\.major-work\\tables\\empty-runtime\\shapeledger-2.8.0-314\\before-check.json",
+        "G:\\Projects\\githubProjects\\.major-work\\tables\\empty-runtime\\shapeledger-2.8.0-314\\after-check.json"
+      ],
+      "exit": 0
+    },
+    {
+      "args": [
+        "check-diff",
+        "G:\\Projects\\githubProjects\\.major-work\\tables\\empty-runtime\\shapeledger-2.9.0-314\\before-check.json",
+        "G:\\Projects\\githubProjects\\.major-work\\tables\\empty-runtime\\shapeledger-2.9.0-314\\after-check.json"
+      ],
+      "exit": 0
+    }
+  ]
+}

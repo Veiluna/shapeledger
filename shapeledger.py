@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '2.9.0'
+VERSION = '3.0.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -764,6 +764,150 @@ def contract_template(payload):
         raise ValueError('no observed paths for template')
     return dict(schema='shapeledger.contract/1', rules=rules)
 
+CHECK_DIFF_FEATURES = [0]
+
+
+def validate_check(report):
+    if not isinstance(report, dict) or set(report) != {'schema', 'version', 'source', 'sampling', 'status', 'checks'} or report['schema'] != 'shapeledger.check/1' or not isinstance(report['version'], str) or not isinstance(report['checks'], list) or not report['checks']:
+        raise ValueError('invalid check report')
+    source = report['source']
+    if not isinstance(source, dict) or set(source) != {'schema', 'label', 'shards'} or source['schema'] not in {'shapeledger.profile/1', 'shapeledger.profile/2'} or not isinstance(source['label'], str) or not source['label'] or not isinstance(source['shards'], list) or not source['shards'] or any(not isinstance(s, str) or len(s) != 32 or any(c not in '0123456789abcdef' for c in s) for s in source['shards']) or len(set(source['shards'])) != len(source['shards']):
+        raise ValueError('invalid check source')
+    sampling = report['sampling']
+    if not isinstance(sampling, dict) or set(sampling) != {'samples', 'truncated', 'max_samples'} or type(sampling['samples']) is not int or sampling['samples'] < 0 or sampling['truncated'] is not None and type(sampling['truncated']) is not bool or sampling['max_samples'] is not None and (type(sampling['max_samples']) is not int or sampling['max_samples'] <= 0):
+        raise ValueError('invalid check sampling')
+    samples, truncated, maximum = (sampling[key] for key in ('samples', 'truncated', 'max_samples'))
+    if source['schema'] == 'shapeledger.profile/1':
+        if truncated is not None or maximum is not None:
+            raise ValueError('legacy sampling must remain unknown')
+    elif type(truncated) is not bool:
+        raise ValueError('sampling truncation must be recorded')
+    if maximum is not None and (len(source['shards']) > 1 or samples > maximum or truncated is True and samples != maximum):
+        raise ValueError('inconsistent sample cap')
+    if truncated is True and (samples == 0 or maximum is None and len(source['shards']) < 2):
+        raise ValueError('inconsistent sampling truncation')
+    validate_contract(dict(schema='shapeledger.contract/1', rules=[item.get('rule') if isinstance(item, dict) else None for item in report['checks']]))
+    paths = {}
+    for check in report['checks']:
+        if set(check) != {'rule', 'evidence', 'status'} or check['status'] not in ('pass', 'fail', 'unknown'):
+            raise ValueError('invalid check result')
+        evidence = check['evidence']
+        names = {'observations', 'types', 'parent_objects', 'missing', 'nulls', 'empty_arrays', 'element_types', 'samples', 'truncated'}
+        if not isinstance(evidence, dict) or set(evidence) != names or type(evidence['samples']) is not int or evidence['samples'] != samples or type(evidence['truncated']) is not type(truncated) or evidence['truncated'] != truncated:
+            raise ValueError('invalid check evidence')
+        for key in ('observations', 'parent_objects', 'missing', 'nulls', 'empty_arrays', 'samples'):
+            if evidence[key] is not None and (type(evidence[key]) is not int or evidence[key] < 0):
+                raise ValueError('invalid evidence counter')
+        for key in ('types', 'element_types'):
+            values = evidence[key]
+            if values is not None and (not isinstance(values, dict) or not values or set(values) - JSON_TYPES or any(type(v) is not int or v <= 0 for v in values.values())):
+                raise ValueError('invalid evidence types')
+        observed = evidence['observations']
+        path = check['rule']['path']
+        if path in paths and paths[path] != evidence:
+            raise ValueError('conflicting evidence for one path')
+        paths[path] = evidence
+        if observed is None:
+            if any(evidence[key] is not None for key in ('types', 'parent_objects', 'missing', 'nulls', 'empty_arrays', 'element_types')):
+                raise ValueError('unknown observation has counters')
+            if path == '$' and samples > 0:
+                raise ValueError('root evidence must exist for observed samples')
+        else:
+            if samples == 0:
+                raise ValueError('observations without samples')
+            types = evidence['types']
+            if observed <= 0 or types is None or sum(types.values()) != observed or evidence['nulls'] != types.get('null', 0):
+                raise ValueError('inconsistent evidence types')
+            if evidence['parent_objects'] is not None:
+                if evidence['missing'] is None or evidence['parent_objects'] != observed + evidence['missing']:
+                    raise ValueError('inconsistent evidence denominator')
+            elif evidence['missing'] is not None:
+                raise ValueError('missing denominator')
+            field = path != '$' and path.rsplit('/', 1)[1].startswith('k:')
+            if field != (evidence['parent_objects'] is not None):
+                raise ValueError('path category has invalid denominator')
+            if path == '$' and observed != samples:
+                raise ValueError('root observations must equal samples')
+            if '/i:*' not in path and (observed > samples or field and evidence['parent_objects'] > samples):
+                raise ValueError('object evidence exceeds sample opportunities')
+            arrays = types.get('array', 0)
+            if bool(arrays) != (evidence['empty_arrays'] is not None) or arrays and evidence['empty_arrays'] > arrays:
+                raise ValueError('inconsistent empty arrays')
+            elements = evidence['element_types']
+            if arrays and bool(arrays - evidence['empty_arrays']) != bool(elements) or not arrays and elements is not None:
+                raise ValueError('inconsistent array elements')
+            if elements and sum(elements.values()) < arrays - evidence['empty_arrays']:
+                raise ValueError('insufficient array element evidence')
+        if check['status'] != rule_status(check['rule'], evidence):
+            raise ValueError('inconsistent check status')
+    for path, evidence in paths.items():
+        if path == '$':
+            continue
+        parent_path, token = path.rsplit('/', 1)
+        parent = paths.get(parent_path)
+        if parent is None:
+            continue
+        if token == 'i:*' and parent['element_types'] != evidence['types']:
+            raise ValueError('array child types disagree with parent')
+        if evidence['observations'] is None:
+            continue
+        if parent['observations'] is None:
+            raise ValueError('observed child has unknown parent')
+        if token != 'i:*' and parent['types'].get('object', 0) != evidence['parent_objects']:
+            raise ValueError('child opportunities disagree with parent')
+    expected = 'fail' if any(c['status'] == 'fail' for c in report['checks']) else 'unknown' if any(c['status'] == 'unknown' for c in report['checks']) else 'pass'
+    if report['status'] != expected:
+        raise ValueError('inconsistent overall status')
+    return report
+
+
+def normalized_contract_rule(rule):
+    result = dict(rule)
+    if 'types' in result:
+        result['types'] = sorted(result['types'])
+    return result
+
+
+def compare_checks(before, after):
+    validate_check(before)
+    validate_check(after)
+    if before['source']['label'] != after['source']['label']:
+        raise ValueError('check labels differ')
+    left = {item['rule']['id']: item for item in before['checks']}
+    right = {item['rule']['id']: item for item in after['checks']}
+    items = []
+    for identity in sorted(set(left) | set(right)):
+        a, b = left.get(identity), right.get(identity)
+        if a is None or b is None:
+            pass
+            continue
+        if normalized_contract_rule(a['rule']) != normalized_contract_rule(b['rule']):
+            items.append(dict(id=identity, path=b['rule']['path'], kind=b['rule']['kind'], transition='rule_changed', before=a['status'], after=b['status']))
+            continue
+        transition = 'stable'
+        if b['status'] == 'fail' and a['status'] != 'fail':
+            transition = 'new_failure'
+        elif a['status'] == 'fail' and b['status'] == 'pass':
+            transition = 'recovered'
+
+        item = dict(id=identity, path=b['rule']['path'], kind=b['rule']['kind'], transition=transition, before=a['status'], after=b['status'])
+
+        items.append(item)
+    report = dict(schema='shapeledger.check-diff/1', version=VERSION, scope='Supplied aggregate evidence; rule changes are not measurement regressions.', items=items, new_failures=sum(item['transition'] == 'new_failure' for item in items))
+
+
+    return report
+
+
+def check_diff_demo():
+    rules = [dict(id='new-failure', kind='allowed-types', path='$/k:optional', types=['string']), dict(id='recovered', kind='max-nulls', path='$/k:fixed', limit=0), dict(id='lost-evidence', kind='allowed-types', path='$/k:gone', types=['string']), dict(id='new-evidence', kind='allowed-types', path='$/k:arrived', types=['string'])]
+    before, after = inspection_demo(), inspection_demo()
+    before['profile'] = dict(profile_values([{'optional':'synthetic', 'fixed':None, 'gone':'synthetic'}]), truncated=False, max_samples=None)
+    after['profile'] = dict(profile_values([{'optional':None, 'fixed':1, 'arrived':'synthetic'}, {'optional':'synthetic', 'fixed':2}]), truncated=False, max_samples=None)
+    left = contract_check(before, dict(schema='shapeledger.contract/1', rules=rules + [dict(id='retired', kind='required', path='$/k:fixed')]))
+    right = contract_check(after, dict(schema='shapeledger.contract/1', rules=rules + [dict(id='introduced', kind='required', path='$/k:fixed')]))
+    return compare_checks(left, right)
+
 
 
 def parser():
@@ -813,6 +957,10 @@ def parser():
     contract_template_cli.add_argument('input', nargs='?')
     contract_template_cli.add_argument('--expect-label')
     contract_template_cli.add_argument('--demo', action='store_true')
+    regression = commands.add_parser('check-diff', help='compare two saved contract-check products')
+    regression.add_argument('before', nargs='?')
+    regression.add_argument('after', nargs='?')
+    regression.add_argument('--demo', action='store_true')
     return cli
 
 def main(argv=None):
@@ -843,6 +991,17 @@ def main(argv=None):
                     raise ValueError('baseline and expected label required')
                 payload = load_baseline(args.input, args.expect_label)
             write_output(json.dumps(contract_template(payload), sort_keys=True, indent=2) + '\n')
+            return 0
+        if args.command == 'check-diff':
+            if args.demo:
+                if args.before or args.after:
+                    raise ValueError('demo cannot combine with files')
+                report = check_diff_demo()
+            else:
+                if not args.before or not args.after:
+                    raise ValueError('two check products required')
+                report = compare_checks(read_product(args.before), read_product(args.after))
+            write_output(json.dumps(report, sort_keys=True, indent=2, allow_nan=False) + '\n')
             return 0
         if args.command == 'inspect':
             if args.demo:

@@ -1,3 +1,4 @@
+import copy
 import unittest
 import shapeledger as s
 
@@ -49,3 +50,27 @@ class MajorTests(unittest.TestCase):
     def test_template_is_editable_valid_contract(self):
         product=s.inspection_demo();contract=s.contract_template(product)
         self.assertEqual(s.contract_check(product,contract)['status'],'pass')
+
+    def test_real_check_regression_and_rule_change(self):
+        report=s.check_diff_demo()
+        self.assertEqual(report['new_failures'],1)
+        self.assertIn('recovered',{r['transition'] for r in report['items']})
+        payload=s.inspection_demo();contract=s.contract_demo()
+        a=s.contract_check(payload,contract);b=copy.deepcopy(a)
+        b['checks'][0]['rule']['types']=['null','string']
+        b['checks'][0]['status']='pass'
+        b['status']='fail'
+        report=s.compare_checks(a,b)
+        self.assertEqual(report['items'][0]['transition'],'rule_changed')
+
+    def test_check_import_rejects_inconsistent_status_and_counters(self):
+        report=s.contract_check(s.inspection_demo(),s.contract_demo())
+        report['checks'][0]['status']='pass'
+        with self.assertRaises(ValueError):s.validate_check(report)
+        report=s.contract_check(s.inspection_demo(),s.contract_demo())
+        report['checks'][0]['evidence']['observations']=-1
+        with self.assertRaises(ValueError):s.validate_check(report)
+
+    def test_check_label_mismatch_rejected(self):
+        a=s.contract_check(s.inspection_demo(),s.contract_demo());b=copy.deepcopy(a);b['source']['label']='other'
+        with self.assertRaises(ValueError):s.compare_checks(a,b)

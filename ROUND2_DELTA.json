@@ -1,0 +1,12 @@
+{
+  "project": "shapeledger",
+  "version": "3.0.0",
+  "artifact": "shapeledger.py",
+  "before_sha256": "52c25bb757d24460186a099162cfe814e2230aff83b01fd9c5c3368854993563",
+  "after_sha256": "0d2e751dff889a2e96d46c74fe0594b0e73df491aa984560accefd760d90c46a",
+  "regression": "test_round2.py",
+  "runtime_evidence": [
+    "ROUND2_PY311.json",
+    "ROUND2_PY314.json"
+  ]
+}

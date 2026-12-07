@@ -1,0 +1,36 @@
+{
+  "project": "shapeledger",
+  "version": "3.0.0",
+  "before_sha256": "2134fb322e3bf001020a43c991c354e5cf5c0cd3f786161b7c0db3c0c3641169",
+  "after_sha256": "52c25bb757d24460186a099162cfe814e2230aff83b01fd9c5c3368854993563",
+  "red": {
+    "command": [
+      "G:\\Projects\\githubProjects\\.portfolio-qa\\pythons\\cpython-3.11.17-windows-x86_64-none\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "test_review_fixes"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "FF.FFFFFFF\n======================================================================\nFAIL: test_array_element_multiplicity_cannot_be_less_than_nonempty_arrays (test_review_fixes.ReviewFixTests.test_array_element_multiplicity_cannot_be_less_than_nonempty_arrays)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"G:\\Projects\\githubProjects\\.shapeledger-stage\\v3.0.0\\test_review_fixes.py\", line 60, in test_array_element_multiplicity_cannot_be_less_than_nonempty_arrays\n    with self.assertRaises(ValueError):\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_equivalent_type_sets_preserve_new_failure_and_gate (test_review_fixes.ReviewFixTests.test_equivalent_type_sets_preserve_new_failure_and_gate)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"G:\\Projects\\githubProjects\\.shapeledger-stage\\v3.0.0\\test_review_fixes.py\", line 17, in test_equivalent_type_sets_preserve_new_failure_and_gate\n    self.assertEqual(diff['new_failures'], 1)\nAssertionError: 0 != 1\n\n======================================================================\nFAIL: test_sampling_and_evidence_contradictions_are_rejected (test_review_fixes.ReviewFixTests.test_sampling_and_evidence_contradictions_are_rejected) (kind='cap')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"G:\\Projects\\githubProjects\\.shapeledger-stage\\v3.0.0\\test_review_fixes.py\", line 48, in test_sampling_and_evidence_contradictions_are_rejected\n    with self.subTest(kind=kind), self.assertRaises(ValueError):\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_sampling_and_evidence_contradictions_are_rejected (test_review_fixes.ReviewFixTests.test_sampling_and_evidence_contradictions_are_rejected) (kind='zero-samples')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"G:\\Projects\\githubProjects\\.shapeledger-stage\\v3.0.0\\test_review_fixes.py\", line 48, in test_sampling_and_evidence_contradictions_are_rejected\n    with self.subTest(kind=kind), self.assertRaises(ValueError):\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_sampling_and_evidence_contradictions_are_rejected (test_review_fixes.ReviewFixTests.test_sampling_and_evidence_contradictions_are_rejected) (kind='truncated-int')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"G:\\Projects\\githubProjects\\.shapeledger-stage\\v3.0.0\\test_review_fixes.py\", line 48, in test_sampling_and_evidence_contradictions_are_rejected\n    with self.subTest(kind=kind), self.assertRaises(ValueError):\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_sampling_and_evidence_contradictions_are_rejected (test_review_fixes.ReviewFixTests.test_sampling_and_evidence_contradictions_are_rejected) (kind='root-parent')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"G:\\Projects\\githubProjects\\.shapeledger-stage\\v3.0.0\\test_review_fixes.py\", line 48, in test_sampling_and_evidence_contradictions_are_rejected\n    with self.subTest(kind=kind), self.assertRaises(ValueError):\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_sampling_and_evidence_contradictions_are_rejected (test_review_fixes.ReviewFixTests.test_sampling_and_evidence_contradictions_are_rejected) (kind='zero-cap-truncation')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"G:\\Projects\\githubProjects\\.shapeledger-stage\\v3.0.0\\test_review_fixes.py\", line 48, in test_sampling_and_evidence_contradictions_are_rejected\n    with self.subTest(kind=kind), self.assertRaises(ValueError):\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_sampling_and_evidence_contradictions_are_rejected (test_review_fixes.ReviewFixTests.test_sampling_and_evidence_contradictions_are_rejected) (kind='denominator')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"G:\\Projects\\githubProjects\\.shapeledger-stage\\v3.0.0\\test_review_fixes.py\", line 48, in test_sampling_and_evidence_contradictions_are_rejected\n    with self.subTest(kind=kind), self.assertRaises(ValueError):\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_sampling_and_evidence_contradictions_are_rejected (test_review_fixes.ReviewFixTests.test_sampling_and_evidence_contradictions_are_rejected) (kind='shard-cap')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"G:\\Projects\\githubProjects\\.shapeledger-stage\\v3.0.0\\test_review_fixes.py\", line 48, in test_sampling_and_evidence_contradictions_are_rejected\n    with self.subTest(kind=kind), self.assertRaises(ValueError):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 4 tests in 0.003s\n\nFAILED (failures=9)\n"
+  },
+  "green": {
+    "command": [
+      "G:\\Projects\\githubProjects\\.portfolio-qa\\pythons\\cpython-3.11.17-windows-x86_64-none\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "test_review_fixes"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK\n"
+  },
+  "runtime_evidence": [
+    "REVIEW_FIX_PY311.json",
+    "REVIEW_FIX_PY314.json",
+    "MAJOR_E2E_PY311.json",
+    "MAJOR_E2E_PY314.json"
+  ]
+}

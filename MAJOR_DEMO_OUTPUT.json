@@ -1,71 +1,40 @@
 {
-  "rules": [
+  "items": [
     {
-      "id": "observed-1",
+      "after": "unknown",
+      "before": "pass",
+      "id": "lost-evidence",
       "kind": "allowed-types",
-      "path": "$",
-      "types": [
-        "object"
-      ]
+      "path": "$/k:gone",
+      "transition": "stable"
     },
     {
-      "id": "observed-2",
+      "after": "pass",
+      "before": "unknown",
+      "id": "new-evidence",
       "kind": "allowed-types",
-      "path": "$/k:id",
-      "types": [
-        "number"
-      ]
+      "path": "$/k:arrived",
+      "transition": "stable"
     },
     {
-      "id": "observed-3",
-      "kind": "allowed-types",
-      "path": "$/k:items",
-      "types": [
-        "array"
-      ]
-    },
-    {
-      "id": "observed-4",
-      "kind": "allowed-types",
-      "path": "$/k:items/i:*",
-      "types": [
-        "number",
-        "string"
-      ]
-    },
-    {
-      "id": "observed-5",
-      "kind": "allowed-types",
-      "path": "$/k:meta",
-      "types": [
-        "object"
-      ]
-    },
-    {
-      "id": "observed-6",
-      "kind": "allowed-types",
-      "path": "$/k:meta/k:active",
-      "types": [
-        "boolean"
-      ]
-    },
-    {
-      "id": "observed-7",
-      "kind": "allowed-types",
-      "path": "$/k:only_null",
-      "types": [
-        "null"
-      ]
-    },
-    {
-      "id": "observed-8",
+      "after": "fail",
+      "before": "pass",
+      "id": "new-failure",
       "kind": "allowed-types",
       "path": "$/k:optional",
-      "types": [
-        "null",
-        "string"
-      ]
+      "transition": "new_failure"
+    },
+    {
+      "after": "pass",
+      "before": "fail",
+      "id": "recovered",
+      "kind": "max-nulls",
+      "path": "$/k:fixed",
+      "transition": "recovered"
     }
   ],
-  "schema": "shapeledger.contract/1"
+  "new_failures": 1,
+  "schema": "shapeledger.check-diff/1",
+  "scope": "Supplied aggregate evidence; rule changes are not measurement regressions.",
+  "version": "3.0.0"
 }
