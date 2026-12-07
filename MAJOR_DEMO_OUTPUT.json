@@ -14,7 +14,7 @@
       "id": "lost-evidence",
       "kind": "allowed-types",
       "path": "$/k:gone",
-      "transition": "stable"
+      "transition": "became_unknown"
     },
     {
       "after": "pass",
@@ -52,5 +52,5 @@
   "new_failures": 1,
   "schema": "shapeledger.check-diff/1",
   "scope": "Supplied aggregate evidence; rule changes are not measurement regressions.",
-  "version": "3.1.0"
+  "version": "3.2.0"
 }

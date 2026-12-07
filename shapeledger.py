@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '3.1.0'
+VERSION = '3.2.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -764,7 +764,7 @@ def contract_template(payload):
         raise ValueError('no observed paths for template')
     return dict(schema='shapeledger.contract/1', rules=rules)
 
-CHECK_DIFF_FEATURES = [0, 1]
+CHECK_DIFF_FEATURES = [0, 1, 2]
 
 
 def validate_check(report):
@@ -889,7 +889,8 @@ def compare_checks(before, after):
             transition = 'new_failure'
         elif a['status'] == 'fail' and b['status'] == 'pass':
             transition = 'recovered'
-
+        if a['status'] != 'unknown' and b['status'] == 'unknown':
+            transition = 'became_unknown'
         item = dict(id=identity, path=b['rule']['path'], kind=b['rule']['kind'], transition=transition, before=a['status'], after=b['status'])
 
         items.append(item)

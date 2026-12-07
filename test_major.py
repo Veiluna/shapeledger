@@ -77,3 +77,6 @@ class MajorTests(unittest.TestCase):
 
     def test_membership(self):
         self.assertTrue({'rule_added','rule_removed'} <= {r['transition'] for r in s.check_diff_demo()['items']})
+
+    def test_became_unknown(self):
+        self.assertIn('became_unknown',{r['transition'] for r in s.check_diff_demo()['items']})
