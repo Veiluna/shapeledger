@@ -1,8 +1,8 @@
-# ShapeLedger v3.14.0
+# ShapeLedger v3.15.0
 
-[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.14.0/shapeledger.py) · Python 3.11+
+[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.15.0/shapeledger.py) · Python 3.11+
 
-**多类型字段筛选。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
+**显式 null 计数排序。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
 
 ```sh
 python shapeledger.py workbench --demo --save fields.html
@@ -26,7 +26,7 @@ python shapeledger.py workbench examples/workbench.json --label api --save exter
 
 ## 本版新增操作
 
-多类型字段筛选。在默认中文页面中操作，并核对结果区随操作更新。
+显式 null 计数排序。在默认中文页面中操作，并核对结果区随操作更新。
 
 ## 累积交互能力
 
@@ -35,6 +35,7 @@ python shapeledger.py workbench examples/workbench.json --label api --save exter
 - 已观察类型明细
 - 已观察类型筛选
 - 多类型字段筛选
+- 显式 null 计数排序
 
 ## 证据边界
 

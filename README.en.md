@@ -1,8 +1,8 @@
-# ShapeLedger 3.14.0
+# ShapeLedger 3.15.0
 
-[Download ShapeLedger v3.14.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.14.0/shapeledger.py) · Python 3.11+
+[Download ShapeLedger v3.15.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.15.0/shapeledger.py) · Python 3.11+
 
-**Multiple-type fields.** Generate a local interactive HTML workbench from your own JSON/JSONL samples. Standard library only; no server, dependencies or network required.
+**Explicit-null ordering.** Generate a local interactive HTML workbench from your own JSON/JSONL samples. Standard library only; no server, dependencies or network required.
 
 ```sh
 python shapeledger.py workbench --demo --save WORKBENCH_DEMO.html
@@ -26,7 +26,7 @@ Each destination must be new. Input parsing and output encoding finish before pu
 
 ## This release
 
-Multiple-type fields. See [browser acceptance and validation](VALIDATION.md).
+Explicit-null ordering. See [browser acceptance and validation](VALIDATION.md).
 
 ## Cumulative workbench operations
 
@@ -35,6 +35,7 @@ Multiple-type fields. See [browser acceptance and validation](VALIDATION.md).
 - Observed type details
 - Observed-type filter
 - Multiple-type fields
+- Explicit-null ordering
 
 ## Historical v3.9.0 CLI reference
 
