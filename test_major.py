@@ -93,3 +93,6 @@ class MajorTests(unittest.TestCase):
 
     def test_by_kind(self):
         self.assertTrue(s.check_diff_demo()['by_kind'])
+
+    def test_sources(self):
+        self.assertTrue(s.check_diff_demo()['sources'])

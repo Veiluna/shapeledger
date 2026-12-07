@@ -1,9 +1,9 @@
 {
   "project": "shapeledger",
-  "version": "3.6.0",
+  "version": "3.7.0",
   "artifact": "shapeledger.py",
-  "before_sha256": "c7f2682e1f36ed8dcc9161aa66a95bcd5cfe48d93260f582113e1d9bf022a2dd",
-  "after_sha256": "021e9615ecbd69b5458064f23e42d817a94ce087c9edafa7c6d0bc549a425731",
+  "before_sha256": "f06f75be9366bfbc216013432b307f3b28f854cefbc56fd3eafe940c131a4e7a",
+  "after_sha256": "c37a7374ff8a4c1dea5ae9f7a47f33f5bfe1ed548818efe7612fbae5e95263c8",
   "regression": "test_round2.py",
   "runtime_evidence": [
     "ROUND2_PY311.json",

@@ -112,5 +112,35 @@
   "new_failures": 1,
   "schema": "shapeledger.check-diff/1",
   "scope": "Supplied aggregate evidence; rule changes are not measurement regressions.",
-  "version": "3.6.0"
+  "sources": {
+    "after": {
+      "sampling": {
+        "max_samples": null,
+        "samples": 2,
+        "truncated": false
+      },
+      "source": {
+        "label": "synthetic-demo",
+        "schema": "shapeledger.profile/2",
+        "shards": [
+          "00000000000000000000000000000001"
+        ]
+      }
+    },
+    "before": {
+      "sampling": {
+        "max_samples": null,
+        "samples": 1,
+        "truncated": false
+      },
+      "source": {
+        "label": "synthetic-demo",
+        "schema": "shapeledger.profile/2",
+        "shards": [
+          "00000000000000000000000000000001"
+        ]
+      }
+    }
+  },
+  "version": "3.7.0"
 }

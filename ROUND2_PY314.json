@@ -1,7 +1,7 @@
 {
-  "version": "3.6.0",
+  "version": "3.7.0",
   "interpreter": "Python 3.14.7",
-  "sha256": "021e9615ecbd69b5458064f23e42d817a94ce087c9edafa7c6d0bc549a425731",
+  "sha256": "c37a7374ff8a4c1dea5ae9f7a47f33f5bfe1ed548818efe7612fbae5e95263c8",
   "old_writers_read": [
     "2.0.0",
     "2.1.0",
