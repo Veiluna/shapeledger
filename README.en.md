@@ -1,8 +1,8 @@
-# ShapeLedger 3.23.0
+# ShapeLedger 3.24.0
 
-[Download ShapeLedger v3.23.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.23.0/shapeledger.py) · Python 3.11+
+[Download ShapeLedger v3.24.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.24.0/shapeledger.py) · Python 3.11+
 
-**Field handoff selection.** Generate a local interactive HTML workbench from your own JSON/JSONL samples. Standard library only; no server, dependencies or network required.
+**Value-free field JSON download.** Generate a local interactive HTML workbench from your own JSON/JSONL samples. Standard library only; no server, dependencies or network required.
 
 ```sh
 python shapeledger.py workbench --demo --save WORKBENCH_DEMO.html
@@ -26,7 +26,7 @@ Each destination must be new. Input parsing and output encoding finish before pu
 
 ## This release
 
-Field handoff selection. See [browser acceptance and validation](VALIDATION.md).
+Value-free field JSON download. See [browser acceptance and validation](VALIDATION.md).
 
 ## Cumulative workbench operations
 
@@ -44,6 +44,7 @@ Field handoff selection. See [browser acceptance and validation](VALIDATION.md).
 - Observation ordering
 - Inclusive evidence minimum
 - Field handoff selection
+- Value-free field JSON download
 
 ## Historical v3.9.0 CLI reference
 

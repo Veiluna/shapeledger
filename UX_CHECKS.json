@@ -1,16 +1,16 @@
 {
   "product": "shapeledger",
-  "version": "3.23.0",
-  "parent": "3.22.0",
-  "feature": "Field handoff selection",
+  "version": "3.24.0",
+  "parent": "3.23.0",
+  "feature": "Value-free field JSON download",
   "checks": {
     "minimum": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 86 tests in 18.812s\n\nOK (skipped=1)\n"
+      "tail": "----------------------------------------------------------------------\nRan 86 tests in 18.826s\n\nOK (skipped=1)\n"
     },
     "current": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 86 tests in 25.966s\n\nOK (skipped=1)\n"
+      "tail": "----------------------------------------------------------------------\nRan 86 tests in 26.073s\n\nOK (skipped=1)\n"
     },
     "lint": "All checks passed!",
     "demo": {
@@ -38,5 +38,5 @@
       "stdout": "\u5df2\u4fdd\u5b58\u79bb\u7ebf\u5de5\u4f5c\u53f0\uff1b\u8bf7\u5728\u672c\u5730\u6253\u5f00\u65b0 HTML\u3002\u4eba\u5de5\u5ba1\u9605\uff1anot_recorded\u3002"
     }
   },
-  "source_sha256": "ff4caa3f229480079199980782e03d94f11c0274d4549ffa8b3e7dd270c5d250"
+  "source_sha256": "c168a22fe45c7c5b4d948eeec5e0a2bde355be568d74ecd720630a4a78e5a661"
 }
