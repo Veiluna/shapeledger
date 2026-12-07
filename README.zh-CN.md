@@ -1,8 +1,8 @@
-# ShapeLedger 3.4.0
+# ShapeLedger 3.5.0
 
-[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.4.0/shapeledger.py) · [完整英文文档](README.md)
+[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.5.0/shapeledger.py) · [完整英文文档](README.md)
 
-本版新增 **Evidence counter deltas**，1.x 的旧入口仍可直接运行，完整旧用法保留在英文说明后半部分。
+本版新增 **Path-level regression groups**，1.x 的旧入口仍可直接运行，完整旧用法保留在英文说明后半部分。
 
 Download only `shapeledger.py` into an empty directory. Python 3.11+, no dependencies, repository, examples or network are needed.
 
@@ -35,3 +35,4 @@ check-diff 读取两个已保存检查产物，验证计数及状态一致性，
 - Decidable-to-unknown transitions
 - Unknown-to-decidable transitions
 - Evidence counter deltas
+- Path-level regression groups

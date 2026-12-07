@@ -87,3 +87,6 @@ class MajorTests(unittest.TestCase):
     def test_evidence_delta(self):
         row=next(r for r in s.check_diff_demo()['items'] if r['id']=='new-failure')
         self.assertEqual(row['evidence_deltas']['observations'],1)
+
+    def test_by_path(self):
+        self.assertTrue(s.check_diff_demo()['by_path'])

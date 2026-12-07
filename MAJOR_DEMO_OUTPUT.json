@@ -1,4 +1,22 @@
 {
+  "by_path": {
+    "$/k:arrived": {
+      "new_failures": 0,
+      "rules": 1
+    },
+    "$/k:fixed": {
+      "new_failures": 0,
+      "rules": 3
+    },
+    "$/k:gone": {
+      "new_failures": 0,
+      "rules": 1
+    },
+    "$/k:optional": {
+      "new_failures": 1,
+      "rules": 1
+    }
+  },
   "items": [
     {
       "after": "pass",
@@ -80,5 +98,5 @@
   "new_failures": 1,
   "schema": "shapeledger.check-diff/1",
   "scope": "Supplied aggregate evidence; rule changes are not measurement regressions.",
-  "version": "3.4.0"
+  "version": "3.5.0"
 }
