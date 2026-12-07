@@ -1,16 +1,16 @@
 {
   "product": "shapeledger",
-  "version": "3.20.0",
-  "parent": "3.19.0",
-  "feature": "Leaf-field view",
+  "version": "3.21.0",
+  "parent": "3.20.0",
+  "feature": "Observation ordering",
   "checks": {
     "minimum": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 86 tests in 20.217s\n\nOK (skipped=1)\n"
+      "tail": "----------------------------------------------------------------------\nRan 86 tests in 20.034s\n\nOK (skipped=1)\n"
     },
     "current": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 86 tests in 24.170s\n\nOK (skipped=1)\n"
+      "tail": "----------------------------------------------------------------------\nRan 86 tests in 24.229s\n\nOK (skipped=1)\n"
     },
     "lint": "All checks passed!",
     "demo": {
@@ -38,5 +38,5 @@
       "stdout": "\u5df2\u4fdd\u5b58\u79bb\u7ebf\u5de5\u4f5c\u53f0\uff1b\u8bf7\u5728\u672c\u5730\u6253\u5f00\u65b0 HTML\u3002\u4eba\u5de5\u5ba1\u9605\uff1anot_recorded\u3002"
     }
   },
-  "source_sha256": "dc666437d2cec692215a605879f46cd6db0746d8cff5dd8719fc1ad53469e81f"
+  "source_sha256": "3eb1ccaed7994cacbe4b1a5581275c4615c9cb9cf314a96264c79aeeb8c2efe7"
 }
