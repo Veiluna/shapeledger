@@ -1,16 +1,16 @@
 {
   "product": "shapeledger",
-  "version": "3.26.0",
-  "parent": "3.25.0",
-  "feature": "Two-field evidence comparison",
+  "version": "3.27.0",
+  "parent": "3.26.0",
+  "feature": "Top-level field groups",
   "checks": {
     "minimum": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 86 tests in 18.513s\n\nOK (skipped=1)\n"
+      "tail": "----------------------------------------------------------------------\nRan 86 tests in 18.507s\n\nOK (skipped=1)\n"
     },
     "current": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 86 tests in 21.229s\n\nOK (skipped=1)\n"
+      "tail": "----------------------------------------------------------------------\nRan 86 tests in 21.306s\n\nOK (skipped=1)\n"
     },
     "lint": "All checks passed!",
     "demo": {
@@ -38,5 +38,5 @@
       "stdout": "\u5df2\u4fdd\u5b58\u79bb\u7ebf\u5de5\u4f5c\u53f0\uff1b\u8bf7\u5728\u672c\u5730\u6253\u5f00\u65b0 HTML\u3002\u4eba\u5de5\u5ba1\u9605\uff1anot_recorded\u3002"
     }
   },
-  "source_sha256": "ba163ec37f7168cc67a60c4ec811b56fde302f43e884af0f6c9ee9663a00d5b4"
+  "source_sha256": "e4ec64e27d794e3b2913688938d32ac7271626d28c2be0401f77bd9daa16249d"
 }

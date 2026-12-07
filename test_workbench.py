@@ -9,7 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parent
 TARGET = Path(__import__('os').environ.get('UX_TARGET', ROOT))
 PRODUCT = 'hunkparcel' if 'hunkparcel' in str(TARGET) else 'shapeledger'
-LEVEL = int(__import__('os').environ.get('UX_LEVEL', '26'))
+LEVEL = int(__import__('os').environ.get('UX_LEVEL', '27'))
 spec = importlib.util.spec_from_file_location(PRODUCT, TARGET / (PRODUCT + '.py'))
 tool = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tool)
@@ -117,6 +117,7 @@ class WorkbenchAcceptance(unittest.TestCase):
         html = tool.WORKBENCH_TEMPLATE
         self.assertIn("feedback.textContent === validationMessage", html)
         self.assertIn("filter !== decidableMissing", html)
+        self.assertIn("r.depth===1||", html)
 
 
 if __name__ == '__main__':
