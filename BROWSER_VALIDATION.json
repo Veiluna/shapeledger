@@ -1,6 +1,6 @@
 {
-  "version": "v3.16.0",
-  "sourceSha256": "a58e25e0d81052d6ab1d1cbca717146c227c9a76cb5bfe0e84e95e3a110bafba",
+  "version": "v3.17.0",
+  "sourceSha256": "dbff5ade0d216057cb5a1da4731fd03371c6d38eec5024688d21fb6b26bb9fc4",
   "browser": "159.0.8154.6",
   "engine": "桌面无头 Chromium",
   "language": "zh-CN",
@@ -8,8 +8,8 @@
   "artifacts": [
     {
       "name": "WORKBENCH_EXTERNAL.html",
-      "sha256": "743f97cabc31f50d10cc0622304a2eb5066ffceed790f0579eb4c63e9f228e39",
-      "fixtureSha256": "a735dbde1742bb46cd15623b289d2c4e870e0ef617b3e940cd30e34d3390bef5",
+      "sha256": "32444011a89fd9c85ab80d62d09ea740eb2dd09faac52af5b2c962cc44dc495d",
+      "fixtureSha256": "0ab46e50b0ae20d4ad3fdd5fc5eeed42194cb2b02761c6c55aa00e97b6d16ce9",
       "checks": [
         "默认简体中文、实际来源类别",
         "已保存基线来源",
@@ -22,7 +22,7 @@
     },
     {
       "name": "WORKBENCH_DEMO.html",
-      "sha256": "2d1a9e48381fb8395d6a67d1ae782065a8f68900fa2951a2b38b4c25adb15806",
+      "sha256": "20bd49e913fa73666f95a608ea5569fa5f5f6a6db8e47f99466695df9035b6d4",
       "checks": [
         "默认简体中文、实际来源类别"
       ],
@@ -32,9 +32,9 @@
   ],
   "newOperation": {
     "product": "shapeledger",
-    "level": 16,
-    "operation": "可判定的缺失字段",
-    "sha256": "a735dbde1742bb46cd15623b289d2c4e870e0ef617b3e940cd30e34d3390bef5",
+    "level": 17,
+    "operation": "类型路径精确深度",
+    "sha256": "0ab46e50b0ae20d4ad3fdd5fc5eeed42194cb2b02761c6c55aa00e97b6d16ce9",
     "browser": "159.0.8154.6",
     "pageErrors": []
   }
