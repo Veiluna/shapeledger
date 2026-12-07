@@ -11,6 +11,13 @@
     {
       "after": "unknown",
       "before": "pass",
+      "evidence_deltas": {
+        "empty_arrays": null,
+        "missing": null,
+        "nulls": null,
+        "observations": null,
+        "parent_objects": null
+      },
       "id": "lost-evidence",
       "kind": "allowed-types",
       "path": "$/k:gone",
@@ -19,6 +26,13 @@
     {
       "after": "pass",
       "before": "unknown",
+      "evidence_deltas": {
+        "empty_arrays": null,
+        "missing": null,
+        "nulls": null,
+        "observations": null,
+        "parent_objects": null
+      },
       "id": "new-evidence",
       "kind": "allowed-types",
       "path": "$/k:arrived",
@@ -27,6 +41,13 @@
     {
       "after": "fail",
       "before": "pass",
+      "evidence_deltas": {
+        "empty_arrays": null,
+        "missing": 0,
+        "nulls": 1,
+        "observations": 1,
+        "parent_objects": 1
+      },
       "id": "new-failure",
       "kind": "allowed-types",
       "path": "$/k:optional",
@@ -35,6 +56,13 @@
     {
       "after": "pass",
       "before": "fail",
+      "evidence_deltas": {
+        "empty_arrays": null,
+        "missing": 0,
+        "nulls": -1,
+        "observations": 1,
+        "parent_objects": 1
+      },
       "id": "recovered",
       "kind": "max-nulls",
       "path": "$/k:fixed",
@@ -52,5 +80,5 @@
   "new_failures": 1,
   "schema": "shapeledger.check-diff/1",
   "scope": "Supplied aggregate evidence; rule changes are not measurement regressions.",
-  "version": "3.3.0"
+  "version": "3.4.0"
 }

@@ -83,3 +83,7 @@ class MajorTests(unittest.TestCase):
 
     def test_became_decidable(self):
         self.assertIn('became_decidable',{r['transition'] for r in s.check_diff_demo()['items']})
+
+    def test_evidence_delta(self):
+        row=next(r for r in s.check_diff_demo()['items'] if r['id']=='new-failure')
+        self.assertEqual(row['evidence_deltas']['observations'],1)
