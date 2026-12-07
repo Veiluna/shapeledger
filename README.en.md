@@ -1,14 +1,16 @@
-# ShapeLedger 3.28.0
+# ShapeLedger 3.29.0
 
-[Download ShapeLedger v3.28.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.28.0/shapeledger.py) · Python 3.11+
+[Download ShapeLedger v3.29.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.29.0/shapeledger.py) · Python 3.11+
 
-**Source and sampling evidence.** Generate a local interactive HTML workbench from your own JSON/JSONL samples. Standard library only; no server, dependencies or network required.
+**Printable field handoff.** Generate a local interactive HTML workbench from your own JSON/JSONL samples. Standard library only; no server, dependencies or network required.
 
 ```sh
 python shapeledger.py workbench --demo --save WORKBENCH_DEMO.html
 ```
 
 Open `WORKBENCH_DEMO.html` in a browser. The self-contained demo is synthetic; no files are required.
+
+[Practical guide to the five tools](https://gist.github.com/Veiluna/1f0e3235d7e26d18eb5b4f601e8943e0).
 
 ## Use real local files
 
@@ -26,7 +28,7 @@ Each destination must be new. Input parsing and output encoding finish before pu
 
 ## This release
 
-Source and sampling evidence. See [browser acceptance and validation](VALIDATION.md).
+Printable field handoff. See [browser acceptance and validation](VALIDATION.md).
 
 ## Cumulative workbench operations
 
@@ -49,6 +51,7 @@ Source and sampling evidence. See [browser acceptance and validation](VALIDATION
 - Two-field evidence comparison
 - Top-level field groups
 - Source and sampling evidence
+- Printable field handoff
 
 ## Historical v3.9.0 CLI reference
 

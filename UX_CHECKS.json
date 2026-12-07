@@ -1,12 +1,12 @@
 {
   "product": "shapeledger",
-  "version": "3.28.0",
-  "parent": "3.27.0",
-  "feature": "Source and sampling evidence",
+  "version": "3.29.0",
+  "parent": "3.28.0",
+  "feature": "Printable field handoff",
   "checks": {
     "minimum": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 86 tests in 18.468s\n\nOK (skipped=1)\n"
+      "tail": "----------------------------------------------------------------------\nRan 86 tests in 18.410s\n\nOK (skipped=1)\n"
     },
     "current": {
       "returncode": 0,
@@ -38,5 +38,5 @@
       "stdout": "\u5df2\u4fdd\u5b58\u79bb\u7ebf\u5de5\u4f5c\u53f0\uff1b\u8bf7\u5728\u672c\u5730\u6253\u5f00\u65b0 HTML\u3002\u4eba\u5de5\u5ba1\u9605\uff1anot_recorded\u3002"
     }
   },
-  "source_sha256": "e352280297f5f908ee7fd5457ad8645cb569610bcbd5f0284ba821b6911e2c30"
+  "source_sha256": "efacd95962424dd97f9f0471f553e3e0321a7c2e24e1f91e20a0ceda647de602"
 }

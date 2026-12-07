@@ -9,7 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parent
 TARGET = Path(__import__('os').environ.get('UX_TARGET', ROOT))
 PRODUCT = 'hunkparcel' if 'hunkparcel' in str(TARGET) else 'shapeledger'
-LEVEL = int(__import__('os').environ.get('UX_LEVEL', '28'))
+LEVEL = int(__import__('os').environ.get('UX_LEVEL', '29'))
 spec = importlib.util.spec_from_file_location(PRODUCT, TARGET / (PRODUCT + '.py'))
 tool = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tool)
@@ -112,6 +112,8 @@ class WorkbenchAcceptance(unittest.TestCase):
         self.assertIn("内置合成示例", html)
         self.assertIn("已保存的基线", html)
         self.assertIn("分片标识", html)
+        self.assertNotIn("JSON.stringify(items,null,2)", html)
+        self.assertIn("筛选范围", html)
 
 
     def test_filter_recovery_and_print_boundaries(self):
@@ -119,6 +121,7 @@ class WorkbenchAcceptance(unittest.TestCase):
         self.assertIn("feedback.textContent === validationMessage", html)
         self.assertIn("filter !== decidableMissing", html)
         self.assertIn("r.depth===1||", html)
+        self.assertIn("main > :not(#printView)", html)
 
 
 if __name__ == '__main__':
