@@ -1,8 +1,8 @@
-# ShapeLedger 3.10.0
+# ShapeLedger 3.11.0
 
-[Download ShapeLedger v3.10.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.10.0/shapeledger.py) · Python 3.11+
+[Download ShapeLedger v3.11.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.11.0/shapeledger.py) · Python 3.11+
 
-**Value-free field workbench.** Generate a local interactive HTML workbench from your own JSON/JSONL samples. Standard library only; no server, dependencies or network required.
+**Field-path search.** Generate a local interactive HTML workbench from your own JSON/JSONL samples. Standard library only; no server, dependencies or network required.
 
 ```sh
 python shapeledger.py workbench --demo --save WORKBENCH_DEMO.html
@@ -26,11 +26,12 @@ Each destination must be new. Input parsing and output encoding finish before pu
 
 ## This release
 
-Value-free field workbench. See [browser acceptance and validation](VALIDATION.md).
+Field-path search. See [browser acceptance and validation](VALIDATION.md).
 
 ## Cumulative workbench operations
 
 - Value-free field workbench
+- Field-path search
 
 ## Historical v3.9.0 CLI reference
 
