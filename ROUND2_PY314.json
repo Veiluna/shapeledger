@@ -1,7 +1,7 @@
 {
-  "version": "3.7.0",
+  "version": "3.8.0",
   "interpreter": "Python 3.14.7",
-  "sha256": "c37a7374ff8a4c1dea5ae9f7a47f33f5bfe1ed548818efe7612fbae5e95263c8",
+  "sha256": "0ac3dff644376446a063240472ce693401273f0bf90471be393b3d0e5916dab5",
   "old_writers_read": [
     "2.0.0",
     "2.1.0",
@@ -101,6 +101,15 @@
     {
       "args": [
         "check-diff",
+        "before.json",
+        "after.json",
+        "--fail-on-new"
+      ],
+      "exit": 1
+    },
+    {
+      "args": [
+        "check-diff",
         "empty.json",
         "empty.json"
       ],
@@ -111,6 +120,15 @@
         "check-diff",
         "before.json",
         "bad.json"
+      ],
+      "exit": 2
+    },
+    {
+      "args": [
+        "check-diff",
+        "before.json",
+        "bad.json",
+        "--fail-on-new"
       ],
       "exit": 2
     },

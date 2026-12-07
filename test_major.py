@@ -96,3 +96,6 @@ class MajorTests(unittest.TestCase):
 
     def test_sources(self):
         self.assertTrue(s.check_diff_demo()['sources'])
+
+    def test_new_failure_gate_exposed(self):
+        self.assertTrue(s.parser().parse_args(['check-diff','--demo','--fail-on-new']).fail_on_new)

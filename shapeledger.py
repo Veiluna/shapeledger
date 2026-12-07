@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '3.7.0'
+VERSION = '3.8.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -764,7 +764,7 @@ def contract_template(payload):
         raise ValueError('no observed paths for template')
     return dict(schema='shapeledger.contract/1', rules=rules)
 
-CHECK_DIFF_FEATURES = [0, 1, 2, 3, 4, 5, 6, 7]
+CHECK_DIFF_FEATURES = [0, 1, 2, 3, 4, 5, 6, 7, 8]
 
 
 def validate_check(report):
@@ -965,6 +965,7 @@ def parser():
     regression.add_argument('before', nargs='?')
     regression.add_argument('after', nargs='?')
     regression.add_argument('--demo', action='store_true')
+    regression.add_argument('--fail-on-new', action='store_true')
     return cli
 
 def main(argv=None):
@@ -1006,7 +1007,7 @@ def main(argv=None):
                     raise ValueError('two check products required')
                 report = compare_checks(read_product(args.before), read_product(args.after))
             write_output(json.dumps(report, sort_keys=True, indent=2, allow_nan=False) + '\n')
-            return 0
+            return 1 if args.fail_on_new and report['new_failures'] else 0
         if args.command == 'inspect':
             if args.demo:
                 if args.input or args.expect_label:
