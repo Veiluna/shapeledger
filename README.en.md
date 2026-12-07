@@ -1,8 +1,8 @@
-# ShapeLedger 3.18.0
+# ShapeLedger 3.19.0
 
-[Download ShapeLedger v3.18.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.18.0/shapeledger.py) · Python 3.11+
+[Download ShapeLedger v3.19.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.19.0/shapeledger.py) · Python 3.11+
 
-**Exact ancestor subtrees.** Generate a local interactive HTML workbench from your own JSON/JSONL samples. Standard library only; no server, dependencies or network required.
+**Structure breadcrumbs.** Generate a local interactive HTML workbench from your own JSON/JSONL samples. Standard library only; no server, dependencies or network required.
 
 ```sh
 python shapeledger.py workbench --demo --save WORKBENCH_DEMO.html
@@ -26,7 +26,7 @@ Each destination must be new. Input parsing and output encoding finish before pu
 
 ## This release
 
-Exact ancestor subtrees. See [browser acceptance and validation](VALIDATION.md).
+Structure breadcrumbs. See [browser acceptance and validation](VALIDATION.md).
 
 ## Cumulative workbench operations
 
@@ -39,6 +39,7 @@ Exact ancestor subtrees. See [browser acceptance and validation](VALIDATION.md).
 - Decidable missing fields
 - Exact typed-path depth
 - Exact ancestor subtrees
+- Structure breadcrumbs
 
 ## Historical v3.9.0 CLI reference
 

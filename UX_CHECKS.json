@@ -1,16 +1,16 @@
 {
   "product": "shapeledger",
-  "version": "3.18.0",
-  "parent": "3.17.0",
-  "feature": "Exact ancestor subtrees",
+  "version": "3.19.0",
+  "parent": "3.18.0",
+  "feature": "Structure breadcrumbs",
   "checks": {
     "minimum": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 86 tests in 20.315s\n\nOK (skipped=1)\n"
+      "tail": "----------------------------------------------------------------------\nRan 86 tests in 20.076s\n\nOK (skipped=1)\n"
     },
     "current": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 86 tests in 24.211s\n\nOK (skipped=1)\n"
+      "tail": "----------------------------------------------------------------------\nRan 86 tests in 24.189s\n\nOK (skipped=1)\n"
     },
     "lint": "All checks passed!",
     "demo": {
@@ -38,5 +38,5 @@
       "stdout": "\u5df2\u4fdd\u5b58\u79bb\u7ebf\u5de5\u4f5c\u53f0\uff1b\u8bf7\u5728\u672c\u5730\u6253\u5f00\u65b0 HTML\u3002\u4eba\u5de5\u5ba1\u9605\uff1anot_recorded\u3002"
     }
   },
-  "source_sha256": "2eba689fe92435213eeef1deb90ff542e02b37c75657ba773c8d3a252e8f98cc"
+  "source_sha256": "52b1d22f20aab145b44aab0f5ba63256716eeafa5c5e328f4871082e20785e8b"
 }
