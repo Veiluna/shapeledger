@@ -74,3 +74,6 @@ class MajorTests(unittest.TestCase):
     def test_check_label_mismatch_rejected(self):
         a=s.contract_check(s.inspection_demo(),s.contract_demo());b=copy.deepcopy(a);b['source']['label']='other'
         with self.assertRaises(ValueError):s.compare_checks(a,b)
+
+    def test_membership(self):
+        self.assertTrue({'rule_added','rule_removed'} <= {r['transition'] for r in s.check_diff_demo()['items']})

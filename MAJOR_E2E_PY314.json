@@ -1,5 +1,5 @@
 {
-  "version": "3.0.0",
+  "version": "3.1.0",
   "interpreter": "Python 3.14.7",
   "single_file_demo": true,
   "commands": [
@@ -12,7 +12,7 @@
         "--demo"
       ],
       "exit": 0,
-      "stdout": "{\n  \"items\": [\n    {\n      \"after\": \"unknown\",\n      \"before\": \"pass\",\n      \"id\": \"lost-evidence\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:gone\",\n      \"transition\": \"stable\"\n    },\n    {\n      \"after\": \"pass\",\n      \"before\": \"unknown\",\n      \"id\": \"new-evidence\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:arrived\",\n      \"transition\": \"stable\"\n    },\n    {\n      \"after\": \"fail\",\n      \"before\": \"pass\",\n      \"id\": \"new-failure\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:optional\",\n      \"transition\": \"new_failure\"\n    },\n    {\n      \"after\": \"pass\",\n      \"before\": \"fail\",\n      \"id\": \"recovered\",\n      \"kind\": \"max-nulls\",\n      \"path\": \"$/k:fixed\",\n      \"transition\": \"recovered\"\n    }\n  ],\n  \"new_failures\": 1,\n  \"schema\": \"shapeledger.check-diff/1\",\n  \"scope\": \"Supplied aggregate evidence; rule changes are not measurement regressions.\",\n  \"version\": \"3.0.0\"\n}\n",
+      "stdout": "{\n  \"items\": [\n    {\n      \"after\": \"pass\",\n      \"before\": null,\n      \"id\": \"introduced\",\n      \"kind\": \"required\",\n      \"path\": \"$/k:fixed\",\n      \"transition\": \"rule_added\"\n    },\n    {\n      \"after\": \"unknown\",\n      \"before\": \"pass\",\n      \"id\": \"lost-evidence\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:gone\",\n      \"transition\": \"stable\"\n    },\n    {\n      \"after\": \"pass\",\n      \"before\": \"unknown\",\n      \"id\": \"new-evidence\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:arrived\",\n      \"transition\": \"stable\"\n    },\n    {\n      \"after\": \"fail\",\n      \"before\": \"pass\",\n      \"id\": \"new-failure\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:optional\",\n      \"transition\": \"new_failure\"\n    },\n    {\n      \"after\": \"pass\",\n      \"before\": \"fail\",\n      \"id\": \"recovered\",\n      \"kind\": \"max-nulls\",\n      \"path\": \"$/k:fixed\",\n      \"transition\": \"recovered\"\n    },\n    {\n      \"after\": null,\n      \"before\": \"pass\",\n      \"id\": \"retired\",\n      \"kind\": \"required\",\n      \"path\": \"$/k:fixed\",\n      \"transition\": \"rule_removed\"\n    }\n  ],\n  \"new_failures\": 1,\n  \"schema\": \"shapeledger.check-diff/1\",\n  \"scope\": \"Supplied aggregate evidence; rule changes are not measurement regressions.\",\n  \"version\": \"3.1.0\"\n}\n",
       "stderr": ""
     },
     {
@@ -46,7 +46,7 @@
         "before-check.json"
       ],
       "exit": 0,
-      "stdout": "{\n  \"checks\": [\n    {\n      \"evidence\": {\n        \"element_types\": null,\n        \"empty_arrays\": null,\n        \"missing\": 0,\n        \"nulls\": 0,\n        \"observations\": 1,\n        \"parent_objects\": 1,\n        \"samples\": 1,\n        \"truncated\": false,\n        \"types\": {\n          \"string\": 1\n        }\n      },\n      \"rule\": {\n        \"id\": \"optional-type\",\n        \"kind\": \"allowed-types\",\n        \"path\": \"$/k:optional\",\n        \"types\": [\n          \"string\"\n        ]\n      },\n      \"status\": \"pass\"\n    }\n  ],\n  \"sampling\": {\n    \"max_samples\": null,\n    \"samples\": 1,\n    \"truncated\": false\n  },\n  \"schema\": \"shapeledger.check/1\",\n  \"source\": {\n    \"label\": \"api\",\n    \"schema\": \"shapeledger.profile/2\",\n    \"shards\": [\n      \"b79203dc2aa6431eb23116ff54e65237\"\n    ]\n  },\n  \"status\": \"pass\",\n  \"version\": \"3.0.0\"\n}\n",
+      "stdout": "{\n  \"checks\": [\n    {\n      \"evidence\": {\n        \"element_types\": null,\n        \"empty_arrays\": null,\n        \"missing\": 0,\n        \"nulls\": 0,\n        \"observations\": 1,\n        \"parent_objects\": 1,\n        \"samples\": 1,\n        \"truncated\": false,\n        \"types\": {\n          \"string\": 1\n        }\n      },\n      \"rule\": {\n        \"id\": \"optional-type\",\n        \"kind\": \"allowed-types\",\n        \"path\": \"$/k:optional\",\n        \"types\": [\n          \"string\"\n        ]\n      },\n      \"status\": \"pass\"\n    }\n  ],\n  \"sampling\": {\n    \"max_samples\": null,\n    \"samples\": 1,\n    \"truncated\": false\n  },\n  \"schema\": \"shapeledger.check/1\",\n  \"source\": {\n    \"label\": \"api\",\n    \"schema\": \"shapeledger.profile/2\",\n    \"shards\": [\n      \"f5fa8b9d1bf340219fb0866e8a6c7a90\"\n    ]\n  },\n  \"status\": \"pass\",\n  \"version\": \"3.1.0\"\n}\n",
       "stderr": ""
     },
     {
@@ -80,7 +80,7 @@
         "after-check.json"
       ],
       "exit": 1,
-      "stdout": "{\n  \"checks\": [\n    {\n      \"evidence\": {\n        \"element_types\": null,\n        \"empty_arrays\": null,\n        \"missing\": 0,\n        \"nulls\": 1,\n        \"observations\": 1,\n        \"parent_objects\": 1,\n        \"samples\": 1,\n        \"truncated\": false,\n        \"types\": {\n          \"null\": 1\n        }\n      },\n      \"rule\": {\n        \"id\": \"optional-type\",\n        \"kind\": \"allowed-types\",\n        \"path\": \"$/k:optional\",\n        \"types\": [\n          \"string\"\n        ]\n      },\n      \"status\": \"fail\"\n    }\n  ],\n  \"sampling\": {\n    \"max_samples\": null,\n    \"samples\": 1,\n    \"truncated\": false\n  },\n  \"schema\": \"shapeledger.check/1\",\n  \"source\": {\n    \"label\": \"api\",\n    \"schema\": \"shapeledger.profile/2\",\n    \"shards\": [\n      \"7d3c5d6a282f435db9fb52e9bf9c9163\"\n    ]\n  },\n  \"status\": \"fail\",\n  \"version\": \"3.0.0\"\n}\n",
+      "stdout": "{\n  \"checks\": [\n    {\n      \"evidence\": {\n        \"element_types\": null,\n        \"empty_arrays\": null,\n        \"missing\": 0,\n        \"nulls\": 1,\n        \"observations\": 1,\n        \"parent_objects\": 1,\n        \"samples\": 1,\n        \"truncated\": false,\n        \"types\": {\n          \"null\": 1\n        }\n      },\n      \"rule\": {\n        \"id\": \"optional-type\",\n        \"kind\": \"allowed-types\",\n        \"path\": \"$/k:optional\",\n        \"types\": [\n          \"string\"\n        ]\n      },\n      \"status\": \"fail\"\n    }\n  ],\n  \"sampling\": {\n    \"max_samples\": null,\n    \"samples\": 1,\n    \"truncated\": false\n  },\n  \"schema\": \"shapeledger.check/1\",\n  \"source\": {\n    \"label\": \"api\",\n    \"schema\": \"shapeledger.profile/2\",\n    \"shards\": [\n      \"7e06cfe9efb845df9734c2165c13f1a9\"\n    ]\n  },\n  \"status\": \"fail\",\n  \"version\": \"3.1.0\"\n}\n",
       "stderr": ""
     },
     {
@@ -143,7 +143,7 @@
         "after-check.json"
       ],
       "exit": 0,
-      "stdout": "{\n  \"items\": [\n    {\n      \"after\": \"fail\",\n      \"before\": \"pass\",\n      \"id\": \"optional-type\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:optional\",\n      \"transition\": \"new_failure\"\n    }\n  ],\n  \"new_failures\": 1,\n  \"schema\": \"shapeledger.check-diff/1\",\n  \"scope\": \"Supplied aggregate evidence; rule changes are not measurement regressions.\",\n  \"version\": \"3.0.0\"\n}\n",
+      "stdout": "{\n  \"items\": [\n    {\n      \"after\": \"fail\",\n      \"before\": \"pass\",\n      \"id\": \"optional-type\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:optional\",\n      \"transition\": \"new_failure\"\n    }\n  ],\n  \"new_failures\": 1,\n  \"schema\": \"shapeledger.check-diff/1\",\n  \"scope\": \"Supplied aggregate evidence; rule changes are not measurement regressions.\",\n  \"version\": \"3.1.0\"\n}\n",
       "stderr": ""
     },
     {
@@ -156,7 +156,7 @@
         "changed-check.json"
       ],
       "exit": 0,
-      "stdout": "{\n  \"items\": [\n    {\n      \"after\": \"pass\",\n      \"before\": \"pass\",\n      \"id\": \"optional-type\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:optional\",\n      \"transition\": \"rule_changed\"\n    }\n  ],\n  \"new_failures\": 0,\n  \"schema\": \"shapeledger.check-diff/1\",\n  \"scope\": \"Supplied aggregate evidence; rule changes are not measurement regressions.\",\n  \"version\": \"3.0.0\"\n}\n",
+      "stdout": "{\n  \"items\": [\n    {\n      \"after\": \"pass\",\n      \"before\": \"pass\",\n      \"id\": \"optional-type\",\n      \"kind\": \"allowed-types\",\n      \"path\": \"$/k:optional\",\n      \"transition\": \"rule_changed\"\n    }\n  ],\n  \"new_failures\": 0,\n  \"schema\": \"shapeledger.check-diff/1\",\n  \"scope\": \"Supplied aggregate evidence; rule changes are not measurement regressions.\",\n  \"version\": \"3.1.0\"\n}\n",
       "stderr": ""
     },
     {

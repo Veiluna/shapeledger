@@ -1,6 +1,14 @@
 {
   "items": [
     {
+      "after": "pass",
+      "before": null,
+      "id": "introduced",
+      "kind": "required",
+      "path": "$/k:fixed",
+      "transition": "rule_added"
+    },
+    {
       "after": "unknown",
       "before": "pass",
       "id": "lost-evidence",
@@ -31,10 +39,18 @@
       "kind": "max-nulls",
       "path": "$/k:fixed",
       "transition": "recovered"
+    },
+    {
+      "after": null,
+      "before": "pass",
+      "id": "retired",
+      "kind": "required",
+      "path": "$/k:fixed",
+      "transition": "rule_removed"
     }
   ],
   "new_failures": 1,
   "schema": "shapeledger.check-diff/1",
   "scope": "Supplied aggregate evidence; rule changes are not measurement regressions.",
-  "version": "3.0.0"
+  "version": "3.1.0"
 }

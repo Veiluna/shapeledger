@@ -1,8 +1,8 @@
-# ShapeLedger 3.0.0
+# ShapeLedger 3.1.0
 
-[Download single-file release](https://github.com/Veiluna/shapeledger/releases/download/v3.0.0/shapeledger.py) · [中文说明](README.zh-CN.md)
+[Download single-file release](https://github.com/Veiluna/shapeledger/releases/download/v3.1.0/shapeledger.py) · [中文说明](README.zh-CN.md)
 
-**Saved contract-check regression analysis.**
+**Contract rule lifecycle.**
 
 Download only `shapeledger.py` into an empty directory. Python 3.11+, no dependencies, repository, examples or network are needed.
 
@@ -70,6 +70,7 @@ Contracts use `shapeledger.contract/1`, distinct named rules, exact typed JSON p
 - Forbidden observed paths
 - Editable contract templates
 - Saved contract-check regression analysis
+- Contract rule lifecycle
 
 ## Retained 1.x comparison and review guide
 
