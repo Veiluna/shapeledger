@@ -6,7 +6,7 @@ import math
 import os
 import sys
 from pathlib import Path
-VERSION = '3.8.0'
+VERSION = '3.9.0'
 import tempfile
 import uuid
 SCHEMA = 'shapeledger.profile/1'
@@ -764,7 +764,7 @@ def contract_template(payload):
         raise ValueError('no observed paths for template')
     return dict(schema='shapeledger.contract/1', rules=rules)
 
-CHECK_DIFF_FEATURES = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+CHECK_DIFF_FEATURES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 
 
 def validate_check(report):
@@ -913,6 +913,14 @@ def check_diff_demo():
     return compare_checks(left, right)
 
 
+def render_check_markdown(report):
+    lines = ['# ShapeLedger contract-check changes', '', '| Rule | Path | Kind | Transition | Before | After |', '| --- | --- | --- | --- | --- | --- |']
+    for item in report['items']:
+        lines.append('| ' + ' | '.join(markdown_cell(item.get(key)) for key in ('id', 'path', 'kind', 'transition', 'before', 'after')) + ' |')
+    lines.extend(['', 'New failures: ' + str(report['new_failures']), '', 'Aggregate sample evidence only. Changed rule definitions are not measurement regressions.'])
+    return '\n'.join(lines) + '\n'
+
+
 
 def parser():
     cli = ReportParser(description=__doc__)
@@ -966,6 +974,7 @@ def parser():
     regression.add_argument('after', nargs='?')
     regression.add_argument('--demo', action='store_true')
     regression.add_argument('--fail-on-new', action='store_true')
+    regression.add_argument('--output', choices=['json', 'markdown'], default='json')
     return cli
 
 def main(argv=None):
@@ -1006,7 +1015,7 @@ def main(argv=None):
                 if not args.before or not args.after:
                     raise ValueError('two check products required')
                 report = compare_checks(read_product(args.before), read_product(args.after))
-            write_output(json.dumps(report, sort_keys=True, indent=2, allow_nan=False) + '\n')
+            write_output(render_check_markdown(report) if args.output == 'markdown' else json.dumps(report, sort_keys=True, indent=2, allow_nan=False) + '\n')
             return 1 if args.fail_on_new and report['new_failures'] else 0
         if args.command == 'inspect':
             if args.demo:

@@ -99,3 +99,7 @@ class MajorTests(unittest.TestCase):
 
     def test_new_failure_gate_exposed(self):
         self.assertTrue(s.parser().parse_args(['check-diff','--demo','--fail-on-new']).fail_on_new)
+
+    def test_markdown_escapes_identifiers(self):
+        report=s.check_diff_demo();report['items'][0]['id']='a|<b>\n'
+        text=s.render_check_markdown(report);self.assertNotIn('<b>',text);self.assertIn('New failures: 1',text)

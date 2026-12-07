@@ -1,3 +1,3 @@
-# v3.8.0
+# v3.9.0
 
-Adds **New-failure-only CI gate** with an executable single-file workflow, incremental regression coverage and a synthetic demonstration. All previous capabilities remain available. This directory is a private candidate, not publication evidence.
+Adds **Markdown regression handoff** with an executable single-file workflow, incremental regression coverage and a synthetic demonstration. All previous capabilities remain available. This directory is a private candidate, not publication evidence.
