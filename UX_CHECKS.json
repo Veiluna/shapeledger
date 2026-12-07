@@ -1,16 +1,16 @@
 {
   "product": "shapeledger",
-  "version": "3.11.0",
-  "parent": "3.10.0",
-  "feature": "Field-path search",
+  "version": "3.12.0",
+  "parent": "3.11.0",
+  "feature": "Observed type details",
   "checks": {
     "minimum": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 85 tests in 20.532s\n\nOK (skipped=1)\n"
+      "tail": "----------------------------------------------------------------------\nRan 85 tests in 20.445s\n\nOK (skipped=1)\n"
     },
     "current": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 85 tests in 23.799s\n\nOK (skipped=1)\n"
+      "tail": "----------------------------------------------------------------------\nRan 85 tests in 23.785s\n\nOK (skipped=1)\n"
     },
     "lint": "All checks passed!",
     "demo": {
@@ -38,5 +38,5 @@
       "stdout": "\u5df2\u4fdd\u5b58\u79bb\u7ebf\u5de5\u4f5c\u53f0\uff1b\u8bf7\u5728\u672c\u5730\u6253\u5f00\u65b0 HTML\u3002\u4eba\u5de5\u5ba1\u9605\uff1anot_recorded\u3002"
     }
   },
-  "source_sha256": "d7ee3ee6b73ae1e6206a3f4353736f46da783def7ede509f677ee1c29fc35b91"
+  "source_sha256": "638a84e7e3f96f5a1eb07c4464c8cab13bc5af56bf7373e18c3957a680589cf4"
 }
