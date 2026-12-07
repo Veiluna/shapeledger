@@ -1,16 +1,16 @@
 {
   "product": "shapeledger",
-  "version": "3.13.0",
-  "parent": "3.12.0",
-  "feature": "Observed-type filter",
+  "version": "3.14.0",
+  "parent": "3.13.0",
+  "feature": "Multiple-type fields",
   "checks": {
     "minimum": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 85 tests in 20.532s\n\nOK (skipped=1)\n"
+      "tail": "----------------------------------------------------------------------\nRan 85 tests in 17.719s\n\nOK (skipped=1)\n"
     },
     "current": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 85 tests in 23.872s\n\nOK (skipped=1)\n"
+      "tail": "----------------------------------------------------------------------\nRan 85 tests in 25.222s\n\nOK (skipped=1)\n"
     },
     "lint": "All checks passed!",
     "demo": {
@@ -38,5 +38,5 @@
       "stdout": "\u5df2\u4fdd\u5b58\u79bb\u7ebf\u5de5\u4f5c\u53f0\uff1b\u8bf7\u5728\u672c\u5730\u6253\u5f00\u65b0 HTML\u3002\u4eba\u5de5\u5ba1\u9605\uff1anot_recorded\u3002"
     }
   },
-  "source_sha256": "0b350223f374e63b52b9324b00717c1d70ac8ecfa368690cf2956e859e22d194"
+  "source_sha256": "2cc86786551d674fccd514cb1ea7259d6ee41825e8eef45c83ae1bfe00c503b7"
 }
