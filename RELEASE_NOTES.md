@@ -1,3 +1,5 @@
-# v3.9.0
+# ShapeLedger v3.10.0
 
-Adds **Markdown regression handoff** with an executable single-file workflow, incremental regression coverage and a synthetic demonstration. All previous capabilities remain available. This directory is a private candidate, not publication evidence.
+本版新增：无样本值的字段工作台。
+
+工作台及当前说明默认使用简体中文。保留此前功能、单文件离线运行方式和已有 CLI 入口。所有交互均使用真实解析器的结构与计数；生成、选择和导出不能证明已人工审阅。

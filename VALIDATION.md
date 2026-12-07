@@ -1,15 +1,9 @@
-# shapeledger v3.9.0 candidate validation
+# shapeledger v3.10.0 验证记录
 
-The new regression failed against the previous candidate before implementation. The complete cumulative tests passed after implementation.
+Python 3.11 运行 85 个测试，Python 3.14 运行 85 个测试。Ruff E4、E7、E9、F 检查通过。
 
-The complete cumulative suite ran on Python 3.11.17 and 3.14.7. Fatal-error Ruff lint passed. Single-file empty-directory CLI flows ran on both interpreters, including real profile → contract check → saved product, overwrite refusal, bad JSON and extra-field rejection. 3.x also exercised saved result regression analysis, rule-definition changes, malformed shards/counters/statuses and available exit gates.
+最低与当前解释器的通用测试各跳过 1 个受沙箱限制的硬链接用例；该用例已分别用相同解释器在允许建立硬链接的临时目录另行运行，两次均通过。
 
-- [MAJOR_CHECKS.json](MAJOR_CHECKS.json)
-- [MAJOR_LINT.json](MAJOR_LINT.json)
-- [MAJOR_E2E_PY311.json](MAJOR_E2E_PY311.json)
-- [MAJOR_E2E_PY314.json](MAJOR_E2E_PY314.json)
-- [ROUND2_DELTA.json](ROUND2_DELTA.json)
-- [ROUND2_PY311.json](ROUND2_PY311.json)
-- [ROUND2_PY314.json](ROUND2_PY314.json)
+使用本版单文件通过正常命令生成了内置演示与仓库外部输入工作台。两份随附 HTML 的 SHA-256 与桌面 Chromium 离线实际打开的产物一致。
 
-SHA256 `shapeledger.py`: `904c526cc22fa95de7bec8b41c4fadecc3edf45278fde12a34fbd2b4e960e7f8`. Private candidate only; independent review and publication have not been implied by these checks.
+本版新增操作“无样本值的字段工作台”另用固定外部输入实际执行。逐项检查和产物摘要见 [浏览器验收记录](BROWSER_VALIDATION.json)，命令见 [使用说明](README.md)。

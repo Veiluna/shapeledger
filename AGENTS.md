@@ -1,13 +1,10 @@
-# Repository instructions
+# 项目规范
 
-Use Simplified Chinese when collaborating with the owner; keep public documentation primarily English.
-This project contains a single Python standard-library CLI. Keep samples synthetic and never log payload values.
-Before changing behavior, add an incremental regression test, then implement and run the complete cumulative suite.
-Require an independent fresh-session diff review before every release. Fix project review findings autonomously,
-re-run tests and request another independent review; user approval is not required for project review fixes or
-releases. This exception is scoped only to this repository. External publication still needs authorization.
-Do not infer a production incident from sample differences. Keep missing, explicit null, and no observation distinct.
-Maintain CLI versions, README examples, release notes, and validation evidence together.
-Saved-baseline comparisons validate each input before using its profile. Preserve
-each source label, schema, shard IDs and truncation metadata on its own side;
-missing legacy metadata stays unknown. Never profile baseline wrapper objects as samples.
+协作、用户页面和公开说明默认使用简体中文；可选英语参考另存。命令、机器字段、输入数据和专有名词保持原义。
+本项目是仅使用 Python 标准库的单文件 CLI。样本必须为明确的合成数据，不记录载荷值。
+修改行为前先添加增量回归测试，再实现并运行全部累积测试。
+每版发布前必须由独立代理在全新会话评审 diff。本项目维护代理获授权自主修复评审意见、重跑测试并请求独立复审；本项目评审修复和发布不要求用户参与或再次批准。外部发布仍须在用户授权范围内进行。
+此授权仅适用于本仓库。禁止将样本差异推断为生产事件；缺失、显式 null 与未观察必须分开。
+CLI 版本、README 示例、发布说明和验证证据须同步维护。不得修改旧版标签或已发布快照。
+
+使用已保存基线进行对照前，先校验各输入，再使用其中的 profile。两侧分别保留自己的来源标签、schema、shard 标识和截断元数据；旧元数据缺失时保持未知。不得把基线包装对象重新当作样本进行 profile。
