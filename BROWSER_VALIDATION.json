@@ -1,6 +1,6 @@
 {
-  "version": "v3.22.0",
-  "sourceSha256": "2dfa3a8da660d5f4b28ef3920c7340b25e5d3595cf177f2e4dbf04498bf231d9",
+  "version": "v3.23.0",
+  "sourceSha256": "ff4caa3f229480079199980782e03d94f11c0274d4549ffa8b3e7dd270c5d250",
   "browser": "159.0.8154.6",
   "engine": "桌面无头 Chromium",
   "language": "zh-CN",
@@ -8,8 +8,8 @@
   "artifacts": [
     {
       "name": "WORKBENCH_EXTERNAL.html",
-      "sha256": "53ad66280e3d4ed6126a16118992a2a9799d451003850caa97e5cd6b50db4414",
-      "fixtureSha256": "bdc4c96656f1c2c59d826b0d3ddf8fa208918bf2b926f4b35552154696d78ba4",
+      "sha256": "5b0f4e710910aa0deba1e95089f1c3710f7f80745ec101c1e89b270e58376207",
+      "fixtureSha256": "1d0b1561059601b18df11638d19ff6232b05b2e3f8f43e568feb45d64c84cdd3",
       "checks": [
         "默认简体中文、实际来源类别",
         "已保存基线来源",
@@ -23,7 +23,7 @@
     },
     {
       "name": "WORKBENCH_DEMO.html",
-      "sha256": "7cf1c336e337b7646acb15dcee9b46d04d9b893fb7c6bea25a80c4aaf60a79ff",
+      "sha256": "f8f6f9e5597d46746f2155c7cc6284efa93087befeb3d0ef85759b289a0f20d7",
       "checks": [
         "默认简体中文、实际来源类别"
       ],
@@ -33,9 +33,9 @@
   ],
   "newOperation": {
     "product": "shapeledger",
-    "level": 22,
-    "operation": "包含边界的最少观察数",
-    "sha256": "bdc4c96656f1c2c59d826b0d3ddf8fa208918bf2b926f4b35552154696d78ba4",
+    "level": 23,
+    "operation": "字段交接选择",
+    "sha256": "1d0b1561059601b18df11638d19ff6232b05b2e3f8f43e568feb45d64c84cdd3",
     "browser": "159.0.8154.6",
     "pageErrors": []
   }
