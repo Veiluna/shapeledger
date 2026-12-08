@@ -1,14 +1,14 @@
 {
   "product": "shapeledger",
-  "version": "v3.40.0",
-  "sourceSha256": "27aa11d30b2b2e29cc7a53560d4f8c67649e84e0e41b1d7a24a086d1ab8d566c",
+  "version": "v3.41.0",
+  "sourceSha256": "3c828fa9a8277d69e2b815c91aaa0b69d016b9dff2acd1207a0dc5f686ed143d",
   "browser": "159.0.8154.6",
   "offline": true,
   "language": "zh-CN",
   "artifacts": [
     {
       "name": "WORKBENCH_DEMO.html",
-      "sha256": "1a2af0365c07253add90a569818aa0726ee200a2907c2c4c5946f8107929bb4e",
+      "sha256": "dc7aa8f23826ada98e53f61a399424a81dce6ea4a2bc9853629094d823a6daa6",
       "errors": [],
       "externalRequests": [],
       "checks": [
@@ -19,14 +19,14 @@
     },
     {
       "name": "WORKBENCH_EXTERNAL.html",
-      "sha256": "2dec30c1b94e5ce83d53338dcc5f6488c0616a971c5234ceaae673d602f8a659",
+      "sha256": "00cdfe9c9067dc0b5070b9a5f75320808506b8f85a5359221b472a66987a8795",
       "errors": [],
       "externalRequests": [],
       "checks": [
         "简体中文离线页面",
         "正常 CLI 来源",
         "页面版本与冻结源码一致",
-        "比较数组元素形状，正常外部样例中的实际结果"
+        "反查数组元素对象形状，正常外部样例中的实际结果"
       ]
     }
   ]

@@ -52,3 +52,7 @@ class Acceptance39(unittest.TestCase):
 class Acceptance40(unittest.TestCase):
     def test_release_40_behavior(self):
         self.assertIn('比较数组元素形状', tool.WORKBENCH_TEMPLATE)
+
+class Acceptance41(unittest.TestCase):
+    def test_release_41_behavior(self):
+        self.assertIn('反查数组元素对象形状', tool.WORKBENCH_TEMPLATE)
