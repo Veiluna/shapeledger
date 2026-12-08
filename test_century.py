@@ -48,3 +48,7 @@ class Acceptance38(unittest.TestCase):
 class Acceptance39(unittest.TestCase):
     def test_release_39_behavior(self):
         self.assertIn('定位同现样本序号', tool.WORKBENCH_TEMPLATE)
+
+class Acceptance40(unittest.TestCase):
+    def test_release_40_behavior(self):
+        self.assertIn('比较数组元素形状', tool.WORKBENCH_TEMPLATE)

@@ -1,8 +1,8 @@
 {
   "product": "shapeledger",
-  "version": "3.39.0",
-  "parent": "3.38.0",
-  "feature": "定位同现样本序号",
+  "version": "3.40.0",
+  "parent": "3.39.0",
+  "feature": "比较数组元素形状",
   "checks": {
     "demo": {
       "command": [
@@ -32,14 +32,14 @@
     },
     "minimum": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 96 tests in 35.010s\n\nOK (skipped=1)\n",
-      "tests": 96,
+      "tail": "----------------------------------------------------------------------\nRan 97 tests in 34.915s\n\nOK (skipped=1)\n",
+      "tests": 97,
       "skips": 1
     },
     "current": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 96 tests in 46.241s\n\nOK (skipped=1)\n",
-      "tests": 96,
+      "tail": "----------------------------------------------------------------------\nRan 97 tests in 45.759s\n\nOK (skipped=1)\n",
+      "tests": 97,
       "skips": 1
     },
     "lint": "All checks passed!",
@@ -49,5 +49,5 @@
       "test_century.py"
     ]
   },
-  "source_sha256": "1e378fa11fe766618ba80e9bde8363af116b72d40304a223d886c67b0a7b5191"
+  "source_sha256": "27aa11d30b2b2e29cc7a53560d4f8c67649e84e0e41b1d7a24a086d1ab8d566c"
 }

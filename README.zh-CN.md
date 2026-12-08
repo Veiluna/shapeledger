@@ -1,8 +1,8 @@
-# ShapeLedger v3.39.0
+# ShapeLedger v3.40.0
 
-[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.39.0/shapeledger.py) · Python 3.11+ · [在线试用最新版本](https://veiluna.github.io/shapeledger/WORKBENCH_DEMO.html)
+[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.40.0/shapeledger.py) · Python 3.11+ · [在线试用最新版本](https://veiluna.github.io/shapeledger/WORKBENCH_DEMO.html)
 
-**定位同现样本序号。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
+**比较数组元素形状。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
 
 ```sh
 python shapeledger.py workbench --demo --save fields.html
@@ -28,7 +28,7 @@ python shapeledger.py workbench examples/shapes.jsonl --label api --save externa
 
 ## 本版新增操作
 
-沿用两条同现路径并点击“定位同现样本序号”。随附样例返回样本 1、2，保留路径中的 `~1` 转义。
+在“数组类型路径”输入 `$/k:items`，点击“比较数组元素形状”。样例中空数组、单一元素形状、混合元素形状、显式 null 和路径未观察各自显示。
 
 ## 累积交互能力
 
@@ -62,6 +62,7 @@ python shapeledger.py workbench examples/shapes.jsonl --label api --save externa
 - 反查未观察到路径的形状
 - 统计两路径同现
 - 定位同现样本序号
+- 比较数组元素形状
 
 ## 证据边界
 
