@@ -16,3 +16,7 @@ class Acceptance30(unittest.TestCase):
 class Acceptance31(unittest.TestCase):
     def test_release_31_behavior(self):
         self.assertIn('查看形状样本序号', tool.WORKBENCH_TEMPLATE)
+
+class Acceptance32(unittest.TestCase):
+    def test_release_32_behavior(self):
+        self.assertIn('查看仅出现一次的形状', tool.WORKBENCH_TEMPLATE)
