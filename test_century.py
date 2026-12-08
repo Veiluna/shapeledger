@@ -28,3 +28,7 @@ class Acceptance33(unittest.TestCase):
 class Acceptance34(unittest.TestCase):
     def test_release_34_behavior(self):
         self.assertIn('比较共有路径的观测类型', tool.WORKBENCH_TEMPLATE)
+
+class Acceptance35(unittest.TestCase):
+    def test_release_35_behavior(self):
+        self.assertIn('查看所有形状共有路径', tool.WORKBENCH_TEMPLATE)

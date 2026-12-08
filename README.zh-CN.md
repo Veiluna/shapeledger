@@ -1,8 +1,8 @@
-# ShapeLedger v3.34.0
+# ShapeLedger v3.35.0
 
-[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.34.0/shapeledger.py) · Python 3.11+ · [在线试用最新版本](https://veiluna.github.io/shapeledger/WORKBENCH_DEMO.html)
+[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.35.0/shapeledger.py) · Python 3.11+ · [在线试用最新版本](https://veiluna.github.io/shapeledger/WORKBENCH_DEMO.html)
 
-**比较共有路径的观测类型。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
+**查看所有形状共有路径。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
 
 ```sh
 python shapeledger.py workbench --demo --save fields.html
@@ -28,7 +28,7 @@ python shapeledger.py workbench examples/shapes.jsonl --label api --save externa
 
 ## 本版新增操作
 
-仍用样本 1 和 3 的形状，点击“比较共有路径的观测类型”。转义路径 `$/k:a~1b` 两边都已观察，第一组是数字，第二组是显式 null。
+点击“查看所有形状共有路径”。由于随附样本的最后一条是根 null，共有路径只有 `$`，覆盖七种形状和八条记录。
 
 ## 累积交互能力
 
@@ -57,6 +57,7 @@ python shapeledger.py workbench examples/shapes.jsonl --label api --save externa
 - 查看仅出现一次的形状
 - 比较独有结构路径
 - 比较共有路径的观测类型
+- 查看所有形状共有路径
 
 ## 证据边界
 

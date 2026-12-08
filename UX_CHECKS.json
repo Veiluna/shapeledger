@@ -1,8 +1,8 @@
 {
   "product": "shapeledger",
-  "version": "3.34.0",
-  "parent": "3.33.0",
-  "feature": "比较共有路径的观测类型",
+  "version": "3.35.0",
+  "parent": "3.34.0",
+  "feature": "查看所有形状共有路径",
   "checks": {
     "demo": {
       "command": [
@@ -32,14 +32,14 @@
     },
     "minimum": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 91 tests in 31.839s\n\nOK (skipped=1)\n",
-      "tests": 91,
+      "tail": "----------------------------------------------------------------------\nRan 92 tests in 31.832s\n\nOK (skipped=1)\n",
+      "tests": 92,
       "skips": 1
     },
     "current": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 91 tests in 43.357s\n\nOK (skipped=1)\n",
-      "tests": 91,
+      "tail": "----------------------------------------------------------------------\nRan 92 tests in 43.357s\n\nOK (skipped=1)\n",
+      "tests": 92,
       "skips": 1
     },
     "lint": "All checks passed!",
@@ -49,5 +49,5 @@
       "test_century.py"
     ]
   },
-  "source_sha256": "ca0c5b900035fdc4c11ea0d0fc48c375ec46044222b66cc9226541a0408e2916"
+  "source_sha256": "5ee44b67e76d52683a9b53ade7a5e38aa119fcc44d03e41055ffc452069b9991"
 }

@@ -1,14 +1,14 @@
 {
   "product": "shapeledger",
-  "version": "v3.34.0",
-  "sourceSha256": "ca0c5b900035fdc4c11ea0d0fc48c375ec46044222b66cc9226541a0408e2916",
+  "version": "v3.35.0",
+  "sourceSha256": "5ee44b67e76d52683a9b53ade7a5e38aa119fcc44d03e41055ffc452069b9991",
   "browser": "159.0.8154.6",
   "offline": true,
   "language": "zh-CN",
   "artifacts": [
     {
       "name": "WORKBENCH_DEMO.html",
-      "sha256": "9551da1225eb9e719f3aaa302baadbf65f05e912c205a3cfa6c9fce2bcd55cdc",
+      "sha256": "f5cfb9b478665bb85528e832e5915962da40419951be2696ad1ff5ee9c37218d",
       "errors": [],
       "externalRequests": [],
       "checks": [
@@ -19,14 +19,14 @@
     },
     {
       "name": "WORKBENCH_EXTERNAL.html",
-      "sha256": "3f8cf83282bf34846456a7d68cbaa59008d618023ead782900633c43cc564f7b",
+      "sha256": "b7a9fc89441a804056df89eacc7371696a206702467fe5071789acafc93370aa",
       "errors": [],
       "externalRequests": [],
       "checks": [
         "简体中文离线页面",
         "正常 CLI 来源",
         "页面版本与冻结源码一致",
-        "比较共有路径的观测类型，正常外部样例中的实际结果"
+        "查看所有形状共有路径，正常外部样例中的实际结果"
       ]
     }
   ]
