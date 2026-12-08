@@ -1,8 +1,8 @@
 {
   "product": "shapeledger",
-  "version": "3.47.0",
-  "parent": "3.46.0",
-  "feature": "比较共同形状占比",
+  "version": "3.48.0",
+  "parent": "3.47.0",
+  "feature": "检查允许清单外形状",
   "checks": {
     "demo": {
       "command": [
@@ -32,14 +32,14 @@
     },
     "minimum": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 104 tests in 28.921s\n\nOK (skipped=1)\n",
-      "tests": 104,
+      "tail": "----------------------------------------------------------------------\nRan 105 tests in 28.988s\n\nOK (skipped=1)\n",
+      "tests": 105,
       "skips": 1
     },
     "current": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 104 tests in 48.833s\n\nOK (skipped=1)\n",
-      "tests": 104,
+      "tail": "----------------------------------------------------------------------\nRan 105 tests in 43.037s\n\nOK (skipped=1)\n",
+      "tests": 105,
       "skips": 1
     },
     "lint": "All checks passed!",
@@ -49,5 +49,5 @@
       "test_century.py"
     ]
   },
-  "source_sha256": "19284d6b1e4796a52fd7a7ca45d49bbb0d2feb5080b73ba1274bb4449d24f4a8"
+  "source_sha256": "03f4d6755be3f3c145018c1ac042dc5eb281df29c4f9d7a0b732857581c2cfaa"
 }

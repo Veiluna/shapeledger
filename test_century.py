@@ -80,3 +80,7 @@ class Acceptance46(unittest.TestCase):
 class Acceptance47(unittest.TestCase):
     def test_release_47_behavior(self):
         self.assertIn('比较共同形状占比', tool.WORKBENCH_TEMPLATE)
+
+class Acceptance48(unittest.TestCase):
+    def test_release_48_behavior(self):
+        self.assertIn('检查允许清单外形状', tool.WORKBENCH_TEMPLATE)
