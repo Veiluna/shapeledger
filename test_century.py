@@ -32,3 +32,7 @@ class Acceptance34(unittest.TestCase):
 class Acceptance35(unittest.TestCase):
     def test_release_35_behavior(self):
         self.assertIn('查看所有形状共有路径', tool.WORKBENCH_TEMPLATE)
+
+class Acceptance36(unittest.TestCase):
+    def test_release_36_behavior(self):
+        self.assertIn('反查包含路径的形状', tool.WORKBENCH_TEMPLATE)
