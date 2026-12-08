@@ -76,3 +76,7 @@ class Acceptance45(unittest.TestCase):
 class Acceptance46(unittest.TestCase):
     def test_release_46_behavior(self):
         self.assertIn('比较候选未观察的旧形状', tool.WORKBENCH_TEMPLATE)
+
+class Acceptance47(unittest.TestCase):
+    def test_release_47_behavior(self):
+        self.assertIn('比较共同形状占比', tool.WORKBENCH_TEMPLATE)

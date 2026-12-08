@@ -1,14 +1,14 @@
 {
   "product": "shapeledger",
-  "version": "v3.46.0",
-  "sourceSha256": "46986b8b27b26b5dba46385e11762cf9d8e55ce3b1179ba4e0fd6a5c2af106a2",
+  "version": "v3.47.0",
+  "sourceSha256": "19284d6b1e4796a52fd7a7ca45d49bbb0d2feb5080b73ba1274bb4449d24f4a8",
   "browser": "159.0.8154.6",
   "offline": true,
   "language": "zh-CN",
   "artifacts": [
     {
       "name": "WORKBENCH_DEMO.html",
-      "sha256": "5ed76332d7be0e2a98565fa718c9538afbaff48ee2f18ae108716e9be9018fa5",
+      "sha256": "1b97c38e0ef075939b3e315fba3028174023cc0adb86ef4d2e2ecf5c9a327129",
       "errors": [],
       "externalRequests": [],
       "checks": [
@@ -17,22 +17,22 @@
         "页面版本与冻结源码一致"
       ],
       "feature_result": {},
-      "version": "3.46.0"
+      "version": "3.47.0"
     },
     {
       "name": "WORKBENCH_EXTERNAL.html",
-      "sha256": "dc8f37f6fac55bf6cdc021757702b8aaffb0d562c71e7db3a469cc2fc83948f6",
+      "sha256": "21e731400c4f61347f4c15f5bcf55cbff9dd81bd417f70ea4a75219db3ac9af0",
       "errors": [],
       "externalRequests": [],
       "checks": [
         "简体中文离线页面",
         "正常 CLI 来源",
         "页面版本与冻结源码一致",
-        "候选独立输入 SHA-256 2464e869c83cc3bee36ae882c3a463e64e21c13dd9b3231395ff60edb0a55714",
-        "比较候选未观察的旧形状，正常外部样例中的实际结果"
+        "候选独立输入 SHA-256 aa20e41e0a01bc32dca2e6f66ae7b2591afdd63d753e4ad5250e44df07b54718",
+        "比较共同形状占比，正常外部样例中的实际结果"
       ],
       "feature_result": {},
-      "version": "3.46.0"
+      "version": "3.47.0"
     }
   ]
 }
