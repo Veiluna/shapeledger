@@ -68,3 +68,7 @@ class Acceptance43(unittest.TestCase):
 class Acceptance44(unittest.TestCase):
     def test_release_44_behavior(self):
         self.assertIn('下载形状目录 JSON', tool.WORKBENCH_TEMPLATE)
+
+class Acceptance45(unittest.TestCase):
+    def test_release_45_behavior(self):
+        self.assertIn('比较候选新增形状', tool.WORKBENCH_TEMPLATE)
