@@ -1,14 +1,14 @@
 {
   "product": "shapeledger",
-  "version": "v3.38.0",
-  "sourceSha256": "5f048b9f5b861b5cdf8ed856a893ecd97ce7828bff9f805f6bb7af34b9dc7d0a",
+  "version": "v3.39.0",
+  "sourceSha256": "1e378fa11fe766618ba80e9bde8363af116b72d40304a223d886c67b0a7b5191",
   "browser": "159.0.8154.6",
   "offline": true,
   "language": "zh-CN",
   "artifacts": [
     {
       "name": "WORKBENCH_DEMO.html",
-      "sha256": "d0d79ef3e75164554a5dd4d4a91f0b4bcd95d7810f35aca764009ef707d32aec",
+      "sha256": "977d9eccb327cae52929e8e1e993f5821e05df58f2fcd606631f760495e4dd70",
       "errors": [],
       "externalRequests": [],
       "checks": [
@@ -19,14 +19,14 @@
     },
     {
       "name": "WORKBENCH_EXTERNAL.html",
-      "sha256": "7b597b7dc33f16476fa75ec8d509051f2b64961096f895286e8a18043057dc07",
+      "sha256": "5c4a87e9f34e78c8997248e99630945ec30656a25e559c72d376a338a6e4f7ee",
       "errors": [],
       "externalRequests": [],
       "checks": [
         "简体中文离线页面",
         "正常 CLI 来源",
         "页面版本与冻结源码一致",
-        "统计两路径同现，正常外部样例中的实际结果"
+        "定位同现样本序号，正常外部样例中的实际结果"
       ]
     }
   ]

@@ -44,3 +44,7 @@ class Acceptance37(unittest.TestCase):
 class Acceptance38(unittest.TestCase):
     def test_release_38_behavior(self):
         self.assertIn('统计两路径同现', tool.WORKBENCH_TEMPLATE)
+
+class Acceptance39(unittest.TestCase):
+    def test_release_39_behavior(self):
+        self.assertIn('定位同现样本序号', tool.WORKBENCH_TEMPLATE)

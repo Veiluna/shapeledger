@@ -1,8 +1,8 @@
 {
   "product": "shapeledger",
-  "version": "3.38.0",
-  "parent": "3.37.0",
-  "feature": "统计两路径同现",
+  "version": "3.39.0",
+  "parent": "3.38.0",
+  "feature": "定位同现样本序号",
   "checks": {
     "demo": {
       "command": [
@@ -32,14 +32,14 @@
     },
     "minimum": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 95 tests in 34.991s\n\nOK (skipped=1)\n",
-      "tests": 95,
+      "tail": "----------------------------------------------------------------------\nRan 96 tests in 35.010s\n\nOK (skipped=1)\n",
+      "tests": 96,
       "skips": 1
     },
     "current": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 95 tests in 45.677s\n\nOK (skipped=1)\n",
-      "tests": 95,
+      "tail": "----------------------------------------------------------------------\nRan 96 tests in 46.241s\n\nOK (skipped=1)\n",
+      "tests": 96,
       "skips": 1
     },
     "lint": "All checks passed!",
@@ -49,5 +49,5 @@
       "test_century.py"
     ]
   },
-  "source_sha256": "5f048b9f5b861b5cdf8ed856a893ecd97ce7828bff9f805f6bb7af34b9dc7d0a"
+  "source_sha256": "1e378fa11fe766618ba80e9bde8363af116b72d40304a223d886c67b0a7b5191"
 }
