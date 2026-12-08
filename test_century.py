@@ -40,3 +40,7 @@ class Acceptance36(unittest.TestCase):
 class Acceptance37(unittest.TestCase):
     def test_release_37_behavior(self):
         self.assertIn('反查未观察到路径的形状', tool.WORKBENCH_TEMPLATE)
+
+class Acceptance38(unittest.TestCase):
+    def test_release_38_behavior(self):
+        self.assertIn('统计两路径同现', tool.WORKBENCH_TEMPLATE)
