@@ -12,3 +12,7 @@ class Acceptance30(unittest.TestCase):
         self.assertEqual(sorted(x['count'] for x in groups.values()), [1, 2])
         self.assertIn('k:a~1b', str(groups))
         self.assertNotIn('98', tool.shape_key(next(iter(groups.values()))['shape']))
+
+class Acceptance31(unittest.TestCase):
+    def test_release_31_behavior(self):
+        self.assertIn('查看形状样本序号', tool.WORKBENCH_TEMPLATE)

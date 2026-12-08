@@ -1,8 +1,8 @@
-# ShapeLedger v3.30.0
+# ShapeLedger v3.31.0
 
-[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.30.0/shapeledger.py) · Python 3.11+ · [在线试用最新版本](https://veiluna.github.io/shapeledger/WORKBENCH_DEMO.html)
+[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.31.0/shapeledger.py) · Python 3.11+ · [在线试用最新版本](https://veiluna.github.io/shapeledger/WORKBENCH_DEMO.html)
 
-**根记录形状目录。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
+**查看形状样本序号。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
 
 ```sh
 python shapeledger.py workbench --demo --save fields.html
@@ -28,7 +28,7 @@ python shapeledger.py workbench examples/shapes.jsonl --label api --save externa
 
 ## 本版新增操作
 
-生成随附 JSONL 工作台并打开“根记录形状目录”。八条根记录分成七种形状，前两条虽然值和键的顺序不同，仍归入同一形状。
+在“形状一”选择计数为 2 的形状，再点击“查看形状样本序号”。样例显示序号 1、2；这些从 1 开始的样本序号独立于 JSONL 物理行。
 
 ## 累积交互能力
 
@@ -53,6 +53,7 @@ python shapeledger.py workbench examples/shapes.jsonl --label api --save externa
 - 来源与采样证据
 - 可打印的字段交接摘要
 - 根记录形状目录
+- 查看形状样本序号
 
 ## 证据边界
 

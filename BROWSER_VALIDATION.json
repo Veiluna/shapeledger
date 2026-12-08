@@ -1,14 +1,14 @@
 {
   "product": "shapeledger",
-  "version": "v3.30.0",
-  "sourceSha256": "208309806676f02b3effdfe66eb619196b0151c06398d32891546549d34229bc",
+  "version": "v3.31.0",
+  "sourceSha256": "6ee987563f0ab56acee5042b667b147378f69aa37bad87d60be2377435082c54",
   "browser": "159.0.8154.6",
   "offline": true,
   "language": "zh-CN",
   "artifacts": [
     {
       "name": "WORKBENCH_DEMO.html",
-      "sha256": "beda1a866e154e7d52dedb8257ac7bd9272d4d3791febfa7e9d16872bed74e9a",
+      "sha256": "ab0fa2e7cf54a5d7e92b40b5d5b636f1e50508d3ac52ec16e00a96cbadd2e3b5",
       "errors": [],
       "externalRequests": [],
       "checks": [
@@ -19,14 +19,14 @@
     },
     {
       "name": "WORKBENCH_EXTERNAL.html",
-      "sha256": "11b2235fbf5176e4f925e8e8578710a56777d9127bc78bcf17c1084b3fb30468",
+      "sha256": "d66e33e663085e61dc919e4c4f11c8373d65be284f72454db83c14bae63fa5d9",
       "errors": [],
       "externalRequests": [],
       "checks": [
         "简体中文离线页面",
         "正常 CLI 来源",
         "页面版本与冻结源码一致",
-        "根记录形状目录，正常外部样例中的实际结果"
+        "查看形状样本序号，正常外部样例中的实际结果"
       ]
     }
   ]
