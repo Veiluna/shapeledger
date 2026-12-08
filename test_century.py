@@ -24,3 +24,7 @@ class Acceptance32(unittest.TestCase):
 class Acceptance33(unittest.TestCase):
     def test_release_33_behavior(self):
         self.assertIn('比较独有结构路径', tool.WORKBENCH_TEMPLATE)
+
+class Acceptance34(unittest.TestCase):
+    def test_release_34_behavior(self):
+        self.assertIn('比较共有路径的观测类型', tool.WORKBENCH_TEMPLATE)

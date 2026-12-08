@@ -1,8 +1,8 @@
 {
   "product": "shapeledger",
-  "version": "3.33.0",
-  "parent": "3.32.0",
-  "feature": "比较独有结构路径",
+  "version": "3.34.0",
+  "parent": "3.33.0",
+  "feature": "比较共有路径的观测类型",
   "checks": {
     "demo": {
       "command": [
@@ -32,14 +32,14 @@
     },
     "minimum": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 90 tests in 31.824s\n\nOK (skipped=1)\n",
-      "tests": 90,
+      "tail": "----------------------------------------------------------------------\nRan 91 tests in 31.839s\n\nOK (skipped=1)\n",
+      "tests": 91,
       "skips": 1
     },
     "current": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 90 tests in 42.996s\n\nOK (skipped=1)\n",
-      "tests": 90,
+      "tail": "----------------------------------------------------------------------\nRan 91 tests in 43.357s\n\nOK (skipped=1)\n",
+      "tests": 91,
       "skips": 1
     },
     "lint": "All checks passed!",
@@ -49,5 +49,5 @@
       "test_century.py"
     ]
   },
-  "source_sha256": "5f19d117a6ab7f8a90542d115c582c6035b2e7646aa307ca15fdc7a502677e63"
+  "source_sha256": "ca0c5b900035fdc4c11ea0d0fc48c375ec46044222b66cc9226541a0408e2916"
 }
