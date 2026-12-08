@@ -1,8 +1,8 @@
-# ShapeLedger v3.45.0
+# ShapeLedger v3.46.0
 
-[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.45.0/shapeledger.py) · Python 3.11+ · [在线试用最新版本](https://veiluna.github.io/shapeledger/WORKBENCH_DEMO.html)
+[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.46.0/shapeledger.py) · Python 3.11+ · [在线试用最新版本](https://veiluna.github.io/shapeledger/WORKBENCH_DEMO.html)
 
-**比较候选新增形状。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
+**比较候选未观察的旧形状。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
 
 ```sh
 python shapeledger.py workbench --demo --save fields.html
@@ -28,7 +28,7 @@ python shapeledger.py workbench examples/shapes.jsonl --label api --save externa
 
 ## 本版新增操作
 
-分别从样例和 `examples/shape-candidate.jsonl` 下载形状目录。把它们放入“旧形状目录 JSON”和“候选形状目录 JSON”，再比较候选新增形状。候选有一种独有形状，计数为 1。
+载入两份目录后，点击“比较候选未观察的旧形状”。随附候选记录没有观测到六种旧形状，结果同时显示两侧实际读入记录数和截断状态。
 
 ## 累积交互能力
 
@@ -68,6 +68,7 @@ python shapeledger.py workbench examples/shapes.jsonl --label api --save externa
 - 查看形状记录占比
 - 下载形状目录 JSON
 - 比较候选新增形状
+- 比较候选未观察的旧形状
 
 ## 证据边界
 
