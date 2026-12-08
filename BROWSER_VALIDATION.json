@@ -1,33 +1,37 @@
 {
   "product": "shapeledger",
-  "version": "v3.41.0",
-  "sourceSha256": "3c828fa9a8277d69e2b815c91aaa0b69d016b9dff2acd1207a0dc5f686ed143d",
+  "version": "v3.42.0",
+  "sourceSha256": "8a58dad896e62d30627d51e3b35e2b93d0eebb3384884e94ab89a5a3bc1bc0ae",
   "browser": "159.0.8154.6",
   "offline": true,
   "language": "zh-CN",
   "artifacts": [
     {
       "name": "WORKBENCH_DEMO.html",
-      "sha256": "dc7aa8f23826ada98e53f61a399424a81dce6ea4a2bc9853629094d823a6daa6",
+      "sha256": "4224d18f1b3a546d5c93a6e6bc93a4919271aa2f39ad436624503f2e63401909",
       "errors": [],
       "externalRequests": [],
       "checks": [
         "简体中文离线页面",
         "正常 CLI 来源",
         "页面版本与冻结源码一致"
-      ]
+      ],
+      "feature_result": {},
+      "version": "3.42.0"
     },
     {
       "name": "WORKBENCH_EXTERNAL.html",
-      "sha256": "00cdfe9c9067dc0b5070b9a5f75320808506b8f85a5359221b472a66987a8795",
+      "sha256": "110d1fa66aab1858033f1c90ccba1de714da330306ad429549178791847940fe",
       "errors": [],
       "externalRequests": [],
       "checks": [
         "简体中文离线页面",
         "正常 CLI 来源",
         "页面版本与冻结源码一致",
-        "反查数组元素对象形状，正常外部样例中的实际结果"
-      ]
+        "按结构子树重新分群，正常外部样例中的实际结果"
+      ],
+      "feature_result": {},
+      "version": "3.42.0"
     }
   ]
 }

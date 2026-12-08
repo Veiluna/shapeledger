@@ -1,8 +1,8 @@
-# ShapeLedger v3.41.0
+# ShapeLedger v3.42.0
 
-[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.41.0/shapeledger.py) · Python 3.11+ · [在线试用最新版本](https://veiluna.github.io/shapeledger/WORKBENCH_DEMO.html)
+[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.42.0/shapeledger.py) · Python 3.11+ · [在线试用最新版本](https://veiluna.github.io/shapeledger/WORKBENCH_DEMO.html)
 
-**反查数组元素对象形状。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
+**按结构子树重新分群。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
 
 ```sh
 python shapeledger.py workbench --demo --save fields.html
@@ -28,7 +28,7 @@ python shapeledger.py workbench examples/shapes.jsonl --label api --save externa
 
 ## 本版新增操作
 
-把“数组类型路径”设为 `$/k:items`，载入元素对象形状后选择 `tag` 为字符串的对象。反查结果对应样本 3、4、5。输入更深的数组路径可沿原层级查询。
+在“分群子树路径”输入 `$/k:profile/k:active`。样例的两个布尔值同组，一个显式 null 单独同组，缺失子树的五条记录汇成一组。
 
 ## 累积交互能力
 
@@ -64,6 +64,7 @@ python shapeledger.py workbench examples/shapes.jsonl --label api --save externa
 - 定位同现样本序号
 - 比较数组元素形状
 - 反查数组元素对象形状
+- 按结构子树重新分群
 
 ## 证据边界
 

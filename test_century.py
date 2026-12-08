@@ -56,3 +56,7 @@ class Acceptance40(unittest.TestCase):
 class Acceptance41(unittest.TestCase):
     def test_release_41_behavior(self):
         self.assertIn('反查数组元素对象形状', tool.WORKBENCH_TEMPLATE)
+
+class Acceptance42(unittest.TestCase):
+    def test_release_42_behavior(self):
+        self.assertIn('按结构子树重新分群', tool.WORKBENCH_TEMPLATE)
