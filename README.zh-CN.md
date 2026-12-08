@@ -1,8 +1,8 @@
-# ShapeLedger v3.29.0
+# ShapeLedger v3.30.0
 
-[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.29.0/shapeledger.py) · Python 3.11+
+[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.30.0/shapeledger.py) · Python 3.11+ · [在线试用最新版本](https://veiluna.github.io/shapeledger/WORKBENCH_DEMO.html)
 
-**可打印的字段交接摘要。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
+**根记录形状目录。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
 
 ```sh
 python shapeledger.py workbench --demo --save fields.html
@@ -21,14 +21,14 @@ python shapeledger.py workbench samples.json --label api --save fields.html
 如需核对仓库中的合成外部文件，可运行：
 
 ```sh
-python shapeledger.py workbench examples/workbench.json --label api --save external.html
+python shapeledger.py workbench examples/shapes.jsonl --label api --save external.html
 ```
 
 每次使用新的输出路径；已有文件不会被覆盖。输入解析与 UTF-8 编码完成后才会排他发布 HTML。路径和字段名仍然可见，请按自己的数据敏感程度保存在本地。
 
 ## 本版新增操作
 
-可打印的字段交接摘要。在默认中文页面中操作，并核对结果区随操作更新。
+生成随附 JSONL 工作台并打开“根记录形状目录”。八条根记录分成七种形状，前两条虽然值和键的顺序不同，仍归入同一形状。
 
 ## 累积交互能力
 
@@ -52,6 +52,7 @@ python shapeledger.py workbench examples/workbench.json --label api --save exter
 - 顶层字段分组
 - 来源与采样证据
 - 可打印的字段交接摘要
+- 根记录形状目录
 
 ## 证据边界
 

@@ -1,0 +1,14 @@
+import unittest
+import shapeledger as tool
+
+
+class Acceptance30(unittest.TestCase):
+    def test_release_30_behavior(self):
+        self.assertTrue(hasattr(tool, 'catalogue_sample'))
+        groups = {}
+        tool.catalogue_sample(groups, 1, {'secret key': [98, 2, True], 'a/b': None})
+        tool.catalogue_sample(groups, 2, {'a/b': None, 'secret key': [False, 12]})
+        tool.catalogue_sample(groups, 3, {'a/b': None, 'secret key': []})
+        self.assertEqual(sorted(x['count'] for x in groups.values()), [1, 2])
+        self.assertIn('k:a~1b', str(groups))
+        self.assertNotIn('98', tool.shape_key(next(iter(groups.values()))['shape']))

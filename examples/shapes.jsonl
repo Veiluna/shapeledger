@@ -1,0 +1,9 @@
+{"id":1,"optional":null,"items":[],"profile":{"active":true},"a/b":1}
+{"profile":{"active":false},"items":[],"optional":null,"id":2,"a/b":2}
+
+{"id":3,"items":[{"tag":"synthetic"},{"tag":"sample"}],"profile":{},"a/b":null}
+{"id":4,"items":[1,{"tag":"synthetic"},false],"optional":"sample"}
+{"id":5,"items":[[1,"nested"],{"tag":"sample"}],"profile":null}
+{"id":6,"items":null,"profile":{"active":null},"a/b":true}
+{"id":7,"profile":{"nested":[{"tag":null}]}}
+null

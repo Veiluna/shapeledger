@@ -1,20 +1,12 @@
 {
   "product": "shapeledger",
-  "version": "3.29.0",
-  "parent": "3.28.0",
-  "feature": "Printable field handoff",
+  "version": "3.30.0",
+  "parent": "3.29.0",
+  "feature": "根记录形状目录",
   "checks": {
-    "minimum": {
-      "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 86 tests in 18.410s\n\nOK (skipped=1)\n"
-    },
-    "current": {
-      "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 86 tests in 21.247s\n\nOK (skipped=1)\n"
-    },
-    "lint": "All checks passed!",
     "demo": {
       "command": [
+        "python",
         "shapeledger.py",
         "workbench",
         "--demo",
@@ -22,21 +14,40 @@
         "WORKBENCH_DEMO.html"
       ],
       "returncode": 0,
-      "stdout": "\u5df2\u4fdd\u5b58\u79bb\u7ebf\u5de5\u4f5c\u53f0\uff1b\u8bf7\u5728\u672c\u5730\u6253\u5f00\u65b0 HTML\u3002\u4eba\u5de5\u5ba1\u9605\uff1anot_recorded\u3002"
+      "stdout": "已保存离线工作台；请在本地打开新 HTML。人工审阅：not_recorded。"
     },
     "external": {
       "command": [
+        "python",
         "shapeledger.py",
         "workbench",
-        "examples/workbench.json",
+        "examples/shapes.jsonl",
         "--label",
         "api",
         "--save",
         "WORKBENCH_EXTERNAL.html"
       ],
       "returncode": 0,
-      "stdout": "\u5df2\u4fdd\u5b58\u79bb\u7ebf\u5de5\u4f5c\u53f0\uff1b\u8bf7\u5728\u672c\u5730\u6253\u5f00\u65b0 HTML\u3002\u4eba\u5de5\u5ba1\u9605\uff1anot_recorded\u3002"
-    }
+      "stdout": "已保存离线工作台；请在本地打开新 HTML。人工审阅：not_recorded。"
+    },
+    "minimum": {
+      "returncode": 0,
+      "tail": "----------------------------------------------------------------------\nRan 87 tests in 30.282s\n\nOK (skipped=1)\n",
+      "tests": 87,
+      "skips": 1
+    },
+    "current": {
+      "returncode": 0,
+      "tail": "----------------------------------------------------------------------\nRan 87 tests in 33.563s\n\nOK (skipped=1)\n",
+      "tests": 87,
+      "skips": 1
+    },
+    "lint": "All checks passed!",
+    "lintFiles": [
+      "shapeledger.py",
+      "test_workbench.py",
+      "test_century.py"
+    ]
   },
-  "source_sha256": "efacd95962424dd97f9f0471f553e3e0321a7c2e24e1f91e20a0ceda647de602"
+  "source_sha256": "208309806676f02b3effdfe66eb619196b0151c06398d32891546549d34229bc"
 }

@@ -1,6 +1,6 @@
-# ShapeLedger 3.29.0
+# ShapeLedger 3.30.0
 
-[Download ShapeLedger v3.29.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.29.0/shapeledger.py) · Python 3.11+
+[Download ShapeLedger v3.30.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.30.0/shapeledger.py) · Python 3.11+ · [Try the latest version online](https://veiluna.github.io/shapeledger/WORKBENCH_DEMO.html)
 
 **Printable field handoff.** Generate a local interactive HTML workbench from your own JSON/JSONL samples. Standard library only; no server, dependencies or network required.
 
@@ -11,6 +11,8 @@ python shapeledger.py workbench --demo --save WORKBENCH_DEMO.html
 Open `WORKBENCH_DEMO.html` in a browser. The self-contained demo is synthetic; no files are required.
 
 [Practical guide to the five tools](https://gist.github.com/Veiluna/1f0e3235d7e26d18eb5b4f601e8943e0).
+
+This version adds **Group records by their recursive shapes**. See [the current operation](README.md).
 
 ## Use real local files
 
