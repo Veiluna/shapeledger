@@ -1,8 +1,8 @@
 {
   "product": "shapeledger",
-  "version": "3.32.0",
-  "parent": "3.31.0",
-  "feature": "查看仅出现一次的形状",
+  "version": "3.33.0",
+  "parent": "3.32.0",
+  "feature": "比较独有结构路径",
   "checks": {
     "demo": {
       "command": [
@@ -32,14 +32,14 @@
     },
     "minimum": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 89 tests in 32.179s\n\nOK (skipped=1)\n",
-      "tests": 89,
+      "tail": "----------------------------------------------------------------------\nRan 90 tests in 31.824s\n\nOK (skipped=1)\n",
+      "tests": 90,
       "skips": 1
     },
     "current": {
       "returncode": 0,
-      "tail": "----------------------------------------------------------------------\nRan 89 tests in 43.262s\n\nOK (skipped=1)\n",
-      "tests": 89,
+      "tail": "----------------------------------------------------------------------\nRan 90 tests in 42.996s\n\nOK (skipped=1)\n",
+      "tests": 90,
       "skips": 1
     },
     "lint": "All checks passed!",
@@ -49,5 +49,5 @@
       "test_century.py"
     ]
   },
-  "source_sha256": "1a695e9ebb7ac3f7b04fd41bc4ed5293627859c150da84b7aba11c744cebaa4a"
+  "source_sha256": "5f19d117a6ab7f8a90542d115c582c6035b2e7646aa307ca15fdc7a502677e63"
 }

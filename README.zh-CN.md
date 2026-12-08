@@ -1,8 +1,8 @@
-# ShapeLedger v3.32.0
+# ShapeLedger v3.33.0
 
-[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.32.0/shapeledger.py) · Python 3.11+ · [在线试用最新版本](https://veiluna.github.io/shapeledger/WORKBENCH_DEMO.html)
+[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.33.0/shapeledger.py) · Python 3.11+ · [在线试用最新版本](https://veiluna.github.io/shapeledger/WORKBENCH_DEMO.html)
 
-**查看仅出现一次的形状。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
+**比较独有结构路径。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
 
 ```sh
 python shapeledger.py workbench --demo --save fields.html
@@ -28,7 +28,7 @@ python shapeledger.py workbench examples/shapes.jsonl --label api --save externa
 
 ## 本版新增操作
 
-点击“查看仅出现一次的形状”。随附 JSONL 有六种单次形状，列出第 3 至第 8 个样本序号。使用 `--max-samples` 时，结果页标明实际观察范围。
+用“形状一”和“形状二”选样本 1 与样本 3 的形状，再点击“比较独有结构路径”。前者有 `$/k:optional`，后者能观察到 `$/k:items/i:*/k:tag`。
 
 ## 累积交互能力
 
@@ -55,6 +55,7 @@ python shapeledger.py workbench examples/shapes.jsonl --label api --save externa
 - 根记录形状目录
 - 查看形状样本序号
 - 查看仅出现一次的形状
+- 比较独有结构路径
 
 ## 证据边界
 

@@ -1,14 +1,14 @@
 {
   "product": "shapeledger",
-  "version": "v3.32.0",
-  "sourceSha256": "1a695e9ebb7ac3f7b04fd41bc4ed5293627859c150da84b7aba11c744cebaa4a",
+  "version": "v3.33.0",
+  "sourceSha256": "5f19d117a6ab7f8a90542d115c582c6035b2e7646aa307ca15fdc7a502677e63",
   "browser": "159.0.8154.6",
   "offline": true,
   "language": "zh-CN",
   "artifacts": [
     {
       "name": "WORKBENCH_DEMO.html",
-      "sha256": "8fc23685a52c2c88fb2e8aa26967b3ba8a037a9e993be8283e26d618e5710bee",
+      "sha256": "c67bbc40ad1eeae0b70a1a38588001759c9a9a719edcd24a81bcbbef52959600",
       "errors": [],
       "externalRequests": [],
       "checks": [
@@ -19,14 +19,14 @@
     },
     {
       "name": "WORKBENCH_EXTERNAL.html",
-      "sha256": "539200df9860d7c34eb3c0bc0748d1699906890c136c74c1a9630ef89b8dc003",
+      "sha256": "7eee175086aa008e1b0718e507a15b5ad105ec9805c9e755fb1245751e9539fa",
       "errors": [],
       "externalRequests": [],
       "checks": [
         "简体中文离线页面",
         "正常 CLI 来源",
         "页面版本与冻结源码一致",
-        "查看仅出现一次的形状，正常外部样例中的实际结果"
+        "比较独有结构路径，正常外部样例中的实际结果"
       ]
     }
   ]
