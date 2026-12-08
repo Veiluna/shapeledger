@@ -1,8 +1,8 @@
-# ShapeLedger v3.42.0
+# ShapeLedger v3.43.0
 
-[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.42.0/shapeledger.py) · Python 3.11+ · [在线试用最新版本](https://veiluna.github.io/shapeledger/WORKBENCH_DEMO.html)
+[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.43.0/shapeledger.py) · Python 3.11+ · [在线试用最新版本](https://veiluna.github.io/shapeledger/WORKBENCH_DEMO.html)
 
-**按结构子树重新分群。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
+**查看形状记录占比。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
 
 ```sh
 python shapeledger.py workbench --demo --save fields.html
@@ -28,7 +28,7 @@ python shapeledger.py workbench examples/shapes.jsonl --label api --save externa
 
 ## 本版新增操作
 
-在“分群子树路径”输入 `$/k:profile/k:active`。样例的两个布尔值同组，一个显式 null 单独同组，缺失子树的五条记录汇成一组。
+选计数为 2 的形状，再点击“查看形状记录占比”。随附样例共读入 8 条，结果为 2 / 8（25.00%）；同计数组按稳定形状标识排列。
 
 ## 累积交互能力
 
@@ -65,6 +65,7 @@ python shapeledger.py workbench examples/shapes.jsonl --label api --save externa
 - 比较数组元素形状
 - 反查数组元素对象形状
 - 按结构子树重新分群
+- 查看形状记录占比
 
 ## 证据边界
 

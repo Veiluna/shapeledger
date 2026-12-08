@@ -60,3 +60,7 @@ class Acceptance41(unittest.TestCase):
 class Acceptance42(unittest.TestCase):
     def test_release_42_behavior(self):
         self.assertIn('按结构子树重新分群', tool.WORKBENCH_TEMPLATE)
+
+class Acceptance43(unittest.TestCase):
+    def test_release_43_behavior(self):
+        self.assertIn('查看形状记录占比', tool.WORKBENCH_TEMPLATE)
