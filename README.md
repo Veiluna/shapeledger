@@ -1,8 +1,8 @@
-# ShapeLedger v3.48.0
+# ShapeLedger v3.49.0
 
-[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.48.0/shapeledger.py) · Python 3.11+ · [在线试用最新版本](https://veiluna.github.io/shapeledger/WORKBENCH_DEMO.html)
+[下载本版单文件](https://github.com/Veiluna/shapeledger/releases/download/v3.49.0/shapeledger.py) · Python 3.11+ · [在线试用最新版本](https://veiluna.github.io/shapeledger/WORKBENCH_DEMO.html)
 
-**检查允许清单外形状。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
+**评估允许清单外记录上限。** 从自己的本地JSON/JSONL 样本生成简体中文离线工作台。仅使用 Python 标准库，无需安装依赖、服务器或网络。
 
 ```sh
 python shapeledger.py workbench --demo --save fields.html
@@ -28,7 +28,7 @@ python shapeledger.py workbench examples/shapes.jsonl --label api --save externa
 
 ## 本版新增操作
 
-在旧输入中选样本 3 的形状并加入允许清单，再下载清单。在候选输入的工作台打开清单，点击“检查允许清单外形状”。随附候选中有一条记录落在清单外。
+把旧样例中样本 3 的允许清单载入候选输入，再令上限为 0。结果显示超限 1 条，可下载包含观察范围和样本序号的 JSON。已截断的输入在观察量未超限时显示受限。
 
 ## 累积交互能力
 
@@ -71,6 +71,7 @@ python shapeledger.py workbench examples/shapes.jsonl --label api --save externa
 - 比较候选未观察的旧形状
 - 比较共同形状占比
 - 检查允许清单外形状
+- 评估允许清单外记录上限
 
 ## 证据边界
 

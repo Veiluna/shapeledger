@@ -1,6 +1,6 @@
-# ShapeLedger 3.48.0
+# ShapeLedger 3.49.0
 
-[Download ShapeLedger v3.48.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.48.0/shapeledger.py) · Python 3.11+ · [Try the latest version online](https://veiluna.github.io/shapeledger/WORKBENCH_DEMO.html)
+[Download ShapeLedger v3.49.0 single file](https://github.com/Veiluna/shapeledger/releases/download/v3.49.0/shapeledger.py) · Python 3.11+ · [Try the latest version online](https://veiluna.github.io/shapeledger/WORKBENCH_DEMO.html)
 
 **Printable field handoff.** Generate a local interactive HTML workbench from your own JSON/JSONL samples. Standard library only; no server, dependencies or network required.
 
@@ -12,7 +12,7 @@ Open `WORKBENCH_DEMO.html` in a browser. The self-contained demo is synthetic; n
 
 [Practical guide to the five tools](https://gist.github.com/Veiluna/1f0e3235d7e26d18eb5b4f601e8943e0).
 
-This version adds **Check an independent input against a saved shape allowlist**. See [the current operation](README.md).
+This version adds **Evaluate an out-of-allowlist record budget**. See [the current operation](README.md).
 
 ## Use real local files
 
